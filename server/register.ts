@@ -94,6 +94,14 @@ export function fts(tokens: string[], limit = 50, prefixLast = false): Hit[] {
   ).map(toHit);
 }
 
+/** FTS rows with at least `minPaid` paid-up capital (large companies only). */
+export function ftsBig(tokens: string[], minPaid: number, limit = 40): Hit[] {
+  if (!tokens.length) return [];
+  return (
+    q("SELECT co.* FROM fts JOIN co ON co.rid = fts.rowid WHERE fts MATCH ? AND co.paid >= ? LIMIT ?").all(ftsQuote(tokens), minPaid, limit) as Row[]
+  ).map(toHit);
+}
+
 export interface Resolution {
   /** How the match was found: same normalised name, fuzzy name, or a brand that starts registered names. */
   via?: "exact" | "fuzzy" | "brand";

@@ -165,6 +165,30 @@ function signatory(text: string, employerEnd: number | null): { value: string; s
   return null;
 }
 
+/** Register state names, with the cities letters usually give instead. */
+const PLACES: [string, RegExp][] = [
+  ["Delhi", /\b(new\s+delhi|delhi|karol\s+bagh|connaught\s+place|okhla|dwarka)\b/i],
+  ["Maharashtra", /\b(maharashtra|mumbai|bombay|pune|thane|nagpur|nashik|navi\s+mumbai|aurangabad)\b/i],
+  ["Karnataka", /\b(karnataka|bengaluru|bangalore|mysuru|mysore|mangaluru|mangalore|hubli)\b/i],
+  ["Tamil Nadu", /\b(tamil\s+nadu|chennai|madras|coimbatore|madurai|tiruchirappalli)\b/i],
+  ["Telangana", /\b(telangana|hyderabad|secunderabad|warangal)\b/i],
+  ["West Bengal", /\b(west\s+bengal|kolkata|calcutta|howrah|durgapur)\b/i],
+  ["Uttar Pradesh", /\b(uttar\s+pradesh|noida|lucknow|kanpur|ghaziabad|varanasi|agra)\b/i],
+  ["Haryana", /\b(haryana|gurugram|gurgaon|faridabad|panipat)\b/i],
+  ["Gujarat", /\b(gujarat|ahmedabad|surat|vadodara|baroda|rajkot|gandhinagar)\b/i],
+  ["Kerala", /\b(kerala|kochi|cochin|thiruvananthapuram|trivandrum|kozhikode)\b/i],
+  ["Rajasthan", /\b(rajasthan|jaipur|jodhpur|udaipur|kota)\b/i],
+  ["Bihar", /\b(bihar|patna|gaya|muzaffarpur)\b/i],
+  ["Madhya Pradesh", /\b(madhya\s+pradesh|indore|bhopal|gwalior|jabalpur)\b/i],
+  ["Punjab", /\b(punjab|ludhiana|amritsar|jalandhar|mohali)\b/i],
+  ["Andhra Pradesh", /\b(andhra\s+pradesh|visakhapatnam|vizag|vijayawada|guntur)\b/i],
+  ["Orissa", /\b(odisha|orissa|bhubaneswar|cuttack)\b/i],
+];
+function placeOf(text: string): string | undefined {
+  const hits = PLACES.filter(([, re]) => re.test(text)).map(([s]) => s);
+  return hits.length === 1 ? hits[0] : undefined;
+}
+
 export function extract(text: string): Extracted {
   const spans: Span[] = [];
   const ex: Extracted = { spans, via: "rules" };
@@ -229,6 +253,11 @@ export function extract(text: string): Extracted {
     ex.signatory = sig.value;
     spans.push({ field: "signatory", start: sig.start, end: sig.start + sig.value.length });
   }
+
+  if (/\b(sole\s+)?proprietor(ship)?\b|\bprop\.\s/i.test(text)) ex.firm = "proprietorship";
+  else if (/\bpartnership\s+firm\b|\bregistered\s+firm\b/i.test(text)) ex.firm = "partnership";
+  const place = placeOf(text);
+  if (place) ex.place = place;
 
   spans.sort((a, b) => a.start - b.start);
   return ex;

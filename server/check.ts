@@ -4,13 +4,13 @@ import { decodeCin } from "./cin.ts";
 import { daysBetween, fmtDate, parseDate } from "./dates.ts";
 import { extract } from "./extract.ts";
 import { normName, nsq } from "./normalise.ts";
-import { ACCEPT, byId, fts, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
+import { ACCEPT, byId, fts, ftsBig, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
 import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "not_found", "alias", "brand",
-  "near_name", "status", "cluster", "start_future", "no_cin", "no_start", "no_employer",
+  "near_name", "namesake", "status", "cluster", "start_future", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -78,6 +78,33 @@ function conversionNote(m: Hit, by: CheckResult["matchedBy"]): string | null {
   if (m.kind === 1 && by !== "brand")
     return "Partnership firms could convert into LLPs from 2009 (LLP Act 2008, s.55), so the firm may be older — ask for its firm registration.";
   return null;
+}
+
+/** Words too common to tie a letter's name to a register name. */
+const GENERIC = new Set(["INDIA", "SERVICES", "SERVICE", "SOLUTIONS", "SOLUTION", "TECHNOLOGIES", "TECHNOLOGY", "GLOBAL",
+  "INTERNATIONAL", "CONSULTANCY", "CONSULTANTS", "CONSULTING", "ENTERPRISES", "INDUSTRIES", "GROUP", "AND", "OF", "SYSTEMS",
+  "INFOTECH", "SOFTWARE", "INFO", "TECH", "PRODUCTS", "TRADING", "VENTURES"]);
+
+/**
+ * A large live company that carries the letter's distinctive words. Big employers get renamed (BAJAJ GENERAL INSURANCE
+ * LIMITED was Bajaj Allianz) and the export lists current names only, so a letter naming one is not proof of a fake.
+ */
+export function bigKin(employer: string): Hit | null {
+  const toks = normName(employer).split(" ").filter(Boolean);
+  const first = toks[0];
+  if (!first || first.length < 3 || GENERIC.has(first)) return null;
+  const rest = toks.slice(1).filter((t) => !GENERIC.has(t));
+  const pool = new Map<number, Hit>();
+  const add = (hs: Hit[]) => hs.forEach((h) => pool.set(h.rid, h));
+  for (const t of rest.slice(0, 4)) add(ftsBig([first, t], 1e8));
+  if (toks.length === 1) add(ftsBig([first], 1e8));
+  const shared = (h: Hit) => rest.filter((t) => h.tokens.includes(t)).length;
+  const ok = [...pool.values()].filter((h) =>
+    h.status === "Active" && h.tokens.includes(first) &&
+    (rest.length ? shared(h) >= 1 && (h.paid ?? 0) >= 1e8 : toks.length === 1 && h.tokens.length <= 2 && (h.paid ?? 0) >= 1e8),
+  );
+  ok.sort((a, b) => shared(b) - shared(a) || (b.paid ?? 0) - (a.paid ?? 0));
+  return ok[0] ?? null;
 }
 
 const verdictOf = (flags: Flag[]): Verdict =>
@@ -161,7 +188,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   // A typed-in employer has no letter to read a CIN from; only a letter that was read can be missing one.
   if (!ex.cin) {
     // Most real experience letters omit it, so on its own it is a note, not a flag.
-    if (ex.via !== "form" && (ex.employer || cinHit)) flags.push(
+    // A proprietorship or partnership firm has no CIN or LLPIN to print.
+    if (ex.via !== "form" && !ex.firm && (ex.employer || cinHit)) flags.push(
       isLlp
         ? { level: "green", code: "no_cin", text: "No LLPIN on the letter (LLP Act 2008 s.21 requires it on official correspondence). Ask for it if anything else looks off.", source: LAW_LLPIN }
         : { level: "green", code: "no_cin", text: "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.", source: LAW_CIN },
@@ -221,6 +249,14 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       text: `No entity of this exact name is on the register, but ${kin.length} registered entities start with the rare word "${kin[0].tokens[0]}" — it may be a group company missing from the export or renamed. Ask for the CIN.`,
       source: `Register names: ${kin.slice(0, 4).map((c) => `${c.name} (${c.id}, ${c.reg || "no date"})`).join("; ")}. ${SOURCE_LINE}`,
     });
+  } else if (ex.employer && !match && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer) && bigKin(ex.employer)) {
+    const k = bigKin(ex.employer)!;
+    flags.push({
+      level: "amber",
+      code: "not_found",
+      text: `No company of this exact name is on the register, but ${k.name} (registered ${fmtDate(k.reg) || "date not recorded"}) shares its main words. Large employers are often renamed and the register shows current names only: ask for the CIN, which stays the same after a rename.`,
+      source: `${regRow(k)} ${SOURCE_LINE}`,
+    });
   } else if (ex.employer && !match && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer)) {
     flags.push({
       level: "red",
@@ -234,7 +270,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "not_found",
-      text: "No company or LLP of this name is on the register today. The register lists current names only, so a renamed company (Vodafone Essar is now Vodafone Idea) will not match: ask for the CIN, which stays the same after a rename. Proprietorships and partnership firms are not on it either; check their GST registration.",
+      text: "No company or LLP of this name is on the register today. The register lists current names only, so a renamed company may not match under its old name: ask for the CIN, which stays the same after a rename. Proprietorships and partnership firms are not on it either; check their GST registration.",
       source: candidates.length
         ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
         : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,
@@ -282,11 +318,33 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
-  if (match) {
+  // A proprietorship or partnership firm is not on the company register: a company of the same name is another business.
+  const noForm = !!ex.employer && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer);
+  const byName = matchedBy === "exact" || matchedBy === "fuzzy";
+  const firmNamesake = !!match && noForm && byName && !!ex.firm;
+  if (match && firmNamesake) {
+    flags.push({
+      level: "amber",
+      code: "namesake",
+      text: `The letter is from a ${ex.firm}, and those are not on the company register. ${match.name} (${match.state || "state not recorded"}, registered ${fmtDate(match.reg) || "date not recorded"}) only shares the name. Check the firm's GST or Shops and Establishments registration instead.`,
+      source: `Letter text; ${regRow(match)} ${SOURCE_LINE}`,
+    });
+  }
+
+  if (match && !firmNamesake) {
     // 6. Born after
     if (start && match.reg) {
       const gap = daysBetween(start.latest, match.reg);
-      if (gap > GRACE_DAYS) {
+      // The letter's address is in another state and it gives no legal form: the register row may be a namesake.
+      const elsewhere = noForm && byName && !!ex.place && !!match.state && ex.place.toLowerCase() !== match.state.toLowerCase();
+      if (gap > GRACE_DAYS && elsewhere) {
+        flags.push({
+          level: "amber",
+          code: "namesake",
+          text: `The register's ${match.name} was incorporated ${fmtDate(match.reg)}, ${gap} days after the start date ${fmtDate(start)}, but it is in ${match.state} and the letter's address is in ${ex.place}. It may be a different business with the same name: ask for the CIN or GST number.`,
+          source: regSource(match),
+        });
+      } else if (gap > GRACE_DAYS) {
         if (olderSibling) {
           flags.push({
             level: "amber",

@@ -83,6 +83,21 @@ export default function App() {
   const [adding, setAdding] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
+  // The detail panel is a history entry, so the phone's Back button closes it instead of leaving the page.
+  const openItem = (i: Item) => {
+    if (!history.state?.letter) history.pushState({ letter: i.r.id }, "");
+    setOpen(i);
+  };
+  const closeItem = () => {
+    if (history.state?.letter) history.back();
+    else setOpen(null);
+  };
+  useEffect(() => {
+    const onPop = () => setOpen(null);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
   useEffect(() => {
     fetch("/sample.json")
       .then((r) => r.json() as Promise<Sample>)
@@ -107,7 +122,7 @@ export default function App() {
     setMine((m) => [...items, ...m].sort((a, b) => byVerdict(a.r, b.r)));
     setAdding(false);
     setFilter(null);
-    if (items.length === 1) setOpen(items[0]);
+    if (items.length === 1) openItem(items[0]);
   };
 
   return (
@@ -161,17 +176,19 @@ export default function App() {
               </div>
             </div>
             <div className="mt-2">
-              <Board items={show(mine)} onOpen={setOpen} />
+              <Board items={show(mine)} onOpen={openItem} />
             </div>
           </section>
         )}
 
         <section className="mt-8">
           <h2 className="text-sm font-semibold">Sample batch</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">{note || "Sample letters: synthetic people, real companies — the companies did nothing wrong"}</p>
+          <p className="bg-muted/60 text-foreground mt-2 rounded-lg border px-3 py-2 text-sm text-pretty">
+            {note || "These letters are made up. Each names a real company; a red one claims a job that started before that company existed. The letter is the fake, not the company."}
+          </p>
           <div className="mt-3">
             {sample ? (
-              <Board items={show(sample)} onOpen={setOpen} />
+              <Board items={show(sample)} onOpen={openItem} />
             ) : loadError ? (
               <p className="text-red text-sm">The sample batch did not load. Reload the page.</p>
             ) : (
@@ -185,7 +202,7 @@ export default function App() {
         </section>
       </main>
       <Footer />
-      <LetterDetail r={open?.r ?? null} text={open?.text ?? ""} onClose={() => setOpen(null)} />
+      <LetterDetail r={open?.r ?? null} text={open?.text ?? ""} onClose={closeItem} />
     </div>
   );
 }

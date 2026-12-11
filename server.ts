@@ -35,7 +35,9 @@ const needsAlias = (r: CheckResult, written: string) =>
   ((r.matchedBy === "exact" || r.matchedBy === "fuzzy") && !!r.match && !r.match.reg) ||
   // A near-miss spelling of a short trade name ("Practo" ~ "PRACTONICS") is not evidence of the employer.
   (r.matchedBy === "fuzzy" && !LEGAL_FORM.test(written)) ||
-  (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && (conflict(r) || (!!r.match && r.match.status !== "Active")));
+  (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && (conflict(r) || (!!r.match && r.match.status !== "Active") ||
+    // "Amazon India" is also a tiny company at a crowded address; the brand's real employer is another entity.
+    (!!r.match && (r.match.paid ?? 0) < 1e7 && (r.match.cluster ?? 1) >= 10)));
 
 /** Try registered names a language model suggests for a trade name; keep only what the register confirms. */
 async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<CheckResult> {
@@ -46,6 +48,9 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
     .map((r) => r.match!);
   if (!found.length) return res;
   const best = rankBrand(found, ex.start?.latest)[0];
+  // A brand entity that existed at the start date beats suggested group companies that were all formed later.
+  const fits = (h?: { reg?: string } | null) => !!h?.reg && !!ex.start && h.reg <= ex.start.latest;
+  if (res.matchedBy === "brand" && !conflict(res) && fits(res.match) && !fits(best)) return res;
   // A conflicting match is only replaced by an entity that existed earlier; otherwise the confirmed legal entity wins
   // over a company that merely shares the brand word.
   if (conflict(res) && res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
@@ -65,7 +70,11 @@ async function api(req: Request, url: URL): Promise<Response> {
     }
     const letters = Array.isArray(body.letters) ? body.letters.slice(0, MAX_LETTERS) : null;
     if (!letters) return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
-    return json(await checkLetters(letters.filter((l) => l && (typeof l.text === "string" || l.fields))));
+    const filled = (l: LetterInput) =>
+      !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u097F]{2}/.test(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
+    const usable = letters.filter(filled);
+    if (!usable.length) return json({ error: "No letter text or employer name to check." }, 400);
+    return json(await checkLetters(usable));
   }
   if (url.pathname === "/api/company" && req.method === "GET") {
     const qs = (url.searchParams.get("q") ?? "").slice(0, 120);

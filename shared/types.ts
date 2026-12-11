@@ -33,6 +33,10 @@ export interface Extracted {
   via: "rules" | "llm" | "form";
   /** Set when the letter's trade name was mapped to a registered name the register confirms. */
   alias?: { asWritten: string; suggested: string[] };
+  /** The letter says the employer is a proprietorship or partnership firm: such firms are not on the company register. */
+  firm?: "proprietorship" | "partnership";
+  /** The one Indian state the letter's address names, when it names exactly one. */
+  place?: string;
 }
 
 export interface CinInfo {
@@ -78,6 +82,7 @@ export interface Flag {
     | "cluster"
     | "no_start"
     | "near_name"
+    | "namesake"
     | "start_future";
   text: string;
   source: string;

@@ -174,3 +174,30 @@ describe("checks", () => {
     expect(f.text).toStartWith('No registered entity named "Cionix" existed');
   });
 });
+
+
+describe("frontline and renamed employers", () => {
+  test("renamed big insurer written with its old legal name is amber, not red", () => {
+    const r = checkLetter({ id: "x", text: letter("Bajaj Allianz General Insurance Company Limited", "01/06/2019") });
+    expect(r.verdict).toBe("check");
+    expect(codes(r)).toContain("amber:not_found");
+    expect(r.flags.find((f) => f.code === "not_found")!.source).toContain("BAJAJ GENERAL INSURANCE LIMITED");
+  });
+  test("an invented company with a legal suffix stays red", () => {
+    const r = checkLetter({ id: "x", text: letter("Nexora Quantlytics Solutions Pvt. Ltd.", "01/06/2016") });
+    expect(codes(r)).toContain("red:not_found");
+  });
+  test("a proprietorship is not matched to a same-name company", () => {
+    const text = "SHARMA ENTERPRISES\nProprietor: Anil Sharma\n12, Karol Bagh, New Delhi 110005\n\nTO WHOM IT MAY CONCERN\nThis is to certify that Mr. Rohit Verma was employed with Sharma Enterprises as Sales Executive from 1 April 2012 to 31 March 2016.\n\nFor Sharma Enterprises\nAnil Sharma\nProprietor";
+    const r = checkLetter({ id: "x", text });
+    expect(r.verdict).toBe("check");
+    expect(codes(r)).toContain("amber:namesake");
+    expect(codes(r)).not.toContain("red:born_after");
+  });
+  test("no legal form and an address in another state: namesake, not red", () => {
+    const text = "SHARMA ENTERPRISES\n12, Karol Bagh, New Delhi 110005\n\nTO WHOM IT MAY CONCERN\nThis is to certify that Mr. Rohit Verma was employed with Sharma Enterprises as Sales Executive from 1 April 2012 to 31 March 2016.\n\nFor Sharma Enterprises\nAuthorised Signatory";
+    const r = checkLetter({ id: "x", text });
+    expect(codes(r)).toContain("amber:namesake");
+    expect(r.verdict).toBe("check");
+  });
+});
