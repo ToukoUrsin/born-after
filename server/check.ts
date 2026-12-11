@@ -98,7 +98,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   let candidates: Hit[] = [];
   let matchedBy: CheckResult["matchedBy"] = null;
   if (ex.employer) {
-    const r = resolveName(ex.employer, start?.latest, wantLlp || undefined);
+    // "Roppen Transportation Services Pvt Ltd (Rapido)": a brand in brackets after the legal suffix is not part of the name.
+    const legalName = ex.employer.replace(/(\b(?:LIMITED|LTD|LLP)\.?)\s*\([^)]*\)\s*$/i, "$1");
+    const r = resolveName(legalName, start?.latest, wantLlp || undefined);
     match = r.match;
     matchedBy = r.match ? (ex.alias ? "alias" : r.via ?? null) : null;
     sameName = r.sameName;
@@ -126,8 +128,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
   // 2. CIN present?
   const isLlp = ex.cinKind === "LLPIN" || match?.kind === 1 || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
+  // A typed-in employer has no letter to read a CIN from; only a letter that was read can be missing one.
   if (!ex.cin) {
-    flags.push(
+    if (ex.via !== "form") flags.push(
       isLlp
         ? { level: "amber", code: "no_cin", text: "No LLPIN on the letter — LLP Act 2008 s.21 requires it on official correspondence.", source: LAW_LLPIN }
         : { level: "amber", code: "no_cin", text: "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.", source: LAW_CIN },
@@ -200,7 +203,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "alias",
-      text: `"${ex.alias.asWritten}" is a trade name; the registered entity behind it is ${match.name}. Ask for a payslip or Form 16 from this entity.`,
+      text: /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)
+        ? `"${ex.alias.asWritten}" is not the exact registered name; the registered entity is ${match.name}. Ask for a payslip or Form 16 from this entity.`
+        : `"${ex.alias.asWritten}" is a trade name; the registered entity behind it is ${match.name}. Ask for a payslip or Form 16 from this entity.`,
       source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
     });
   }
@@ -210,7 +215,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "brand",
-      text: `"${ex.employer}" is a brand, not a registered name. ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it; closest fit ${match.name}${fits ? ", registered before the start date" : ""} — ask which entity ran payroll.`,
+      text: `"${ex.employer}" is a brand, not a registered name. ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it; closest fit ${match.name}${match.status && match.status !== "Active" ? ` (${match.status})` : ""}${fits ? ", registered before the start date" : ""} — ask which entity ran payroll.`,
       source: `${regRow(match)} ${SOURCE_LINE}`,
     });
   }
@@ -241,8 +246,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       flags.push({ level: "amber", code: "no_start", text: "No start date found on the letter.", source: "Letter text" });
     }
 
-    // 7. Status
-    if (match.status && match.status !== "Active") {
+    // 7. Status (a brand's closest fit may be an unrelated company: its status goes in the brand flag, not here)
+    if (match.status && match.status !== "Active" && matchedBy !== "brand") {
       flags.push({
         level: "amber",
         code: "status",
@@ -252,7 +257,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     }
 
     // 8. Address cluster
-    if (match.cluster >= 10) {
+    if (match.cluster >= 10 && matchedBy !== "brand") {
       flags.push({
         level: "amber",
         code: "cluster",

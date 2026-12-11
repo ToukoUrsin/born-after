@@ -21,14 +21,16 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       let ex = mergeFields(extract(l.text ?? ""), l.fields);
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
       const res = checkExtracted(String(l.id), ex);
-      return ex.employer && needsAlias(res) ? (await viaAlias(String(l.id), ex, res)) : res;
+      return ex.employer && needsAlias(res, ex.employer) ? (await viaAlias(String(l.id), ex, res)) : res;
     }),
   );
 }
 
-/** Trade names: not on the register, or a brand whose entities all postdate the start. */
-const needsAlias = (r: CheckResult) =>
-  r.matchedBy === null || (r.matchedBy === "brand" && r.flags.some((f) => f.code === "born_after"));
+/** Trade names: not on the register, or a brand (the closest registered name sharing the word may be an unrelated company). */
+const conflict = (r: CheckResult) => r.flags.some((f) => f.code === "born_after" || f.code === "group_restructure");
+const LEGAL_FORM = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i;
+const needsAlias = (r: CheckResult, written: string) =>
+  r.matchedBy === null || r.matchedBy === "brand" || (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && conflict(r));
 
 /** Try registered names a language model suggests for a trade name; keep only what the register confirms. */
 async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<CheckResult> {
@@ -39,7 +41,9 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
     .map((r) => r.match!);
   if (!found.length) return res;
   const best = rankBrand(found, ex.start?.latest)[0];
-  if (res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
+  // A conflicting match is only replaced by an entity that existed earlier; otherwise the confirmed legal entity wins
+  // over a company that merely shares the brand word.
+  if (conflict(res) && res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
   return checkExtracted(id, { ...ex, employer: best.name, alias: { asWritten: ex.employer!, suggested: names } });
 }
 

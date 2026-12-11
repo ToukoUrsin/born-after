@@ -10,11 +10,11 @@ Born-After reads a letter (PDF, photo, pasted text or a company name and joining
 
 ## What it checks
 1. **Born after**: the claimed start is more than 31 days before the employer's registration date. A group company of the same brand registered earlier turns this into "ask which entity ran payroll" (amber), not red.
-2. **CIN**: missing (Companies Act 2013 s.12(3)(c) requires it on business letters); not on the register; belongs to another company; or encodes an incorporation year after the start.
+2. **CIN**: missing from a letter that was read (Companies Act 2013 s.12(3)(c) requires it on business letters; a name typed into the quick form is not flagged for it); not on the register; belongs to another company; or encodes an incorporation year after the start.
 3. **Not on the register**: red when the letter calls the employer a Private Limited, Limited or LLP; amber otherwise, because proprietorships and partnership firms are not on the register.
 4. **Status today**: struck off, amalgamated, dormant, under liquidation.
 5. **Address cluster**: 10 or more companies registered at the same address.
-6. **Brands and trade names**: "Flipkart" on a CV matches the FLIPKART ... group entities; "Ola" maps to ANI TECHNOLOGIES PRIVATE LIMITED. A language model suggests the registered name; only names the register confirms exactly are used.
+6. **Brands and trade names**: "Flipkart" on a CV matches the FLIPKART ... group entities; "Ola" maps to ANI TECHNOLOGIES PRIVATE LIMITED. A language model suggests the registered name; only names the register confirms exactly are used. When no registered name is confirmed, the closest company sharing the brand word is shown as a guess (with its status), never as the employer.
 
 Each flag links to "how to verify by hand": the company on the MCA site, the EPFO establishment search for PF payments in the claimed months, and Form 16 or the PF passbook from the candidate.
 
@@ -35,7 +35,7 @@ All cases (the first 17 fakes and 62 tenures were seen while building):
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **76%** (95% CI 62%–89%) | 31% (22%–39%); employees 26% |
+| Born-After, any register flag | **76%** (95% CI 62%–89%) | 30% (22%–38%); employees 25% |
 | Plain language model, "is this claim likely false?" | 0% | 39% |
 | Plain language model, "should HR verify this by hand?" | 100% | 64% |
 

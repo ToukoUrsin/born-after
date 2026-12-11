@@ -23,14 +23,14 @@
       "n": 37
     },
     "false_alarm": {
-      "value": 0.306,
+      "value": 0.298,
       "ci95": [
-        0.223,
-        0.388
+        0.215,
+        0.38
       ],
       "n": 121
     },
-    "false_alarm_employees": 0.262,
+    "false_alarm_employees": 0.246,
     "false_alarm_founders": 0.357
   },
   "born_after_red_only": {
@@ -43,14 +43,14 @@
       "n": 37
     },
     "false_alarm": {
-      "value": 0.198,
+      "value": 0.19,
       "ci95": [
-        0.132,
-        0.273
+        0.124,
+        0.264
       ],
       "n": 121
     },
-    "false_alarm_employees": 0.169,
+    "false_alarm_employees": 0.154,
     "false_alarm_founders": 0.232
   },
   "plain_llm_strict": {

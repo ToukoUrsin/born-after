@@ -216,12 +216,21 @@ export function brandOf(tokens: string[]): string[] {
   return tokens.slice(0, 1);
 }
 
+const LEGAL = new Set(["LIMITED", "LTD", "PRIVATE", "PVT", "LLP", "COMPANY", "CO", "CORPORATION", "INDIA", "AND"]);
+
 /** Group companies: other entities whose names begin with the same distinctive brand. */
 export function groupOf(h: Hit): { brand: string; siblings: Hit[] } {
-  const brand = brandOf(h.tokens);
+  let brand = brandOf(h.tokens);
   if (!brand.length || brand.join("").length < 4) return { brand: "", siblings: [] };
+  const rowsOf = (b: string[]) => fts(b, 600).filter((r) => r.tokens.slice(0, b.length).join(" ") === b.join(" "));
+  let rows = rowsOf(brand);
+  // A common first word ("TATA", "RELIANCE") with a distinctive second word: the group is the two-word prefix.
+  const next = h.tokens[brand.length];
+  if (rows.length > 40 && next && next.length >= 3 && !LEGAL.has(next)) {
+    brand = h.tokens.slice(0, brand.length + 1);
+    rows = rowsOf(brand);
+  }
   const prefix = brand.join(" ");
-  const rows = fts(brand, 600).filter((r) => r.tokens.slice(0, brand.length).join(" ") === prefix);
   // A brand shared by more than 40 entities is a common word, not a group.
   if (rows.length > 40) return { brand: prefix, siblings: [] };
   return {
