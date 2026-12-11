@@ -87,7 +87,7 @@ function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (f: File[]) => vo
     >
       {busy ? <Loader2 className="text-muted-foreground size-5 animate-spin" /> : <FileUp className="text-muted-foreground size-5" />}
       <p className="text-sm">Drop experience letters here</p>
-      <p className="text-muted-foreground text-xs">PDF, photo or scan, or .txt. Files stay in your browser; only the text is checked.</p>
+      <p className="text-muted-foreground text-xs">PDF, photo or scan, or .txt. Files are read in your browser; their text is sent to be checked and is not kept.</p>
       <Button variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
         Choose files
       </Button>
