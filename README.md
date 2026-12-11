@@ -42,7 +42,7 @@ MCA company and LLP master data from the Ministry of Corporate Affairs' Corporat
 - The register holds today's name of each company. A letter from a company that was later renamed (Patni, iGATE) can come up "not on the register" until the old name is checked by hand.
 - Proprietorships, partnership firms and foreign employers are not on it.
 - Founders' months before incorporation are real work and still flagged: the letter, not the person, is what is checked.
-- Born-After never contacts the employer and stores nothing; letters are read in the browser and the server only sees the text.
+- Born-After never contacts the employer and keeps nothing. PDFs and photos are read in the browser; the server sees the text. When the rules cannot find the employer or the dates, that text goes to a language model to read them.
 
 ## Architecture
 - `server.ts`: Bun HTTP server, `/api/check`, `/api/company`, `/api/stats`.
