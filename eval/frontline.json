@@ -1,0 +1,442 @@
+{
+ "note": "Made-up frontline letters (small shops, agencies, transport firms) in two plain formats. Not real outcomes: a format and false-red test.",
+ "letters": 40,
+ "employer_read": 40,
+ "red": 0,
+ "check": 40,
+ "clear": 0,
+ "rows": [
+  {
+   "id": "p0",
+   "employer": "Shree Balaji Enterprises",
+   "form": "one line",
+   "read": "Shree Balaji Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:brand",
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q0",
+   "employer": "Shree Balaji Enterprises",
+   "form": "to whom it may concern",
+   "read": "Shree Balaji Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:brand",
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p1",
+   "employer": "Sai Traders",
+   "form": "one line",
+   "read": "Sai Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:brand",
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q1",
+   "employer": "Sai Traders",
+   "form": "to whom it may concern",
+   "read": "Sai Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:brand",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p2",
+   "employer": "Om Sai Agencies",
+   "form": "one line",
+   "read": "Om Sai Agencies",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q2",
+   "employer": "Om Sai Agencies",
+   "form": "to whom it may concern",
+   "read": "Om Sai Agencies",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "amber:status",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p3",
+   "employer": "Sharma Enterprises",
+   "form": "one line",
+   "read": "Sharma Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q3",
+   "employer": "Sharma Enterprises",
+   "form": "to whom it may concern",
+   "read": "Sharma Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p4",
+   "employer": "Gupta Traders",
+   "form": "one line",
+   "read": "Gupta Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q4",
+   "employer": "Gupta Traders",
+   "form": "to whom it may concern",
+   "read": "Gupta Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p5",
+   "employer": "Krishna Enterprises",
+   "form": "one line",
+   "read": "Krishna Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q5",
+   "employer": "Krishna Enterprises",
+   "form": "to whom it may concern",
+   "read": "Krishna Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "amber:status",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p6",
+   "employer": "Jai Mata Di Traders",
+   "form": "one line",
+   "read": "Jai Mata Di Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found"
+   ]
+  },
+  {
+   "id": "q6",
+   "employer": "Jai Mata Di Traders",
+   "form": "to whom it may concern",
+   "read": "Jai Mata Di Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p7",
+   "employer": "Ganesh Agencies",
+   "form": "one line",
+   "read": "Ganesh Agencies",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q7",
+   "employer": "Ganesh Agencies",
+   "form": "to whom it may concern",
+   "read": "Ganesh Agencies",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p8",
+   "employer": "Laxmi Stores",
+   "form": "one line",
+   "read": "Laxmi Stores",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found"
+   ]
+  },
+  {
+   "id": "q8",
+   "employer": "Laxmi Stores",
+   "form": "to whom it may concern",
+   "read": "Laxmi Stores",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p9",
+   "employer": "Royal Transport Company",
+   "form": "one line",
+   "read": "Royal Transport Company",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found"
+   ]
+  },
+  {
+   "id": "q9",
+   "employer": "Royal Transport Company",
+   "form": "to whom it may concern",
+   "read": "Royal Transport Company",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p10",
+   "employer": "Tiger Security Services",
+   "form": "one line",
+   "read": "Tiger Security Services",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q10",
+   "employer": "Tiger Security Services",
+   "form": "to whom it may concern",
+   "read": "Tiger Security Services",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p11",
+   "employer": "Shiv Shakti Enterprises",
+   "form": "one line",
+   "read": "Shiv Shakti Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q11",
+   "employer": "Shiv Shakti Enterprises",
+   "form": "to whom it may concern",
+   "read": "Shiv Shakti Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p12",
+   "employer": "Hanuman Traders",
+   "form": "one line",
+   "read": "Hanuman Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q12",
+   "employer": "Hanuman Traders",
+   "form": "to whom it may concern",
+   "read": "Hanuman Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p13",
+   "employer": "Sri Venkateswara Agencies",
+   "form": "one line",
+   "read": "Sri Venkateswara Agencies",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q13",
+   "employer": "Sri Venkateswara Agencies",
+   "form": "to whom it may concern",
+   "read": "Sri Venkateswara Agencies",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p14",
+   "employer": "Ambika Enterprises",
+   "form": "one line",
+   "read": "Ambika Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q14",
+   "employer": "Ambika Enterprises",
+   "form": "to whom it may concern",
+   "read": "Ambika Enterprises",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "amber:status",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p15",
+   "employer": "New India Traders",
+   "form": "one line",
+   "read": "New India Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found"
+   ]
+  },
+  {
+   "id": "q15",
+   "employer": "New India Traders",
+   "form": "to whom it may concern",
+   "read": "New India Traders",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p16",
+   "employer": "Patel Brothers",
+   "form": "one line",
+   "read": "Patel Brothers",
+   "verdict": "check",
+   "codes": [
+    "amber:brand",
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q16",
+   "employer": "Patel Brothers",
+   "form": "to whom it may concern",
+   "read": "Patel Brothers",
+   "verdict": "check",
+   "codes": [
+    "amber:brand",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p17",
+   "employer": "Mehta & Sons",
+   "form": "one line",
+   "read": "Mehta & Sons",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q17",
+   "employer": "Mehta & Sons",
+   "form": "to whom it may concern",
+   "read": "Mehta & Sons",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake",
+    "amber:status",
+    "amber:cluster",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p18",
+   "employer": "Annapurna Caterers",
+   "form": "one line",
+   "read": "Annapurna Caterers",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found"
+   ]
+  },
+  {
+   "id": "q18",
+   "employer": "Annapurna Caterers",
+   "form": "to whom it may concern",
+   "read": "Annapurna Caterers",
+   "verdict": "check",
+   "codes": [
+    "amber:not_found",
+    "green:no_cin"
+   ]
+  },
+  {
+   "id": "p19",
+   "employer": "Sunrise Courier Services",
+   "form": "one line",
+   "read": "Sunrise Courier Services",
+   "verdict": "check",
+   "codes": [
+    "amber:namesake"
+   ]
+  },
+  {
+   "id": "q19",
+   "employer": "Sunrise Courier Services",
+   "form": "to whom it may concern",
+   "read": "Sunrise Courier Services",
+   "verdict": "check",
+   "codes": [
+    "amber:status",
+    "green:no_cin"
+   ]
+  }
+ ]
+}

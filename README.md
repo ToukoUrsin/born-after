@@ -43,8 +43,15 @@ All cases (the first 17 fakes and 62 tenures were seen while building):
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
 | Born-After, any register flag | **73%** (95% CI 57%–86%) | 26% (18%–34%); employees 23% |
+| Born-After, red only | 14% (5%–24%) | 20% (13%–27%); employees 15% |
 | Plain language model, "is this claim likely false?" | 0% | 39% |
 | Plain language model, "should HR verify this by hand?" | 100% | 64% |
+
+Red alone is not a detector: most fakes give no legal form, so "not on the register" stays amber, and red fires mostly on founders' months before incorporation (flagged by design) and on employers older than their current entity. Use red to order the hand checks, and amber as "ask for the CIN".
+
+**Frontline format test.** 40 made-up letters from small shops, agencies and transport firms, in two plain formats ("worked as telecaller at …", "This is to certify … employed with us"): the employer was read in 40 of 40, none went red, and all 40 came back amber, because the company register cannot vouch for a proprietorship or partnership firm. For such letters Born-After's answer is "check the GST registration", not a verdict. Reproduce: `bun scripts/frontline.ts` (writes `eval/frontline.json`).
+
+What the date adds over a plain company-existence check: such a check passes the Cionix letter, because a Cionix exists on today's register. Born-After asks whether it existed when the job began, and it did not.
 
 The model (gpt-6-luna) believes every fake name when asked if it is false, and doubts about half of real careers when asked to be careful, with no record behind either answer. Born-After's misses are fakes that borrowed a real registered name (Nokia's NSN, G4S; E-Beam matches a real company, since struck off, so it gets only an amber status flag, which the count above does not include); its false alarms are employers older than their current entity (TCS before its 1995 incorporation, Indian arms of foreign firms) and names the register no longer carries (Star News, Times Now). 95% intervals are bootstrap (2,000 resamples). Reproduce: `bun scripts/eval.ts` (writes `numbers.json` and `eval/rows.jsonl`; model answers are cached in `eval/llm_cache.json`).
 
