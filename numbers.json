@@ -7,51 +7,51 @@
     "source": "MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
   },
   "cases": {
-    "fake_employers": 17,
-    "genuine_tenures": 62,
-    "genuine_employees": 17,
-    "genuine_founders": 45,
-    "genuine_hard": 30
+    "fake_employers": 37,
+    "genuine_tenures": 121,
+    "genuine_employees": 65,
+    "genuine_founders": 56,
+    "genuine_hard": 66
   },
   "born_after_any_flag": {
     "caught_fake": {
-      "value": 0.706,
+      "value": 0.757,
       "ci95": [
-        0.471,
-        0.882
+        0.622,
+        0.892
       ],
-      "n": 17
+      "n": 37
     },
     "false_alarm": {
-      "value": 0.435,
+      "value": 0.306,
       "ci95": [
-        0.306,
-        0.565
+        0.223,
+        0.388
       ],
-      "n": 62
+      "n": 121
     },
-    "false_alarm_employees": 0.529,
-    "false_alarm_founders": 0.4
+    "false_alarm_employees": 0.262,
+    "false_alarm_founders": 0.357
   },
   "born_after_red_only": {
     "caught_fake": {
-      "value": 0.176,
+      "value": 0.135,
       "ci95": [
-        0,
-        0.353
+        0.054,
+        0.243
       ],
-      "n": 17
+      "n": 37
     },
     "false_alarm": {
-      "value": 0.29,
+      "value": 0.198,
       "ci95": [
-        0.194,
-        0.403
+        0.132,
+        0.273
       ],
-      "n": 62
+      "n": 121
     },
-    "false_alarm_employees": 0.353,
-    "false_alarm_founders": 0.267
+    "false_alarm_employees": 0.169,
+    "false_alarm_founders": 0.232
   },
   "plain_llm_strict": {
     "caught_fake": {
@@ -60,18 +60,18 @@
         0,
         0
       ],
-      "n": 17
+      "n": 37
     },
     "false_alarm": {
-      "value": 0.548,
+      "value": 0.388,
       "ci95": [
-        0.419,
-        0.661
+        0.306,
+        0.471
       ],
-      "n": 62
+      "n": 121
     },
-    "false_alarm_employees": 0.294,
-    "false_alarm_founders": 0.644
+    "false_alarm_employees": 0.231,
+    "false_alarm_founders": 0.571
   },
   "plain_llm_cautious": {
     "caught_fake": {
@@ -80,18 +80,95 @@
         1,
         1
       ],
-      "n": 17
+      "n": 37
     },
     "false_alarm": {
-      "value": 0.806,
+      "value": 0.636,
       "ci95": [
-        0.694,
-        0.903
+        0.554,
+        0.719
       ],
-      "n": 62
+      "n": 121
     },
-    "false_alarm_employees": 0.588,
-    "false_alarm_founders": 0.889
+    "false_alarm_employees": 0.477,
+    "false_alarm_founders": 0.821
+  },
+  "held_out": {
+    "note": "Collected after the method was frozen and run once without changes.",
+    "cases": {
+      "fake_employers": 20,
+      "genuine_tenures": 59,
+      "genuine_employees": 48
+    },
+    "born_after_any_flag": {
+      "caught_fake": {
+        "value": 0.8,
+        "ci95": [
+          0.6,
+          0.95
+        ],
+        "n": 20
+      },
+      "false_alarm": {
+        "value": 0.169,
+        "ci95": [
+          0.068,
+          0.271
+        ],
+        "n": 59
+      },
+      "false_alarm_employees": 0.167,
+      "false_alarm_founders": 0.182,
+      "fakes_flagged": 16,
+      "real_flagged": 10,
+      "real_employees_flagged": 8
+    },
+    "plain_llm_strict": {
+      "caught_fake": {
+        "value": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n": 20
+      },
+      "false_alarm": {
+        "value": 0.22,
+        "ci95": [
+          0.119,
+          0.339
+        ],
+        "n": 59
+      },
+      "false_alarm_employees": 0.208,
+      "false_alarm_founders": 0.273,
+      "fakes_flagged": 0,
+      "real_flagged": 13,
+      "real_employees_flagged": 10
+    },
+    "plain_llm_cautious": {
+      "caught_fake": {
+        "value": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "n": 20
+      },
+      "false_alarm": {
+        "value": 0.458,
+        "ci95": [
+          0.322,
+          0.593
+        ],
+        "n": 59
+      },
+      "false_alarm_employees": 0.438,
+      "false_alarm_founders": 0.545,
+      "fakes_flagged": 20,
+      "real_flagged": 27,
+      "real_employees_flagged": 21
+    }
   },
   "baseline_model": "gpt-6-luna",
   "note": "Labels come from police, court and news reports (fakes) and public bios (genuine), not from the register. 'Founders' are bios that describe starting the company; their pre-incorporation months are flagged by design."

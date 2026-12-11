@@ -20,16 +20,26 @@ Each flag links to "how to verify by hand": the company on the MCA site, the EPF
 
 ## Measured
 Labels the register did not make (`eval/`, each row with its source URL and a quote):
-- **17 employers that police, courts or news called fake** (rackets in Bengaluru, Hyderabad, Delhi, Pune and others). The claimed start is taken as the article date, since the letter was in use by then.
-- **62 real tenures from public career histories**, 30 of them hard cases (renamed, merged or restructured employers). 45 describe founders starting their company, whose months before incorporation are flagged by design.
+- **37 employers that police, courts or news called fake** (job and certificate rackets in Bengaluru, Hyderabad, Delhi, Noida, Pune, Kochi, Lucknow and others). Sources give no claimed start, so the start is taken as the article date: the letter was in use by then.
+- **121 real tenures from public career histories**, 66 of them hard cases (renamed, merged or restructured employers). 56 describe founders starting their company, whose months before incorporation are flagged by design.
 
-| | Fake employers flagged | Real tenures flagged (false alarms) |
+**Held out.** 20 of the fakes and 59 of the real tenures (48 of them employees, not founders) were collected after the method was frozen and run once, unchanged:
+
+| Held out | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **71%** (95% CI 47%–88%) | 44% (31%–56%) |
-| Plain language model, "is this claim likely false?" | 0% | 55% |
-| Plain language model, "should HR verify this by hand?" | 100% | 81% |
+| Born-After, any register flag | **16 of 20** (80%, 95% CI 60%–95%) | **10 of 59** (17%, 7%–27%) |
+| Plain language model, "is this claim likely false?" | 0 of 20 | 13 of 59 |
+| Plain language model, "should HR verify this by hand?" | 20 of 20 | 27 of 59 |
 
-The model (gpt-6-luna) believes every fake name when asked if it is false, and doubts four in five real careers when asked to be careful. The register answers from a record. 95% intervals are bootstrap (2,000 resamples). Reproduce: `bun scripts/eval.ts` (writes `numbers.json` and `eval/rows.jsonl`; model answers are cached in `eval/llm_cache.json`).
+All cases (the first 17 fakes and 62 tenures were seen while building):
+
+| All | Fake employers flagged | Real tenures flagged (false alarms) |
+|---|---|---|
+| Born-After, any register flag | **76%** (95% CI 62%–89%) | 31% (22%–39%); employees 26% |
+| Plain language model, "is this claim likely false?" | 0% | 39% |
+| Plain language model, "should HR verify this by hand?" | 100% | 64% |
+
+The model (gpt-6-luna) believes every fake name when asked if it is false, and doubts about half of real careers when asked to be careful, with no record behind either answer. Born-After's misses are fakes that borrowed a real registered name (a struck-off E-Beam, Nokia's NSN); its false alarms are employers older than their current entity (TCS before its 1995 incorporation, Indian arms of foreign firms) and names the register no longer carries (Star News, Times Now). 95% intervals are bootstrap (2,000 resamples). Reproduce: `bun scripts/eval.ts` (writes `numbers.json` and `eval/rows.jsonl`; model answers are cached in `eval/llm_cache.json`).
 
 ## Data
 MCA company and LLP master data from the Ministry of Corporate Affairs' Corporate Data Management portal (mcacdm.nic.in), exported 11 Dec 2026 with registrations to 3 Dec 2026: 3,278,826 companies and 605,782 LLPs, all states. Name, CIN/LLPIN, registration date, status, class, paid-up capital and registered address. The register file is not in this repo (866 MB); the app ships it read-only in its image.

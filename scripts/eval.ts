@@ -16,7 +16,9 @@ const read = (prefix: string) =>
   readdirSync(DIR)
     .filter((f) => f.startsWith(prefix) && f.endsWith(".jsonl"))
     .sort()
-    .flatMap((f) => readFileSync(path.join(DIR, f), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)));
+    .flatMap((f) => readFileSync(path.join(DIR, f), "utf8").trim().split("\n").filter(Boolean).map((l) => ({ ...JSON.parse(l), _file: f })));
+// Collected after the method was frozen (11 Dec 2026 03:44 UTC) and run once without changes: the held-out set.
+const HELD_OUT = new Set(["fake_employers_more.jsonl", "genuine_employees.jsonl"]);
 
 const seen = new Set<string>();
 const uniq = <T extends { employer: string; start?: string }>(xs: T[]) =>
@@ -25,13 +27,14 @@ const uniq = <T extends { employer: string; start?: string }>(xs: T[]) =>
     return !seen.has(k) && !!seen.add(k);
   });
 // A fake-employer source gives no claimed start: the letter was in use by the article date, so its employment began no later.
-const pos = uniq(read("fake_employers").map((f) => ({ label: 1, employer: f.employer, start: f.claimed_start ?? f.date_published, url: f.url })));
+const pos = uniq(read("fake_employers").map((f) => ({ label: 1, employer: f.employer, start: f.claimed_start ?? f.date_published, url: f.url, held_out: HELD_OUT.has(f._file) })));
 const neg = uniq(
   read("genuine_").map((g) => ({
     label: 0,
     employer: g.employer,
     start: g.start,
     url: g.url,
+    held_out: HELD_OUT.has(g._file),
     hard: !!g.hard_case,
     founder: /found|started|launched|set up|establish|began|incorporat/i.test(g.quote ?? ""),
   })),
@@ -92,15 +95,16 @@ for (const c of [...pos, ...neg]) {
 writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 writeFileSync(path.join(DIR, "rows.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
 
-const P = rows.filter((r) => r.label === 1);
-const N = rows.filter((r) => r.label === 0);
+const P0 = rows.filter((r) => r.label === 1);
+const N0 = rows.filter((r) => r.label === 0);
+const P = P0, N = N0;
 type K = "ours" | "red" | "llm_strict" | "llm_cautious";
 const rate = (xs: any[], k: K) => (xs.length ? xs.filter((r) => r[k]).length / xs.length : 0);
 function rng(seed: number) {
   return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 }
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
-function withCi(k: K) {
+function withCi(k: K, P = P0, N = N0) {
   const R = rng(42);
   const rec: number[] = [];
   const fpr: number[] = [];
@@ -125,6 +129,18 @@ const numbers = {
   born_after_red_only: withCi("red"),
   plain_llm_strict: withCi("llm_strict"),
   plain_llm_cautious: withCi("llm_cautious"),
+  held_out: (() => {
+    const hp = P0.filter((r) => r.held_out), hn = N0.filter((r) => r.held_out);
+    const cnt = (xs: any[], k: K) => xs.filter((r) => r[k]).length;
+    const m = (k: K) => ({ ...withCi(k, hp, hn), fakes_flagged: cnt(hp, k), real_flagged: cnt(hn, k), real_employees_flagged: cnt(hn.filter((r) => !r.founder), k) });
+    return {
+      note: "Collected after the method was frozen and run once without changes.",
+      cases: { fake_employers: hp.length, genuine_tenures: hn.length, genuine_employees: hn.filter((r) => !r.founder).length },
+      born_after_any_flag: m("ours"),
+      plain_llm_strict: m("llm_strict"),
+      plain_llm_cautious: m("llm_cautious"),
+    };
+  })(),
   baseline_model: process.env.OPENAI_MODEL ?? "gpt-6-luna",
   note: "Labels come from police, court and news reports (fakes) and public bios (genuine), not from the register. 'Founders' are bios that describe starting the company; their pre-incorporation months are flagged by design.",
 };

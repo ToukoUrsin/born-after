@@ -233,6 +233,15 @@ export function groupOf(h: Hit): { brand: string; siblings: Hit[] } {
 let statsCache: Stats | null = null;
 let statsPromise: Promise<Stats> | null = null;
 
+// The register is a fixed export, so its counts are computed once and shipped as data-cache/stats.json.
+// Counting 3.9M rows on a cold 512 MB machine blocks the server for about 35 s.
+const STATS_FILE = process.env.STATS_FILE ?? "data-cache/stats.json";
+try {
+  statsCache = JSON.parse(await Bun.file(STATS_FILE).text()) as Stats;
+} catch {
+  statsCache = null;
+}
+
 export function stats(): Promise<Stats> {
   if (statsCache) return Promise.resolve(statsCache);
   statsPromise ??= new Promise((resolve) => {
