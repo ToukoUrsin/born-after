@@ -40,7 +40,7 @@ Labels the register did not make (`eval/`, each row with its source URL and a qu
 
 The language model rows are OpenAI's gpt-6-luna asked about each employer and start date with no register access (prompts in `scripts/eval.ts`); they show what asking a chatbot gives, not a strong baseline. The lookup-without-date row is the fair one: most catches come from the register lookup itself. The start date adds Cogent Solutions here (and Cionix in the build set), names that exist on today's register but did not when the letters were in use, and costs 5 false alarms on employers older than their current entity (TCS before its 1995 incorporation, Sun Microsystems, CNBC-TV18).
 
-Three held-out fakes come from one Noida racket that ran fake airline-job websites under the names Bretish, Pragati and Shankh Airways; SHANKH AVIATION PRIVATE LIMITED is a real 2023 company, so that row is a borrowed name rather than an invented one. Most held-out catches are amber (14 of 16): the fakes gave no legal form, so "not on the register" stays a request for the CIN rather than a red. Fixes made after that run (renamed companies) clear one more real tenure, Times Now, and later ones turn red to amber for large companies older than their legal entity (TCS), so the current version flags 16 of 20 fakes (2 red) and 9 of 59 real tenures (2 red; `held_out_current_method` in `numbers.json`); that is not a fresh test, so the table keeps the first run.
+Three held-out fakes come from one Noida racket that ran fake airline-job websites under the names Bretish, Pragati and Shankh Airways; SHANKH AVIATION PRIVATE LIMITED is a real 2023 company, so that row is a borrowed name rather than an invented one. Most held-out catches are amber (14 of 16): the fakes gave no legal form, so "not on the register" stays a request for the CIN rather than a red. Fixes made after that run (renamed companies) clear one more real tenure, Times Now, and later ones turn red to amber for large companies older than their legal entity (TCS), so the current version flags 17 of 20 fakes (2 red) and 9 of 59 real tenures (1 red; `held_out_current_method` in `numbers.json`); that is not a fresh test, so the table keeps the first run.
 
 **Second held-out run.** Separate agents then collected 40 more fake employers from police and news reports and 100 more salaried careers, after the method was frozen at tag `freeze-2`; the method was run once on them (rows in `eval/held_out_2_first_run.jsonl`). It did much worse:
 
@@ -70,7 +70,7 @@ All 113 fakes and 314 tenures, current method (the first 17 fakes and 62 tenures
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
 | Born-After, any register flag | **50%** (95% CI 42%–59%) | 23% (19%–28%); employees 21% |
-| Born-After, red only | 9% (4%–14%) | 6% (4%–9%); employees 4% |
+| Born-After, red only | 9% (4%–14%) | 7% (4%–10%); employees 3% |
 | Plain language model, "is this claim likely false?" | 0% | 20% |
 | Plain language model, "should HR verify this by hand?" | 92% | 43% |
 

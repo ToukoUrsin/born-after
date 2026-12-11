@@ -456,6 +456,14 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
             text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. ${conversionNote(match, matchedBy)}`,
             source: regSource(match),
           });
+        } else if (matchedBy === "alias" && ex.alias && /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
+          // The letter's legal name is not on the register; the match is a language model's guess at its successor.
+          flags.push({
+            level: "amber",
+            code: "born_after",
+            text: `${match.name}, which a language model names as the company behind "${ex.alias.asWritten}", was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. If that is the same company, the job is impossible; ask for the CIN to see which company it was.`,
+            source: regSource(match),
+          });
         } else {
           flags.push({
             level: "red",
