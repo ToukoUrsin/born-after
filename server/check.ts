@@ -157,7 +157,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
 
   // 2. CIN present?
-  const isLlp = ex.cinKind === "LLPIN" || match?.kind === 1 || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
+  const isLlp = ex.cinKind === "LLPIN" || (match?.kind === 1 && matchedBy !== "brand") || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
   // A typed-in employer has no letter to read a CIN from; only a letter that was read can be missing one.
   if (!ex.cin) {
     // Most real experience letters omit it, so on its own it is a note, not a flag.
@@ -298,7 +298,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
             level: "red",
             code: "born_after",
             text: matchedBy === "brand"
-              ? `No registered entity named "${ex.employer}" existed at the start date ${fmtDate(start)}: the earliest of ${sameName.length}, ${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later. If the employer was renamed, its CIN will show it.`
+              ? `No registered entity named "${ex.employer}" existed at the start date ${fmtDate(start)}: ${sameName.length > 1 ? `the earliest of ${sameName.length}, ` : "the only one, "}${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later. If the employer was renamed, its CIN will show it.`
               : `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}.`,
             source: regSource(match),
           });
