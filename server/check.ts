@@ -9,7 +9,7 @@ import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
-  "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "not_found",
+  "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "not_found", "alias", "brand",
   "status", "cluster", "no_cin", "no_start", "no_employer",
 ];
 
@@ -96,9 +96,11 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   let match: Hit | null = null;
   let sameName: Hit[] = [];
   let candidates: Hit[] = [];
+  let matchedBy: CheckResult["matchedBy"] = null;
   if (ex.employer) {
-    const r = resolveName(ex.employer, start?.iso, wantLlp || undefined);
+    const r = resolveName(ex.employer, start?.latest, wantLlp || undefined);
     match = r.match;
+    matchedBy = r.match ? (ex.alias ? "alias" : r.via ?? null) : null;
     sameName = r.sameName;
     candidates = r.candidates;
   }
@@ -106,6 +108,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   if (cinHit) {
     if (!ex.employer || sameEntityName(ex.employer, cinHit) || (match && match.rid === cinHit.rid)) {
       match = { ...cinHit, score: match?.rid === cinHit.rid ? match.score : ex.employer ? 1 : undefined };
+      matchedBy = "cin";
       candidates = [];
     } else {
       cinCompany = cinHit;
@@ -184,6 +187,25 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
+  if (match && matchedBy === "alias" && ex.alias) {
+    flags.push({
+      level: "amber",
+      code: "alias",
+      text: `"${ex.alias.asWritten}" is a trade name; the registered entity behind it is ${match.name}. Ask for a payslip or Form 16 from this entity.`,
+      source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
+    });
+  }
+
+  if (match && matchedBy === "brand") {
+    const fits = start && match.reg && match.reg <= start.latest;
+    flags.push({
+      level: "amber",
+      code: "brand",
+      text: `"${ex.employer}" is a brand, not a registered name. ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it; closest fit ${match.name}${fits ? ", registered before the start date" : ""} — ask which entity ran payroll.`,
+      source: `${regRow(match)} ${SOURCE_LINE}`,
+    });
+  }
+
   if (match) {
     // 6. Born after
     if (start && match.reg) {
@@ -240,6 +262,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     extracted: ex,
     cinInfo,
     match: match ? publicCompany(match) : null,
+    matchedBy,
     cinCompany: cinCompany ? publicCompany(cinCompany) : null,
     candidates: candidates.map(publicCompany),
     siblings: others.slice(0, 12).map(publicCompany),

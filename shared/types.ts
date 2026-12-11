@@ -31,6 +31,8 @@ export interface Extracted {
   signatory?: string;
   spans: Span[];
   via: "rules" | "llm" | "form";
+  /** Set when the letter's trade name was mapped to a registered name the register confirms. */
+  alias?: { asWritten: string; suggested: string[] };
 }
 
 export interface CinInfo {
@@ -70,6 +72,8 @@ export interface Flag {
     | "not_found"
     | "born_after"
     | "group_restructure"
+    | "brand"
+    | "alias"
     | "status"
     | "cluster"
     | "no_start";
@@ -83,6 +87,8 @@ export interface CheckResult {
   cinInfo: CinInfo | null;
   /** Register entity the letter's employer resolves to. */
   match: Company | null;
+  /** How the employer name was matched. */
+  matchedBy: "exact" | "fuzzy" | "brand" | "alias" | "cin" | null;
   /** Register entity that owns the CIN printed on the letter, when it differs from `match`. */
   cinCompany: Company | null;
   /** Closest register names when the employer is not found. */

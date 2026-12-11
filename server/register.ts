@@ -95,6 +95,8 @@ export function fts(tokens: string[], limit = 50, prefixLast = false): Hit[] {
 }
 
 export interface Resolution {
+  /** How the match was found: same normalised name, fuzzy name, or a brand that starts registered names. */
+  via?: "exact" | "fuzzy" | "brand";
   match: Hit | null;
   /** All rows with the same normalised name as the match. */
   sameName: Hit[];
@@ -124,7 +126,7 @@ export function resolveName(name: string, start?: string, wantLlp?: boolean): Re
       if (k.length) rows = k;
     }
     const ranked = rankSameName(rows, start);
-    return { match: { ...ranked[0], score: 1 }, sameName: ranked, candidates: [] };
+    return { via: "exact", match: { ...ranked[0], score: 1 }, sameName: ranked, candidates: [] };
   }
 
   const seen = new Map<number, Hit>();
@@ -139,14 +141,66 @@ export function resolveName(name: string, start?: string, wantLlp?: boolean): Re
   const scored = [...seen.values()]
     .map((h) => ({ ...h, score: Math.round(nameScore(toks, n, h.tokens, h.nsq) * 1000) / 1000 }))
     .sort((a, b) => b.score! - a.score! || (a.status === "Active" ? -1 : 1));
-  const top = scored[0];
+  // A one-letter slip in the distinctive first word is another company (PATNI is not PATLI).
+  const top = scored.find((h) => h.tokens[0] === toks[0] || h.nsq.startsWith(toks[0]));
   if (top && top.score! >= ACCEPT) {
     const same = rankSameName(scored.filter((h) => h.nsq === top.nsq), start);
-    return { match: { ...same[0], score: top.score }, sameName: same, candidates: [] };
+    return { via: "fuzzy", match: { ...same[0], score: top.score }, sameName: same, candidates: [] };
   }
+
+  // Brand: "Flipkart" on a CV or letterhead is not a registered name, but every
+  // "FLIPKART ..." entity on the register is. Match it when the brand is distinctive.
+  for (const v of brandVariants(name)) {
+    let rows = brandRows(v);
+    if (wantLlp !== undefined) {
+      const k = rows.filter((r) => (r.kind === 1) === wantLlp);
+      if (k.length) rows = k;
+    }
+    if (rows.length && rows.length <= BRAND_MAX) {
+      const ranked = rankBrand(rows, start);
+      return { via: "brand", match: { ...ranked[0], score: 0 }, sameName: ranked, candidates: [] };
+    }
+  }
+
   const uniq: Hit[] = [];
   for (const h of scored) if (!uniq.some((u) => u.nsq === h.nsq)) uniq.push(h);
   return { match: null, sameName: [], candidates: uniq.slice(0, 3) };
+}
+
+/** Trailing words a CV adds to a brand ("Ola Cabs", "Naukri.com", "Kotak Mahindra Group"). */
+const BRAND_TAIL = new Set(["GROUP", "CABS", "CLASSES", "COM", "IN", "INC", "CORP"]);
+/** More registered names than this starting with the words means a common word, not a brand. */
+export const BRAND_MAX = 40;
+
+/** Name variants to try as a brand: without a bracketed part, before a comma, the bracketed part, minus trailing CV words. */
+export function brandVariants(name: string): string[][] {
+  const raw = [name.replace(/\([^)]*\)/g, " "), name.split(",")[0], ...(name.match(/\(([^)]*)\)/g) ?? []).map((s) => s.slice(1, -1))];
+  const out: string[][] = [];
+  for (const r of raw) {
+    const t = normName(r).split(" ").filter(Boolean);
+    while (t.length > 1 && BRAND_TAIL.has(t[t.length - 1])) t.pop();
+    if (t.length && !out.some((o) => o.join(" ") === t.join(" "))) out.push(t);
+  }
+  return out;
+}
+
+/** Register rows whose first words spell the brand (spacing-insensitive: "ONE97" = "ONE 97"). */
+export function brandRows(words: string[]): Hit[] {
+  const qn = words.join("");
+  if (qn.length < 4 || (words.length === 1 && GENERIC.has(words[0])) || words.every((t) => GENERIC.has(t))) return [];
+  const rows = (q("SELECT * FROM co WHERE nsq >= ? AND nsq < ? LIMIT 2000").all(qn, qn + "~") as Row[]).map(toHit);
+  // Same first words, or the letter splits a word the register writes joined ("Mu Sigma" = "MUSIGMA ..."),
+  // never the reverse ("Unacademy" is not "UN ACADEMY ...").
+  return rows.filter((r) => r.tokens.slice(0, words.length).join(" ") === words.join(" ") || r.tokens[0] === qn);
+}
+
+/** Order a brand's entities: one registered by the start date and active first, else the oldest. */
+export function rankBrand(rows: Hit[], start?: string): Hit[] {
+  const fits = (h: Hit) => (start && h.reg && h.reg <= start ? 0 : 1);
+  const active = (h: Hit) => (h.status === "Active" ? 0 : 1);
+  return [...rows].sort(
+    (a, b) => fits(a) - fits(b) || (fits(a) === 0 ? active(a) - active(b) : 0) || (a.reg || "9").localeCompare(b.reg || "9"),
+  );
 }
 
 const GENERIC = new Set([

@@ -1,10 +1,11 @@
 // Born-After server: register checks over bun:sqlite (read-only) and the built frontend from dist/.
 import path from "node:path";
-import type { CheckResult, LetterInput } from "./shared/types.ts";
+import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
 import { llmEnabled, llmExtract, mergeLlm } from "./server/llm.ts";
-import { fts, publicCompany, resolveName, stats } from "./server/register.ts";
+import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
+import { aliases } from "./server/alias.ts";
 import { normName } from "./server/normalise.ts";
 
 const PORT = Number(process.env.PORT ?? 8080);
@@ -19,9 +20,27 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
     letters.map(async (l) => {
       let ex = mergeFields(extract(l.text ?? ""), l.fields);
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
-      return checkExtracted(String(l.id), ex);
+      const res = checkExtracted(String(l.id), ex);
+      return ex.employer && needsAlias(res) ? (await viaAlias(String(l.id), ex, res)) : res;
     }),
   );
+}
+
+/** Trade names: not on the register, or a brand whose entities all postdate the start. */
+const needsAlias = (r: CheckResult) =>
+  r.matchedBy === null || (r.matchedBy === "brand" && r.flags.some((f) => f.code === "born_after"));
+
+/** Try registered names a language model suggests for a trade name; keep only what the register confirms. */
+async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<CheckResult> {
+  const names = await aliases(ex.employer!);
+  const found = names
+    .map((n) => resolveName(n, ex.start?.latest))
+    .filter((r) => r.match && r.via === "exact")
+    .map((r) => r.match!);
+  if (!found.length) return res;
+  const best = rankBrand(found, ex.start?.latest)[0];
+  if (res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
+  return checkExtracted(id, { ...ex, employer: best.name, alias: { asWritten: ex.employer!, suggested: names } });
 }
 
 async function api(req: Request, url: URL): Promise<Response> {

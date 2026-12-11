@@ -1,0 +1,54 @@
+// Trade names ("Ola", "Byju's") are not on the register. A language model suggests the registered
+// legal names behind a trade name; only names the register itself confirms are used.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { llmEnabled } from "./llm.ts";
+
+const MODEL = process.env.OPENAI_MODEL ?? "gpt-6-luna";
+const FILE = process.env.ALIAS_CACHE ?? "data-cache/aliases.json";
+const cache: Record<string, string[]> = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : {};
+
+const PROMPT = `You know Indian companies. Given a brand or trade name an employee wrote on a CV or letter,
+list the legal entity names registered in India (companies or LLPs on the MCA register) that operate or operated it,
+including former registered names. Only names you are confident of; [] if unsure or not an Indian entity.
+Answer JSON only: {"names": [string, ...]} (at most 5).`;
+
+export const aliasKey = (name: string) => name.trim().toUpperCase().replace(/\s+/g, " ");
+
+export function cachedAliases(name: string): string[] | undefined {
+  return cache[aliasKey(name)];
+}
+
+export async function aliases(name: string): Promise<string[]> {
+  const k = aliasKey(name);
+  if (cache[k]) return cache[k];
+  if (!llmEnabled()) return [];
+  let out: string[] = [];
+  try {
+    const res = await fetch(`${process.env.OPENAI_BASE_URL!.replace(/\/$/, "")}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+      body: JSON.stringify({
+        model: MODEL,
+        temperature: 0,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: PROMPT },
+          { role: "user", content: name.slice(0, 200) },
+        ],
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return [];
+    const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const raw = body.choices?.[0]?.message?.content ?? "";
+    const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+    out = Array.isArray(j.names) ? j.names.filter((s: unknown) => typeof s === "string" && s.trim()).slice(0, 5) : [];
+  } catch {
+    return [];
+  }
+  cache[k] = out;
+  try {
+    writeFileSync(FILE, JSON.stringify(cache, null, 1));
+  } catch {}
+  return out;
+}
