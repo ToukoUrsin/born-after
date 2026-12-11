@@ -23,7 +23,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       // A name in Devanagari cannot match the register, which is in Latin letters.
       if (ex.employer && /[\u0900-\u097F]/.test(ex.employer)) {
         const latin = await llmLatin(ex.employer);
-        if (latin) ex = { ...ex, employer: latin, via: "llm" };
+        if (latin) ex = { ...ex, employer: latin, latinFrom: ex.employer, via: "llm" };
       }
       const res = checkExtracted(String(l.id), ex);
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.

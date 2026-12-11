@@ -291,7 +291,16 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
   const legalForm = !!ex.employer && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer);
   const older = ex.employer && !match && legalForm && !look ? olderKin(ex.employer, start?.latest) : null;
-  if (ex.employer && !match && ex.firm) {
+  if (ex.employer && !match && ex.latinFrom) {
+    flags.push({
+      level: "amber",
+      code: "not_found",
+      text: `The letter writes the employer in Devanagari ("${ex.latinFrom}"). Spelled in English letters as ${ex.employer}, it is not on the register, but the register's spelling may differ: ask for the CIN.`,
+      source: candidates.length
+        ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
+        : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,
+    });
+  } else if (ex.employer && !match && ex.firm) {
     flags.push({
       level: "amber",
       code: "not_found",
