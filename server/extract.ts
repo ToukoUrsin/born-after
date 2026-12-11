@@ -124,15 +124,18 @@ type Role = "start" | "end" | "issue" | null;
 function roleOf(text: string, d: FoundDate): Role {
   const before = text.slice(Math.max(0, d.start - 60), d.start);
   if (ISSUE_KW.test(before)) return "issue";
-  const lastIdx = (re: RegExp) => {
-    let i = -1;
-    for (const m of before.matchAll(re)) i = m.index! + m[0].length;
-    return i;
+  const last = (re: RegExp) => {
+    let i = -1, w = "";
+    for (const m of before.matchAll(re)) (i = m.index! + m[0].length), (w = m[0]);
+    return { i, w };
   };
-  const s = lastIdx(START_KW), e = lastIdx(END_KW);
+  const S = last(START_KW), En = last(END_KW);
+  const s = S.i, e = En.i;
   if (s < 0 && e < 0) return null;
   const nearest = Math.max(s, e);
   if (before.length - nearest > 45) return null;
+  // "relieved from your duties with effect from 30 April 2012": the "from" belongs to the relieving, not the joining.
+  if (s > e && e >= 0 && /^(from|w\.?\s?e\.?\s?f\.?)$/i.test(S.w) && /^(relieved|relieving|resign\w*|separat\w*|last\s+working\s+day|leaving|left|exit)$/i.test(En.w)) return "end";
   return s > e ? "start" : "end";
 }
 

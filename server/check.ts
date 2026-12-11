@@ -395,7 +395,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "brand",
-      text: `"${ex.employer}" is a brand, not a registered name. ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it; closest fit ${match.name}${match.status && match.status !== "Active" ? ` (${match.status})` : ""}${fits ? ", registered before the start date" : ""} — ask which entity ran payroll.`,
+      text: `${/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer ?? "") ? `No company of exactly the name "${ex.employer}" is on the register.` : `"${ex.employer}" is a brand, not a registered name.`} ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it; closest fit ${match.name}${match.status && match.status !== "Active" ? ` (${match.status})` : ""}${fits ? ", registered before the start date" : ""} — ask which entity ran payroll.`,
       source: `${regRow(match)} ${SOURCE_LINE}`,
     });
   }

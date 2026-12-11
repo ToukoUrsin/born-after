@@ -3,7 +3,7 @@ import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
-import { llmEnabled, llmExtract, llmFounded, llmLatin, mergeLlm } from "./server/llm.ts";
+import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases } from "./server/alias.ts";
 import { normName } from "./server/normalise.ts";
@@ -28,12 +28,12 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       const res = await olderBusiness(checkExtracted(String(l.id), ex));
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.
       const lookalike = res.flags.some((f) => f.code === "near_name") && !res.match;
-      if (!ex.employer || !needsAlias(res, ex.employer)) return res;
+      if (!ex.employer || !needsAlias(res, ex.employer)) return formerCompany(res);
       const next = await viaAlias(String(l.id), ex, res);
       // The model "corrects" Infosis to INFOSYS; a real brand (Vistara) maps to another name (TATA SIA AIRLINES).
       const first = (s: string) => normName(s).split(" ")[0] ?? "";
-      if (lookalike && next.match && oneOff(first(ex.employer), first(next.match.name))) return res;
-      return olderBusiness(next);
+      if (lookalike && next.match && oneOff(first(ex.employer), first(next.match.name))) return formerCompany(res);
+      return formerCompany(await olderBusiness(next));
     }),
   );
 }
@@ -49,12 +49,32 @@ async function olderBusiness(res: CheckResult): Promise<CheckResult> {
   // Large (₹100 crore paid up) or listed (CIN starting with L) companies only: their history is public.
   if (i < 0 || !m || ((m.paid ?? 0) < 1e9 && !/^L/.test(m.id)) || !start || !llmEnabled()) return res;
   const f = await llmFounded(m.name);
-  if (!f || f.year > Number(start.slice(0, 4))) return res;
+  // Strictly earlier: "began 1994 as a newly incorporated bank" for a January 1994 start is no reason to soften the red.
+  if (!f || f.year >= Number(start.slice(0, 4))) return res;
   const flags = res.flags.slice();
   flags[i] = {
     ...flags[i]!,
     level: "amber",
     text: `${flags[i]!.text} But the business is older than this company: ${f.how} (a language model's answer, not the register). Ask which entity ran payroll.`,
+  };
+  return { ...res, flags, verdict: verdictOf(flags) };
+}
+
+/**
+ * The register lists today's companies only. A red "not on the register" for a legal name the model knows as a real
+ * company that merged, was renamed or closed (Daksh eServices, now part of IBM India) becomes amber.
+ */
+async function formerCompany(res: CheckResult): Promise<CheckResult> {
+  const i = res.flags.findIndex((f) => f.code === "not_found" && f.level === "red");
+  const name = res.extracted.employer;
+  if (i < 0 || res.match || !name || !llmEnabled()) return res;
+  const f = await llmFormer(name);
+  if (!f) return res;
+  const flags = res.flags.slice();
+  flags[i] = {
+    ...flags[i]!,
+    level: "amber",
+    text: `Not on today's register, which drops merged and closed companies. A language model says: ${f.what.replace(/\.$/, "")} (not the register). Ask for the CIN: the MCA keeps the record of a merged company.`,
   };
   return { ...res, flags, verdict: verdictOf(flags) };
 }

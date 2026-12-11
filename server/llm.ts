@@ -151,3 +151,50 @@ export function mergeLlm(ex: Extracted, llm: Partial<Extracted> | null): Extract
   }
   return out;
 }
+
+const FORMER_FILE = process.env.FORMER_CACHE ?? "data-cache/former.json";
+const formerCache: Record<string, { what: string } | null> = (() => {
+  try {
+    return JSON.parse(require("node:fs").readFileSync(FORMER_FILE, "utf8"));
+  } catch {
+    return {};
+  }
+})();
+/**
+ * What became of a company that is not on today's register (Daksh eServices became IBM Daksh and merged into IBM India).
+ * Null unless the model knows the company by this exact legal name.
+ */
+export async function llmFormer(name: string): Promise<{ what: string } | null> {
+  const key = name.trim().toUpperCase().replace(/\s+/g, " ");
+  if (key in formerCache) return formerCache[key];
+  if (!llmEnabled()) return null;
+  let out: { what: string } | null = null;
+  try {
+    const res = await fetch(`${process.env.OPENAI_BASE_URL!.replace(/\/$/, "")}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+      body: JSON.stringify({
+        model: MODEL,
+        temperature: 0,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: 'You know Indian companies. The user gives a company legal name that is not on the MCA register today. If you know for certain that an Indian company with exactly this legal name employed people and was later merged into another company, acquired and renamed, or closed, say what became of it. If you do not know this exact company, answer null: many such names are invented. Answer JSON only: {"known": boolean, "what": string | null (at most 14 words, e.g. "renamed IBM Daksh in 2004, merged into IBM India in 2011")}' },
+          { role: "user", content: name.slice(0, 200) },
+        ],
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const raw = body.choices?.[0]?.message?.content ?? "";
+    const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+    if (j.known === true && typeof j.what === "string" && j.what.trim()) out = { what: j.what.trim().slice(0, 140) };
+  } catch {
+    return null;
+  }
+  formerCache[key] = out;
+  try {
+    require("node:fs").writeFileSync(FORMER_FILE, JSON.stringify(formerCache, null, 1));
+  } catch {}
+  return out;
+}

@@ -61,4 +61,9 @@ Authorised Signatory`;
     expect(e.cinKind).toBe("LLPIN");
     expect(e.start?.iso).toBe("2012-01-01");
   });
+
+  test("a relieving date after 'with effect from' is the end, not the start", () => {
+    const e = extract("Kotak Mahindra Bank Limited\nRelieving Letter\nThis is to confirm that Candidate 07 has been relieved from the services of the bank with effect from 30 April 2012. Candidate 07 joined us on 2 June 2008 as Branch Manager.");
+    expect(e.start?.iso).toBe("2008-06-02");
+  });
 });
