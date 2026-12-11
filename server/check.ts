@@ -232,7 +232,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "no_employer",
-      text: "No employer name found on the letter.",
+      text: start ? "No employer name found on the letter." : "This does not read as an employment letter: no employer name and no date found. Check the file.",
       source: "Letter text",
     });
   }
