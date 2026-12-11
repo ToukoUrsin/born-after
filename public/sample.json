@@ -530,7 +530,7 @@
      {
       "field": "employer",
       "start": 302,
-      "end": 332
+      "end": 331
      },
      {
       "field": "employer",
@@ -541,7 +541,7 @@
     "via": "rules",
     "cin": "L74999KA2017PLC099619",
     "cinKind": "CIN",
-    "employer": "Ola Electric Mobility Limited.",
+    "employer": "Ola Electric Mobility Limited",
     "start": {
      "iso": "2015-01-05",
      "latest": "2015-01-05",
@@ -1114,7 +1114,7 @@
      {
       "field": "employer",
       "start": 298,
-      "end": 324
+      "end": 323
      },
      {
       "field": "employer",
@@ -1130,7 +1130,7 @@
     "via": "rules",
     "cin": "U62099KA2013PLC097389",
     "cinKind": "CIN",
-    "employer": "Razorpay Software Limited.",
+    "employer": "Razorpay Software Limited",
     "start": {
      "iso": "2011-06-20",
      "latest": "2011-06-20",
@@ -1319,7 +1319,7 @@
      {
       "field": "employer",
       "start": 279,
-      "end": 295
+      "end": 294
      },
      {
       "field": "employer",
@@ -1335,7 +1335,7 @@
     "via": "rules",
     "cin": "U80902MH2012PTC258559",
     "cinKind": "CIN",
-    "employer": "PhonePe Limited.",
+    "employer": "PhonePe Limited",
     "start": {
      "iso": "2016-09-01",
      "latest": "2016-09-01",
@@ -1490,7 +1490,7 @@
     {
      "level": "red",
      "code": "cin_other",
-     "text": "The CIN on the letter belongs to UPGRAD EDUCATION PRIVATE LIMITED, not PhonePe Limited..",
+     "text": "The CIN on the letter belongs to UPGRAD EDUCATION PRIVATE LIMITED, not PhonePe Limited.",
      "source": "MCA register row U80902MH2012PTC258559: UPGRAD EDUCATION PRIVATE LIMITED, registered 2012-12-11, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026) A renamed company keeps its CIN: check its name history on the MCA site."
     }
    ],
@@ -2205,7 +2205,7 @@
      {
       "field": "employer",
       "start": 301,
-      "end": 339
+      "end": 338
      },
      {
       "field": "employer",
@@ -2216,7 +2216,7 @@
     "via": "rules",
     "cin": "U62011AP2024PTC113629",
     "cinKind": "CIN",
-    "employer": "Kintsugi Technologies Private Limited.",
+    "employer": "Kintsugi Technologies Private Limited",
     "start": {
      "iso": "2024-04-01",
      "latest": "2024-04-01",
@@ -2951,7 +2951,7 @@
      {
       "field": "employer",
       "start": 274,
-      "end": 288
+      "end": 287
      },
      {
       "field": "employer",
@@ -2967,7 +2967,7 @@
     "via": "rules",
     "cin": "L32102KA1945PLC020800",
     "cinKind": "CIN",
-    "employer": "Wipro Limited.",
+    "employer": "Wipro Limited",
     "start": {
      "iso": "2014-01-20",
      "latest": "2014-01-20",
@@ -3619,7 +3619,7 @@
      {
       "field": "employer",
       "start": 286,
-      "end": 318
+      "end": 317
      },
      {
       "field": "employer",
@@ -3635,7 +3635,7 @@
     "via": "rules",
     "cin": "L52600MH2012PLC230136",
     "cinKind": "CIN",
-    "employer": "FSN E-Commerce Ventures Limited.",
+    "employer": "FSN E-Commerce Ventures Limited",
     "start": {
      "iso": "2015-10-01",
      "latest": "2015-10-01",

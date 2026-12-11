@@ -225,7 +225,7 @@ CASES.forEach((c, i) => {
   results.push(r);
 
   // Self-check: the sample must say what it was built to say.
-  const codes = r.flags.map((f) => f.code);
+  const codes: string[] = r.flags.map((f) => f.code);
   if (r.verdict !== c.verdict) problems.push(`${id} ${c.employer}: verdict ${r.verdict}, want ${c.verdict} (${codes})`);
   for (const k of c.codes) if (!codes.includes(k)) problems.push(`${id} ${c.employer}: missing ${k} (${codes})`);
   if (r.extracted.start?.iso !== c.start) problems.push(`${id}: start read as ${r.extracted.start?.iso}, want ${c.start}`);

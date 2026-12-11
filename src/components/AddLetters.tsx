@@ -1,0 +1,198 @@
+import type { Company, LetterInput } from "@shared/types";
+import { FileUp, Loader2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { fileText, searchCompany } from "@/lib/api";
+import { cn } from "@/lib/utils";
+
+let counter = 0;
+const nextId = () => `U${Date.now().toString(36)}${counter++}`;
+
+export function AddLetters({ onSubmit }: { onSubmit: (letters: (LetterInput & { name?: string })[]) => Promise<void> }) {
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+
+  const run = async (fn: () => Promise<(LetterInput & { name?: string })[]>) => {
+    setBusy(true);
+    setError("");
+    try {
+      const letters = (await fn()).filter((l) => (l.text && l.text.trim()) || l.fields);
+      if (!letters.length) throw new Error("No text found to check.");
+      await onSubmit(letters);
+      setStatus("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Tabs defaultValue="drop" className="gap-4">
+      <TabsList>
+        <TabsTrigger value="drop">Files</TabsTrigger>
+        <TabsTrigger value="paste">Paste</TabsTrigger>
+        <TabsTrigger value="quick">Quick check</TabsTrigger>
+      </TabsList>
+      <TabsContent value="drop">
+        <DropZone
+          busy={busy}
+          onFiles={(files) =>
+            run(async () => {
+              const out = [];
+              for (const f of files) out.push({ id: nextId(), name: f.name, text: await fileText(f, setStatus) });
+              return out;
+            })
+          }
+        />
+      </TabsContent>
+      <TabsContent value="paste">
+        <Paste busy={busy} onText={(text) => run(async () => [{ id: nextId(), text }])} />
+      </TabsContent>
+      <TabsContent value="quick">
+        <Quick busy={busy} onCheck={(employer, start) => run(async () => [{ id: nextId(), fields: { employer, start } }])} />
+      </TabsContent>
+      {(status || error) && (
+        <p className={cn("text-sm", error ? "text-red" : "text-muted-foreground")} role={error ? "alert" : "status"}>
+          {error || status}
+        </p>
+      )}
+    </Tabs>
+  );
+}
+
+function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (f: File[]) => void }) {
+  const [over, setOver] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <div
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        if (e.dataTransfer.files.length) onFiles([...e.dataTransfer.files]);
+      }}
+      className={cn(
+        "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed px-6 py-10 text-center transition-colors",
+        over ? "border-foreground/40 bg-card" : "border-border",
+      )}
+    >
+      {busy ? <Loader2 className="text-muted-foreground size-5 animate-spin" /> : <FileUp className="text-muted-foreground size-5" />}
+      <p className="text-sm">Drop experience letters here</p>
+      <p className="text-muted-foreground text-xs">PDF, photo or scan, or .txt. Files stay in your browser; only the text is checked.</p>
+      <Button variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
+        Choose files
+      </Button>
+      <input
+        ref={input}
+        type="file"
+        multiple
+        accept=".pdf,.txt,image/*,application/pdf,text/plain"
+        className="hidden"
+        onChange={(e) => {
+          if (e.target.files?.length) onFiles([...e.target.files]);
+          e.target.value = "";
+        }}
+      />
+    </div>
+  );
+}
+
+function Paste({ busy, onText }: { busy: boolean; onText: (t: string) => void }) {
+  const [text, setText] = useState("");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onText(text);
+      }}
+    >
+      <Textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Paste the text of one experience letter"
+        className="min-h-40"
+        aria-label="Letter text"
+      />
+      <Button type="submit" disabled={busy || text.trim().length < 20} className="self-start">
+        {busy && <Loader2 className="animate-spin" />} Check letter
+      </Button>
+    </form>
+  );
+}
+
+function Quick({ busy, onCheck }: { busy: boolean; onCheck: (employer: string, start: string) => void }) {
+  const [name, setName] = useState("");
+  const [date, setDate] = useState("");
+  const [hits, setHits] = useState<Company[]>([]);
+  const [focus, setFocus] = useState(false);
+  useEffect(() => {
+    if (name.trim().length < 3) {
+      setHits([]);
+      return;
+    }
+    const ac = new AbortController();
+    const t = setTimeout(() => searchCompany(name, ac.signal).then(setHits).catch(() => {}), 180);
+    return () => {
+      clearTimeout(t);
+      ac.abort();
+    };
+  }, [name]);
+  return (
+    <form
+      className="flex flex-col gap-3 sm:flex-row sm:items-end"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onCheck(name, date);
+      }}
+    >
+      <label className="relative flex flex-1 flex-col gap-1.5 text-sm">
+        Company name
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onFocus={() => setFocus(true)}
+          onBlur={() => setTimeout(() => setFocus(false), 150)}
+          placeholder="As written on the letter"
+          autoComplete="off"
+        />
+        {focus && hits.length > 0 && (
+          <ul className="bg-popover absolute top-full z-10 mt-1 w-full overflow-hidden rounded-lg border shadow-md">
+            {hits.slice(0, 6).map((h) => (
+              <li key={h.id}>
+                <button
+                  type="button"
+                  className="hover:bg-accent flex w-full justify-between gap-3 px-3 py-2 text-left text-sm"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    setName(h.name);
+                    setFocus(false);
+                  }}
+                >
+                  <span className="truncate">{h.name}</span>
+                  <span className="text-muted-foreground shrink-0 tabular-nums">{h.reg.slice(0, 4)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </label>
+      <label className="flex flex-col gap-1.5 text-sm sm:w-44">
+        Joining date
+        <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} max="2026-12-31" min="1900-01-01" />
+      </label>
+      <Button type="submit" disabled={busy || name.trim().length < 2 || !date}>
+        {busy && <Loader2 className="animate-spin" />} Check
+      </Button>
+    </form>
+  );
+}

@@ -1,0 +1,57 @@
+import type { CheckResult, Company, LetterInput, Stats } from "@shared/types";
+
+export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[]> {
+  const res = await fetch("/api/check", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ letters }),
+  });
+  if (!res.ok) throw new Error(`The checker answered ${res.status}. Try again in a moment.`);
+  return res.json();
+}
+
+export async function searchCompany(q: string, signal?: AbortSignal): Promise<Company[]> {
+  const res = await fetch(`/api/company?q=${encodeURIComponent(q)}`, { signal });
+  return res.ok ? res.json() : [];
+}
+
+export async function getStats(): Promise<Stats | null> {
+  try {
+    const res = await fetch("/api/stats");
+    return res.ok ? res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Text from a dropped file: PDF text layer, OCR for images, plain text otherwise. */
+export async function fileText(file: File, onStatus: (s: string) => void): Promise<string> {
+  const name = file.name.toLowerCase();
+  if (file.type === "application/pdf" || name.endsWith(".pdf")) {
+    onStatus(`Reading ${file.name}`);
+    const pdfjs = await import("pdfjs-dist");
+    const worker = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
+    pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+    const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+    const pages: string[] = [];
+    for (let i = 1; i <= Math.min(doc.numPages, 5); i++) {
+      const content = await (await doc.getPage(i)).getTextContent();
+      pages.push(
+        content.items.map((it) => ("str" in it ? it.str + (it.hasEOL ? "\n" : "") : "")).join(""),
+      );
+    }
+    const text = pages.join("\n").trim();
+    if (text.length > 40) return text;
+    onStatus(`${file.name} has no text layer; it needs a photo or scan of the page`);
+    return text;
+  }
+  if (file.type.startsWith("image/")) {
+    onStatus(`Reading ${file.name} (text recognition, first time takes a few seconds)`);
+    const { createWorker } = await import("tesseract.js");
+    const w = await createWorker("eng");
+    const { data } = await w.recognize(file);
+    await w.terminate();
+    return data.text;
+  }
+  return file.text();
+}

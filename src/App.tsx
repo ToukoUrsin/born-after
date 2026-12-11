@@ -1,7 +1,162 @@
-export default function App() {
+import type { CheckResult, LetterInput, Stats, Verdict } from "@shared/types";
+import { Plus, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { AddLetters } from "@/components/AddLetters";
+import { Footer } from "@/components/Footer";
+import { LetterDetail } from "@/components/LetterDetail";
+import { LetterRow } from "@/components/LetterRow";
+import { Button } from "@/components/ui/button";
+import { checkLetters, getStats } from "@/lib/api";
+import { byVerdict, LEVEL_DOT, SHORT_VERDICT, VERDICT } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+interface Item {
+  r: CheckResult;
+  text: string;
+  name?: string;
+}
+
+interface Sample {
+  note: string;
+  letters: { id: string; text: string; employer: string }[];
+  results: CheckResult[];
+}
+
+function Counters({ items, filter, setFilter }: { items: Item[]; filter: Verdict | null; setFilter: (v: Verdict | null) => void }) {
+  const n = (v: Verdict) => items.filter((i) => i.r.verdict === v).length;
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-2xl font-semibold tracking-tight">Did this company exist when the job started?</h1>
-    </main>
+    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by verdict">
+      {(["verify", "check", "clear"] as Verdict[]).map((v) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={filter === v}
+          onClick={() => setFilter(filter === v ? null : v)}
+          className={cn(
+            "focus-visible:ring-ring/50 flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors outline-none focus-visible:ring-[3px]",
+            filter === v ? "bg-foreground text-background border-foreground" : "bg-card hover:border-foreground/30",
+          )}
+        >
+          <span className={cn("size-2 rounded-full", LEVEL_DOT[VERDICT[v].level])} />
+          {SHORT_VERDICT[v]}
+          <span className="font-semibold tabular-nums">{n(v)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Board({ items, onOpen }: { items: Item[]; onOpen: (i: Item) => void }) {
+  return (
+    <ul className="-mx-3 flex flex-col sm:-mx-4">
+      {items.map((i) => (
+        <LetterRow key={i.r.id} r={i.r} employer={i.name} onOpen={() => onOpen(i)} />
+      ))}
+    </ul>
+  );
+}
+
+export default function App() {
+  const [sample, setSample] = useState<Item[] | null>(null);
+  const [note, setNote] = useState("");
+  const [mine, setMine] = useState<Item[]>([]);
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [filter, setFilter] = useState<Verdict | null>(null);
+  const [open, setOpen] = useState<Item | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    fetch("/sample.json")
+      .then((r) => r.json() as Promise<Sample>)
+      .then((s) => {
+        const text = new Map(s.letters.map((l) => [l.id, l.text]));
+        setNote(s.note);
+        setSample(s.results.map((r) => ({ r, text: text.get(r.id) ?? "" })).sort((a, b) => byVerdict(a.r, b.r)));
+      })
+      .catch(() => setLoadError(true));
+    getStats().then(setStats);
+  }, []);
+
+  const all = useMemo(() => [...mine, ...(sample ?? [])], [mine, sample]);
+  const show = (xs: Item[]) => (filter ? xs.filter((i) => i.r.verdict === filter) : xs);
+
+  const submit = async (letters: (LetterInput & { name?: string })[]) => {
+    const results = await checkLetters(letters.map(({ name: _n, ...l }) => l));
+    const items = results.map((r) => {
+      const l = letters.find((x) => x.id === r.id)!;
+      return { r, text: l.text ?? "", name: l.fields?.employer ?? l.name };
+    });
+    setMine((m) => [...items, ...m].sort((a, b) => byVerdict(a.r, b.r)));
+    setAdding(false);
+    setFilter(null);
+    if (items.length === 1) setOpen(items[0]);
+  };
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-10 pb-16 sm:pt-14 print:hidden">
+        <header className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-balance sm:text-[28px]">
+              Did this company exist when the job started?
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm">
+              {stats
+                ? `Each letter is checked against ${stats.total.toLocaleString("en-IN")} companies and LLPs on India's company register (MCA, exported 11 Dec 2026).`
+                : "Each letter is checked against India's company register (MCA company and LLP master data, exported 11 Dec 2026)."}
+            </p>
+          </div>
+          <Button
+            variant={adding ? "outline" : "default"}
+            className="shrink-0"
+            onClick={() => setAdding((a) => !a)}
+            aria-expanded={adding}
+          >
+            {adding ? <X /> : <Plus />}
+            <span className="hidden sm:inline">{adding ? "Close" : "Add letters"}</span>
+          </Button>
+        </header>
+
+        {adding && (
+          <section className="bg-card mt-8 rounded-xl border p-4 sm:p-5" aria-label="Add letters">
+            <AddLetters onSubmit={submit} />
+          </section>
+        )}
+
+        <div className="mt-8">
+          <Counters items={all} filter={filter} setFilter={setFilter} />
+        </div>
+
+        {mine.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-sm font-semibold">Your letters</h2>
+            <div className="mt-2">
+              <Board items={show(mine)} onOpen={setOpen} />
+            </div>
+          </section>
+        )}
+
+        <section className="mt-8">
+          <h2 className="text-sm font-semibold">Sample batch</h2>
+          <p className="text-muted-foreground mt-0.5 text-xs">{note || "Sample letters: synthetic people, real companies — the companies did nothing wrong"}</p>
+          <div className="mt-3">
+            {sample ? (
+              <Board items={show(sample)} onOpen={setOpen} />
+            ) : loadError ? (
+              <p className="text-red text-sm">The sample batch did not load. Reload the page.</p>
+            ) : (
+              <ul className="flex flex-col gap-3" aria-busy="true">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <li key={i} className="bg-muted h-28 animate-pulse rounded-xl" />
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <LetterDetail r={open?.r ?? null} text={open?.text ?? ""} onClose={() => setOpen(null)} />
+    </div>
   );
 }

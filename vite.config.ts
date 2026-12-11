@@ -5,6 +5,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
+  resolve: {
+    alias: {
+      "@shared": path.resolve(import.meta.dirname, "./shared"),
+      "@": path.resolve(import.meta.dirname, "./src"),
+    },
+  },
   server: { proxy: { "/api": "http://localhost:8080" } },
 });

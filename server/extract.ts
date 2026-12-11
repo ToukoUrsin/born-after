@@ -20,6 +20,7 @@ function clean(name: string): string {
   return name
     .replace(/^\s*m\s*\/\s*s\.?\s*/i, "")
     .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
+    .replace(/(?<!\b(?:pvt|ltd|co|inc|corp))\.+$/i, "")
     .replace(/\s+/g, " ")
     .trim();
 }

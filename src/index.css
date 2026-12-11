@@ -71,3 +71,25 @@
     font-feature-settings: "tnum" 1, "cv11" 1;
   }
 }
+
+::selection {
+  background: oklch(0.88 0.06 250);
+  color: var(--foreground);
+}
+html {
+  scrollbar-color: oklch(0.82 0.005 260) transparent;
+}
+
+@media print {
+  @page { margin: 16mm; }
+  body { background: white; }
+  .verification-note {
+    position: static !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .verification-note a { color: inherit; }
+}
