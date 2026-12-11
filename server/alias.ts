@@ -16,11 +16,24 @@ Answer JSON only: {"names": [string, ...]} (at most 5).`;
 
 export const aliasKey = (name: string) => name.trim().toUpperCase().replace(/\s+/g, " ");
 
+/** Hand-checked former and brand names with their public source (data-cache/renames.json). */
+export type Curated = { kind: "renamed" | "brand"; names: string[]; source: string; url: string };
+const RENAMES_FILE = process.env.RENAMES_FILE ?? "data-cache/renames.json";
+const renames: Record<string, Curated> = existsSync(RENAMES_FILE) ? JSON.parse(readFileSync(RENAMES_FILE, "utf8")) : {};
+const baseKey = (name: string) =>
+  name.toUpperCase().replace(/[.,()]/g, " ").replace(/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/g, " ").replace(/\s+/g, " ").trim();
+export function curated(name: string): Curated | undefined {
+  const k = baseKey(name);
+  return k.startsWith("_") ? undefined : renames[k];
+}
+
 export function cachedAliases(name: string): string[] | undefined {
-  return cache[aliasKey(name)];
+  return curated(name)?.names ?? cache[aliasKey(name)];
 }
 
 export async function aliases(name: string, refresh = false): Promise<string[]> {
+  const c = curated(name);
+  if (c) return c.names;
   const k = aliasKey(name);
   if (cache[k] && !refresh) return cache[k];
   if (!llmEnabled()) return [];

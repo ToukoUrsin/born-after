@@ -1,0 +1,27 @@
+{
+ "_note": "Hand-checked former and brand names, each with its public source. Keys drop the legal form.",
+ "KIRANAKART TECHNOLOGIES": {
+  "kind": "renamed",
+  "names": [
+   "Zepto Limited"
+  ],
+  "source": "renamed Zepto Private Limited in April 2025 (Business Standard, 16 Apr 2025), now Zepto Limited",
+  "url": "https://www.business-standard.com/companies/news/zepto-renames-parent-entity-kiranakart-technologies-tech-ipo-125041600653_1.html"
+ },
+ "KIRANAKART": {
+  "kind": "renamed",
+  "names": [
+   "Zepto Limited"
+  ],
+  "source": "renamed Zepto Private Limited in April 2025 (Business Standard, 16 Apr 2025), now Zepto Limited",
+  "url": "https://www.business-standard.com/companies/news/zepto-renames-parent-entity-kiranakart-technologies-tech-ipo-125041600653_1.html"
+ },
+ "MISHUK LABS": {
+  "kind": "brand",
+  "names": [
+   "Hireonix Apexinfo Private Limited"
+  ],
+  "source": "mishuklabs.com: \"Mishuk Labs is operated by Hireonix Apexinfo Private Limited\"",
+  "url": "https://www.mishuklabs.com/"
+ }
+}

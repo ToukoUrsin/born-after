@@ -5,7 +5,7 @@ import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.t
 import { extract } from "./server/extract.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
-import { aliases } from "./server/alias.ts";
+import { aliases, curated } from "./server/alias.ts";
 import { normName } from "./server/normalise.ts";
 
 const PORT = Number(process.env.PORT ?? 8080);
@@ -85,6 +85,8 @@ const LEGAL_FORM = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i;
 const needsAlias = (r: CheckResult, written: string) =>
   !r.flags.some((f) => f.code === "outside_register") && (
   r.matchedBy === null || r.matchedBy === "brand" ||
+  // IKYA HUMAN CAPITAL SOLUTIONS PRIVATE LIMITED was Quess Corp's name until 2015; a new company took it in 2021.
+  (r.matchedBy === "exact" && conflict(r) && !!r.match?.reg) ||
   // A register row without a registration date is an old-name shell, not an employer the date can be checked against.
   ((r.matchedBy === "exact" || r.matchedBy === "fuzzy") && !!r.match && !r.match.reg) ||
   // A near-miss spelling of a short trade name ("Practo" ~ "PRACTONICS") is not evidence of the employer.
@@ -110,7 +112,9 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
   // A conflicting match is only replaced by an entity that existed earlier; otherwise the confirmed legal entity wins
   // over a company that merely shares the brand word.
   if (conflict(res) && res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
-  const next = await checkExtracted(id, { ...ex, employer: best.name, alias: { asWritten: ex.employer!, suggested: names } });
+  const cur = curated(ex.employer!);
+  const reused = res.matchedBy === "exact" && conflict(res) && res.match && res.match.reg ? { name: res.match.name, id: res.match.id, reg: res.match.reg } : undefined;
+  const next = await checkExtracted(id, { ...ex, employer: best.name, alias: { asWritten: ex.employer!, suggested: names, ...(reused ? { reused } : {}), ...(cur ? { curated: { kind: cur.kind, source: cur.source, url: cur.url } } : {}) } });
   // An exact match that is merely no longer active is only swapped for a live alias that does not raise a new conflict.
   if (res.matchedBy === "exact" && !conflict(res) && conflict(next)) return res;
   return next;

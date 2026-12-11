@@ -113,14 +113,25 @@ function familyOf(employer: string): Hit[] {
   return big.length >= 2 && new Set(big.map((r) => r.state)).size === 1 ? big : [];
 }
 
-function conversionNote(m: Hit, by: CheckResult["matchedBy"]): string | null {
+function conversionNote(m: Hit, by: CheckResult["matchedBy"], written?: string, same: Hit[] = []): string | null {
   const own = m.kind === 0 ? m.id.slice(12, 15) : "";
   if (own === "GOI" || own === "SGC")
     return "It is a government company: many were formed from an older statutory body or department (ONGC in 1993, BSNL in 2000) — ask for the earlier body's records.";
-  if (m.kind === 1 && by !== "brand")
+  if (m.kind === 1 && by !== "brand") {
+    // A letter that says "Private Limited" was not written by a partnership firm. A company that became an LLP stays on
+    // the register under its old name with the status "Converted to LLP": without one, the excuse does not apply.
+    if (written && /\b(PRIVATE|PVT|LIMITED|LTD)\b/i.test(written) && !/\bLLP\b/i.test(written)) {
+      const conv = same.find((h) => h.kind === 0 && /convert/i.test(h.status ?? ""));
+      return conv
+        ? `The register's ${conv.name} (${conv.id}, registered ${fmtDate(conv.reg) || "date not recorded"}) shows "${conv.status}": the company became this LLP, so the employer may be older — ask for the company's CIN.`
+        : null;
+    }
     return "Partnership firms could convert into LLPs from 2009 (LLP Act 2008, s.55), so the firm may be older — ask for its firm registration.";
+  }
   return null;
 }
+
+const HONORIFIC = new Set(["SRI", "SHRI", "SHREE", "SREE", "SHRE", "SRIMATI", "SMT", "NEW", "THE", "M/S", "MS", "MAA", "OM", "JAI", "JAY"]);
 
 /** Words too common to tie a letter's name to a register name. */
 const GENERIC = new Set(["INDIA", "SERVICES", "SERVICE", "SOLUTIONS", "SOLUTION", "TECHNOLOGIES", "TECHNOLOGY", "GLOBAL",
@@ -132,7 +143,9 @@ const GENERIC = new Set(["INDIA", "SERVICES", "SERVICE", "SOLUTIONS", "SOLUTION"
  * LIMITED was Bajaj Allianz) and the export lists current names only, so a letter naming one is not proof of a fake.
  */
 export function bigKin(employer: string): Hit | null {
+  // "Sri", "Shree", "New" open thousands of unrelated names: the distinctive words start after them.
   const toks = normName(employer).split(" ").filter(Boolean);
+  while (toks.length > 1 && HONORIFIC.has(toks[0]!)) toks.shift();
   const first = toks[0];
   if (!first || first.length < 3 || GENERIC.has(first)) return null;
   const rest = toks.slice(1).filter((t) => !GENERIC.has(t));
@@ -362,13 +375,25 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   if (match && matchedBy === "alias" && ex.alias && nsq(ex.alias.asWritten) !== match.nsq) {
     // A letter that spells out a legal name the register does not carry is worth a question; a trade name is not.
     const legal = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten);
+    const cur = ex.alias.curated;
+    const when = fmtDate(match.reg) || "date not recorded";
     flags.push({
-      level: legal ? "amber" : "green",
+      level: cur ? (cur.kind === "brand" && legal ? "amber" : "green") : legal ? "amber" : "green",
       code: "alias",
-      text: legal
+      text: cur
+        ? cur.kind === "renamed"
+          ? `"${ex.alias.asWritten}" was ${cur.source}. The register lists it as ${match.name}, registered ${when}.`
+          : legal
+          ? `No company is called "${ex.alias.asWritten}". ${cur.source}: ${match.name}, registered ${when}. Ask for the CIN.`
+          : `"${ex.alias.asWritten}" is a brand of ${match.name}, registered ${when} (${cur.source}).`
+        : ex.alias.reused
+        ? `The register's ${ex.alias.reused.name} (${ex.alias.reused.id}) was incorporated ${fmtDate(ex.alias.reused.reg)}, after the start date. A language model says "${ex.alias.asWritten}" was the former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}: a name freed by a rename can be taken by a new company. Ask for the CIN to see which one it was.`
+        : legal
         ? `"${ex.alias.asWritten}" is not on the register under this name today (it may be a former name). A language model maps it to ${match.name}; ask for the CIN to confirm the entity.`
         : `"${ex.alias.asWritten}" is a trade or former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}.`,
-      source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
+      source: cur
+        ? `${cur.url}. ${regRow(match)} ${SOURCE_LINE}`
+        : `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
     });
   }
 
@@ -449,19 +474,19 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
             text: guardText(olderSibling),
             source: `${regRow(match)} Group company: ${regRow(olderSibling)} ${SOURCE_LINE}`,
           });
-        } else if (conversionNote(match, matchedBy)) {
+        } else if (conversionNote(match, matchedBy, ex.alias?.asWritten ?? ex.employer, sameName)) {
           flags.push({
             level: "amber",
             code: "born_after",
-            text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. ${conversionNote(match, matchedBy)}`,
+            text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. ${conversionNote(match, matchedBy, ex.alias?.asWritten ?? ex.employer, sameName)}`,
             source: regSource(match),
           });
-        } else if (matchedBy === "alias" && ex.alias && /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
+        } else if (matchedBy === "alias" && ex.alias && ex.alias.curated?.kind !== "renamed" && /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
           // The letter's legal name is not on the register; the match is a language model's guess at its successor.
           flags.push({
             level: "amber",
             code: "born_after",
-            text: `${match.name}, which a language model names as the company behind "${ex.alias.asWritten}", was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. If that is the same company, the job is impossible; ask for the CIN to see which company it was.`,
+            text: `${match.name}, which ${ex.alias.curated ? "the brand's own site" : "a language model"} names as the company behind "${ex.alias.asWritten}", was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. If that is the same company, the job is impossible; ask for the CIN to see which company it was.`,
             source: regSource(match),
           });
         } else {

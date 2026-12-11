@@ -19,7 +19,7 @@ Born-After reads a letter (PDF, photo, pasted text or a company name and joining
 5. **Status today**: struck off, dormant or vanished is amber; merged, converted or in insolvency is a note, because it says nothing about a letter from before.
 6. **Address cluster**: 10 or more companies registered at the same address, unless the company has ₹10 crore or more paid up (group head offices).
 7. **Start date in the future.**
-8. **Brands, trade names and renames**: "Ola" maps to ANI TECHNOLOGIES PRIVATE LIMITED, "Zomato" to ETERNAL LIMITED, "Shriram Transport Finance" to SHRIRAM FINANCE LIMITED, and an old legal name to the current one ("Grofers India Private Limited" to BLINK COMMERCE PRIVATE LIMITED, "Bundl Technologies Private Limited" to SWIGGY LIMITED). A language model suggests the registered name; only names the register confirms exactly are used, and the mapping is shown as a note. When no registered name is confirmed, the closest company sharing the brand word is shown as a guess (amber), never as the employer; it is red only when no entity of that name existed at the start date at all.
+8. **Brands, trade names and renames**: "Ola" maps to ANI TECHNOLOGIES PRIVATE LIMITED, "Zomato" to ETERNAL LIMITED, "Shriram Transport Finance" to SHRIRAM FINANCE LIMITED, and an old legal name to the current one ("Grofers India Private Limited" to BLINK COMMERCE PRIVATE LIMITED, "Bundl Technologies Private Limited" to SWIGGY LIMITED). A language model suggests the registered name; only names the register confirms exactly are used, and the mapping is shown as a note. A short hand-checked list (`data-cache/renames.json`, each entry with its public source) covers renames the model does not know, such as Kiranakart Technologies → Zepto. When a freed old name was taken by a new company (IKYA Human Capital Solutions, Quess Corp's name until 2015, re-registered by an unrelated company in 2021), the note says so instead of a red. When no registered name is confirmed, the closest company sharing the brand word is shown as a guess (amber), never as the employer; it is red only when no entity of that name existed at the start date at all.
 
 Results can be downloaded as CSV for a BGV tracker, and stay in the browser across reloads until cleared. Each flag links to "how to verify by hand": the company on the MCA site, the EPFO establishment search for PF payments in the claimed months, and Form 16 or the PF passbook from the candidate.
 
@@ -70,7 +70,7 @@ All 113 fakes and 314 tenures, current method (the first 17 fakes and 62 tenures
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
 | Born-After, any register flag | **50%** (95% CI 42%–59%) | 23% (19%–28%); employees 21% |
-| Born-After, red only | 9% (4%–14%) | 7% (4%–10%); employees 3% |
+| Born-After, red only | 9% (4%–14%) | 6% (4%–9%); employees 3% |
 | Plain language model, "is this claim likely false?" | 0% | 20% |
 | Plain language model, "should HR verify this by hand?" | 92% | 43% |
 
@@ -90,7 +90,7 @@ MCA company and LLP master data from the Ministry of Corporate Affairs' Corporat
 - Synthetic: the 24 sample letters on the first screen. They name real companies with invented employees and invented dates; the companies did nothing wrong.
 
 ## Limits
-- The register holds today's name of each company. A renamed company is found when the language model knows the rename (Zomato → Eternal). Otherwise a letter that gives the old legal name comes up "not on the register": amber when a large live company shares its main words (Bajaj Allianz General Insurance → BAJAJ GENERAL INSURANCE LIMITED), red when nothing close exists. The CIN settles it, because it stays the same after a rename.
+- The register holds today's name of each company. A renamed company is found when the language model knows the rename (Zomato → Eternal). Otherwise a letter that gives the old legal name comes up "not on the register": amber when a large live company shares its main words (Bajaj Allianz General Insurance → BAJAJ GENERAL INSURANCE LIMITED), red when nothing close exists. The CIN settles it, because it stays the same after a rename. Companies that merged into another or closed leave the export: when the model knows such a company by its exact legal name (Daksh eServices, part of IBM since 2004), its red becomes amber with the model's note.
 - The export is not complete: some live companies are missing from it (ICICI Prudential Life Insurance is one). Such a letter gets the amber above, not a clear. A name written in Devanagari is spelled in Latin letters by the language model before it is matched; if that spelling is not on the register, the letter gets amber, not red, since the register's spelling may differ.
 - A letter naming two employers is checked for one of them. Split it or use the quick check for the second.
 - It checks that the employer existed, not that the candidate worked there: a fake letter on a real company's name passes, and still needs the employer's or the PF record's answer.

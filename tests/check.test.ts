@@ -246,3 +246,14 @@ describe("frontline and renamed employers", () => {
     expect(r.flags.find((f) => f.code === "not_found")!.text).toContain("GST");
   });
 });
+
+describe("legal form and common prefixes", () => {
+  test("a Private Limited letter is not excused by an LLP of the same name formed later", () => {
+    const r = checkLetter({ id: "x", text: "Nexora Infotech Solutions Private Limited\nThis is to certify that Candidate 03 worked with Nexora Infotech Solutions Private Limited from 1 June 2014 to 31 May 2017 as Developer." });
+    expect(r.flags.find((f) => f.code === "born_after")?.level).toBe("red");
+  });
+  test("'Sri' does not tie an invented company to an unrelated large one", () => {
+    const r = checkLetter({ id: "x", text: "Sri Lakshmi Facility Services Private Limited\nThis is to certify that Candidate 04 worked with Sri Lakshmi Facility Services Private Limited from 1 June 2016 to 31 May 2019 as Supervisor." });
+    expect(r.flags.find((f) => f.code === "not_found")?.level).toBe("red");
+  });
+});
