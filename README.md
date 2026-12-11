@@ -54,14 +54,25 @@ Three held-out fakes come from one Noida racket that ran fake airline-job websit
 
 Why: this set is mostly job-seeker scams (fake placement agencies, call centres, immigration firms) and loan frauds rather than experience-letter mills, and 23 of the 40 names are real entries on the register: shell companies the rackets actually incorporated (Akreeta Infra, Xevax Pharma, CamelQ Software, Moleque Infotech) or unrelated firms with the same name. A register can only say such a company exists; the date can still catch it when a letter claims a start before incorporation, but the test used the report date, the latest start a letter could claim. 35 of the 100 careers are at employers that are not companies (SBI and other banks set up by an Act, RBI, ISRO, All India Radio, Indian Railways, BCCI, a foreign bank's branch, marked before the run); the register cannot list them, so 32 of them got "not on the register" (amber). Both runs are reported; neither was re-run.
 
-All 77 fakes and 221 tenures, current method (the first 17 fakes and 62 tenures were seen while building; the held-out ones were seen after their run):
+**Third held-out run.** Collected after tag `freeze-3` with a narrower brief (employer names printed on fake experience letters, salary slips or employment proof; careers begun in 2005 or later), run once (`eval/held_out_3_first_run.jsonl`). 26 of the 36 names turned out to be real employers whose letters were forged (IKEA, Marriott, PhonePe, eight public-sector companies in one loan fraud); a register check cannot catch those and does not try to. The other 10 were set up or used to issue false papers (a shell company, certificate sellers, firms that showed loan applicants as staff). The split was marked before the run.
+
+| Held out 3, first run | Fake-document employers flagged | Real careers flagged (false alarms) |
+|---|---|---|
+| Born-After, any register flag | 12 of 36; **6 of 10** issuers | 23 of 93; **8 of 51** at companies |
+| Born-After, red only | 1 of 36 | 1 of 93 |
+| Register lookup without the date | 12 of 36 | 22 of 93 |
+| Plain language model, "should HR verify this by hand?" | 28 of 36 | 21 of 93; 6 of 51 at companies |
+
+**All three blind runs together** (first runs only, 96 fake employers, 252 real careers, 175 of them at companies): Born-After flagged 45 of 96 fakes (47%) with false alarms on 33 of 175 careers at companies (19%) and 80 of 252 overall. The plain model told to be careful flagged 87 of 96 fakes, with false alarms on 60 of 175 at companies. The start date added little in these runs: a register lookup without it flagged 44 of 96. So Born-After is not a fraud detector. It is a fast first pass that shows the register row behind each answer, catches employers that were never registered, and tells HR which letters to verify first, through the company's registered office rather than the number printed on the letter.
+
+All 113 fakes and 314 tenures, current method (the first 17 fakes and 62 tenures were seen while building; the held-out ones were seen after their run):
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **57%** (95% CI 47%–68%) | 35% (29%–42%); employees 38% |
-| Born-After, red only | 12% (5%–20%) | 10% (6%–14%); employees 7% |
-| Plain language model, "is this claim likely false?" | 0% | 28% |
-| Plain language model, "should HR verify this by hand?" | 99% | 51% |
+| Born-After, any register flag | **50%** (95% CI 42%–59%) | 23% (19%–28%); employees 21% |
+| Born-After, red only | 9% (4%–14%) | 6% (4%–9%); employees 4% |
+| Plain language model, "is this claim likely false?" | 0% | 20% |
+| Plain language model, "should HR verify this by hand?" | 92% | 43% |
 
 Red alone is not a detector: most fakes give no legal form, so "not on the register" stays amber, and red fires mostly on founders' months before incorporation (flagged by design) and on employers older than their current entity. Use red to order the hand checks, and amber as "ask for the CIN".
 

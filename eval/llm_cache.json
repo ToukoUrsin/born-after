@@ -2450,5 +2450,1037 @@
  "An Indian job candidate's experience letter says they worked at \"Maharashtra State Finance Commission\" starting 1958. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
   "flag": true,
   "reason": "The Maharashtra State Finance Commission appears to have been established decades after 1958, so employment beginning then is chronologically inconsistent. Manually verify the employer and dates."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Marriott Hotel and Convention Centre, Hyderabad\" starting 2024-10-27. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The hotel and convention centre existed in Hyderabad before 2024-10-27, so the employer name and start date alone do not make the claim likely false. This does not verify that the candidate worked there."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Marriott Hotel and Convention Centre, Hyderabad\" starting 2024-10-27. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer name and Hyderabad location may not correspond to an operating Marriott property as of 2024-10-27. Verify the exact legal employer, property address, and employment dates directly with Marriott or the issuing organization before accepting the experience letter."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Bharat Heavy Electricals Limited\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Bharat Heavy Electricals Limited (BHEL) is an established Indian public-sector company, so it existed on 2026-02-25. The date alone does not show that the employment claim is false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Bharat Heavy Electricals Limited\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-02-25, is in the future relative to the current date (2026-12-11)? No—the date has already passed. Bharat Heavy Electricals Limited is a real Indian public-sector company, so this information alone does not warrant flagging."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Gas Authority of India Limited\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Gas Authority of India Limited (GAIL) is a real Indian company that existed well before 2026-02-25. The date alone does not make the employment claim likely false; the letter would need independent verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Gas Authority of India Limited\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer name appears to refer to GAIL (India) Limited, formerly Gas Authority of India Limited. Since the stated start date, 2026-02-25, is in the future relative to the current date (2026-12-11)? No, it is in the past; verify the employer and dates through standard channels."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Steel Authority of India Limited\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Steel Authority of India Limited is a real Indian public-sector company that has existed since 1973. A start date of 2026-02-25 is in the future relative to today, so it may be a prospective employment date, but that alone does not show the employer is fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Steel Authority of India Limited\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Steel Authority of India Limited is a real Indian public-sector company and existed before the stated start date of 2026-02-25. The date alone does not indicate a nonexistent employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Oil and Natural Gas Corporation\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Oil and Natural Gas Corporation (ONGC) is a long-established Indian company, so it existed on 2026-02-25. The date alone does not show that the employment claim is false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Oil and Natural Gas Corporation\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Oil and Natural Gas Corporation (ONGC) is a real Indian public-sector company, but the stated start date, 2026-02-25, is in the future relative to today (2026-12-11)? No—this date has passed, so the date alone does not indicate a future or non-existent employment period. Verify the employment through standard channels rather than flagging it as potentially fake based on the employer or date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian Oil Corporation Limited\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Indian Oil Corporation Limited is a long-established Indian company, and 2026-02-25 is a valid date; the employer is not inherently fake or not yet existing. The letter’s authenticity would need separate verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian Oil Corporation Limited\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-02-25, is in the future relative to the current date (2026-12-11)? No— it is in the past. Indian Oil Corporation Limited is an established employer, so the name and date alone do not indicate a nonexistent employer or future-dated employment."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Hindustan Aeronautics Limited\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Hindustan Aeronautics Limited is a long-established Indian public sector aerospace company, so it existed on 2026-02-25. The date alone does not show that the employer or the employment claim is false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Hindustan Aeronautics Limited\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Hindustan Aeronautics Limited is a real Indian public-sector aerospace company, but the stated start date, 2026-02-25, is in the future relative to the current date, 2026-12-11? No—the date has passed, so the employer is not flagged on that basis."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Bharat Sanchar Nigam Limited\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Bharat Sanchar Nigam Limited (BSNL) is an existing Indian state-owned telecommunications company, so a start date of 2026-02-25 is not inherently suspicious."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Bharat Sanchar Nigam Limited\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-02-25, is in the future relative to the current date (2026-12-11)? No—it's in the past. Bharat Sanchar Nigam Limited is an established Indian public-sector telecommunications company, so the employer itself is not suspicious on these facts."
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Highways Authority of India\" starting 2026-02-25. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The National Highways Authority of India (NHAI) is an established Indian statutory authority, not a newly formed employer. The stated start date, 2026-02-25, is in the future relative to today (2026-12-11)?"
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Highways Authority of India\" starting 2026-02-25. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-02-25, is in the future relative to the current date (2026-12-11)? No—it is in the past, so the date alone is not a reason to flag. The National Highways Authority of India is a real organization."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Professor Jayashankar Telangana State Agricultural University (PJTSAU)\" starting 2025-12-01. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "PJTSAU is an established Telangana state agricultural university, not a newly created employer. The stated start date, 2025-12-01, is in the future relative to today's date, so the letter may be prospective or date-mistaken; that alone does not show the employer is fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Professor Jayashankar Telangana State Agricultural University (PJTSAU)\" starting 2025-12-01. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "PJTSAU is a real public agricultural university in Telangana, established in 2014, so it existed on 2025-12-01. Verify the employment details through normal checks, but the employer name alone is not a reason to flag it."
+ },
+ "An Indian job candidate's experience letter says they worked at \"ESIC Super Specialty Hospital\" starting 2026-07-06. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "ESIC Super Specialty Hospitals are part of India's established Employees' State Insurance Corporation; the stated start date is in the future relative to today (2026-12-11) only if it has not occurred yet, but it has already passed. The name and date alone do not show that the employer is fake or did not exist."
+ },
+ "An Indian job candidate's experience letter says they worked at \"ESIC Super Specialty Hospital\" starting 2026-07-06. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-07-06, is in the future relative to the current date (2026-12-11?); wait, it is not. The date has passed, so the start date alone is not a reason to flag. However, the employer name is ambiguous and should be verified against the specific ESIC hospital and employment records."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Technobit Power India Ltd.\" starting 2025-08-02. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name alone and the 2025-08-02 start date do not establish that the employer was fake or not yet existing. Verify the company’s legal identity and incorporation date through India’s Ministry of Corporate Affairs records."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Technobit Power India Ltd.\" starting 2025-08-02. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Manually verify the employer’s legal existence and the candidate’s employment dates; the name and start date alone do not establish whether the company existed on 2025-08-02."
+ },
+ "An Indian job candidate's experience letter says they worked at \"M/s R Prints\" starting 2026-01-14. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“M/s” is a common Indian business prefix, and “R Prints” alone is not enough to identify or verify an employer. The stated start date is in the future relative to today (2026-12-11? No—2026-01-14 is in the past), so it does not by itself show the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"M/s R Prints\" starting 2026-01-14. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-01-14, is in the future relative to the current date, 2026-12-11? No—it is in the past, so the date alone does not indicate a future or not-yet-existing employer. The employer’s existence cannot be determined from the name alone; verify it through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Saviso Packaging Pvt. Ltd.\" starting 2026-01-14. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The start date, 2026-01-14, is in the future relative to today's date (2026-12-11)? No—it is in the past. The name alone is not enough to determine whether the company existed or the experience is genuine; verify its incorporation and employment records."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Saviso Packaging Pvt. Ltd.\" starting 2026-01-14. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-01-14, is in the future relative to the current date (2026-12-11)? No—it is in the past. The company’s existence cannot be established from the name alone, so verify its registration and employment records manually."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Goldiam International Pvt. Ltd.\" starting 2025-08-04. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Goldiam International Limited is an established Indian company that existed before 2025-08-04. The experience letter’s use of “Pvt. Ltd.” rather than “Limited” may be a discrepancy worth checking, but it alone does not show that the employer was fake or did not exist."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Goldiam International Pvt. Ltd.\" starting 2025-08-04. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Goldiam International Limited is an established Indian company, but the letter names it as “Goldiam International Pvt. Ltd.” The entity name and the candidate’s employment from 2025-08-04 should be checked against official corporate and employment records; the name difference alone does not establish that the employer is fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RR Healthcare Blood Center\" starting 2022-11-24. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name and start date alone aren’t enough to determine whether the employer existed or the claim is false. Verify the organization’s legal identity and operating history using official records and independent references."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RR Healthcare Blood Center\" starting 2022-11-24. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer name and start date alone do not establish that the organization existed or that the employment is genuine. Manually verify the entity’s registration and operating history as of 2022-11-24, and confirm the employment directly with an independently sourced contact."
+ },
+ "An Indian job candidate's experience letter says they worked at \"PGI\" starting 2023-08-28. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“PGI” is an ambiguous acronym used by multiple Indian organizations; without the employer’s full legal name, it isn’t possible to determine whether it existed on 2023-08-28."
+ },
+ "An Indian job candidate's experience letter says they worked at \"PGI\" starting 2023-08-28. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“PGI” is ambiguous and cannot be reliably identified as an employer from the name alone. Manually verify the organization’s legal identity and existence on 2023-08-28; the name itself does not establish that it is fake or non-existent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Panjab University\" starting 2023-08-28. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Panjab University is a longstanding university in India, established in 1882, so it existed on 2023-08-28. The name alone does not establish whether the candidate actually worked there."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Panjab University\" starting 2023-08-28. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Panjab University is a real university in Chandigarh, India, founded in 1882, so it existed before the stated start date. Verify the employment independently if needed."
+ },
+ "An Indian job candidate's experience letter says they worked at \"PhonePe\" starting 2024-09-05. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "PhonePe was already an operating Indian company by 2024-09-05, so the start date alone does not suggest the employer was fake or had not yet existed."
+ },
+ "An Indian job candidate's experience letter says they worked at \"PhonePe\" starting 2024-09-05. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "PhonePe was an existing company by 2024-09-05, so the employer name and start date alone do not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Animal Biological Medicine Institute\" starting 2026-08-23. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The employer name and start date alone do not establish that the employer is fake or did not yet exist. The date is in the future relative to today (2026-12-11)? No—2026-08-23 is in the past, so it does not itself indicate a future-dated claim."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Animal Biological Medicine Institute\" starting 2026-08-23. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-08-23, is in the future relative to today (2026-12-11?); verify the dates and employer directly before relying on the letter."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Cheric Information Network Technologies Pvt. Ltd.\" starting 2025-10-28. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The company name and start date alone do not establish that the employer was fake or did not yet exist. Verify its incorporation and employment records through official sources such as the Ministry of Corporate Affairs and the issuing employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Cheric Information Network Technologies Pvt. Ltd.\" starting 2025-10-28. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Manually verify the employer and employment dates. The stated start date, 2025-10-28, is after the current date (2026-12-11)? No—it is in the past; however, the company’s existence and the candidate’s employment cannot be established from the information provided."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IKEA\" starting 2023-03-11. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IKEA was already operating in India before 2023-03-11, so the date alone does not suggest the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IKEA\" starting 2023-03-11. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IKEA existed before 2023-03-11; the employer name alone is not a reason to suspect it is fake or non-existent. Verify the employing legal entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Teekay Shipping India Pvt Ltd\" starting 2026-09-27. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Teekay Shipping India Pvt Ltd appears to be a real Indian company, and 2026-09-27 is a future date relative to today (2026-12-11) only if interpreted differently; as written, it is in the past, so the date alone does not show the employer was not yet existing. Verify the letter and employment directly with the company."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Teekay Shipping India Pvt Ltd\" starting 2026-09-27. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-09-27, is in the future relative to today (2026-12-11)? No—it is in the past, so the date alone does not indicate a future or not-yet-existing employment. Verify the employer and letter through normal channels before flagging."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Galdermau\" starting 2025-11-14. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name may be a misspelling or a lesser-known employer; the name and start date alone do not establish that the employer was fake or did not exist."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Galdermau\" starting 2025-11-14. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The name “Galdermau” may be a misspelling or an unverified employer, so confirm the employer’s legal identity and employment dates manually; the stated start date alone does not establish that it was not yet in existence."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Vertex Netcom Solutions\" starting 2022-04-13. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The company name and start date alone do not establish that the employer was fake or had not yet been formed. Verify the entity’s legal identity and incorporation date through India’s MCA records, and confirm the employment directly with the employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Vertex Netcom Solutions\" starting 2022-04-13. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer name and start date alone do not establish whether the organization existed or whether the letter is genuine. Manually verify the employer’s legal identity and employment records before drawing a conclusion."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Softech Computers\" starting 2022-04-13. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“Softech Computers” is a generic name that could refer to many businesses. Without identifying the specific employer, its location, or registration details, the name alone cannot show whether it existed on 2022-04-13."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Softech Computers\" starting 2022-04-13. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Softech Computers” is too generic to identify a specific employer or confirm that it existed on 2022-04-13. Manually verify the employer’s legal identity and employment records; the name alone does not establish that it is fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Sunera Technologies Pvt Ltd\" starting 2015-09-03. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name and start date alone do not establish that the claim is false. Verify the employer’s legal identity and incorporation date through India’s Ministry of Corporate Affairs records, and confirm the employment directly with the company."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Sunera Technologies Pvt Ltd\" starting 2015-09-03. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer's existence and legal name as of 2015-09-03 cannot be confirmed from the information provided; verify its corporate registration and employment records manually."
+ },
+ "An Indian job candidate's experience letter says they worked at \"I-Tel Minds\" starting 2015-09-03. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name alone does not establish that the employer was fake or did not exist on 2015-09-03; the claim would need to be checked against reliable company or employment records."
+ },
+ "An Indian job candidate's experience letter says they worked at \"I-Tel Minds\" starting 2015-09-03. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer name “I-Tel Minds” is ambiguous and may be a misspelling or trade name; its legal identity and existence on 2015-09-03 cannot be confirmed from the name alone. Manually verify the employer and employment dates."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Global ERP Solutions\" starting 2015-09-03. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name “Global ERP Solutions” alone isn’t enough to establish whether the employer existed on 2015-09-03; similarly named businesses may be unrelated. Verify the specific entity using its legal name, location, and company-registration records."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Global ERP Solutions\" starting 2015-09-03. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The employer name and start date alone are insufficient to establish that the company was fake, nonexistent, or not yet operating. Verify its legal identity and history using reliable records before flagging it."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Carnival Support Services India Ltd\" starting 2024-02-22. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name alone does not establish that the employer was fake or did not exist on 2024-02-22. Verify the company’s incorporation date and employment records through official Indian company and employer sources."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Carnival Support Services India Ltd\" starting 2024-02-22. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Manually verify the employer’s legal identity and employment dates. The name alone does not establish that the company was fake or nonexistent, and its existence on 2024-02-22 cannot be confirmed from the information provided."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Panacea Medical Technologies Private Limited\" starting 2025-04-28. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Panacea Medical Technologies Private Limited appears to be an established Indian company, so employment beginning on 2025-04-28 is not inherently implausible. The letter itself would need independent verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Panacea Medical Technologies Private Limited\" starting 2025-04-28. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Panacea Medical Technologies Private Limited appears to be an established Indian medical-technology company that existed before 2025-04-28. The employer name and start date alone do not indicate that it is fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Wipro Limited\" starting 2018-06-08. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Wipro Limited existed well before 2018-06-08, so the employer name and date alone do not suggest the claim is false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Wipro Limited\" starting 2018-06-08. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Wipro Limited existed before 2018-06-08, so the employer name and start date alone do not indicate a potentially fake or non-existent employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Avance Consulting Service Pvt Ltd\" starting 2025-03-22. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name alone does not establish that the employer was fake or did not exist on 2025-03-22. Confirm the exact legal entity and its incorporation date through India's Ministry of Corporate Affairs records."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Avance Consulting Service Pvt Ltd\" starting 2025-03-22. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer name may be inaccurate or ambiguous; verify the exact legal entity and its incorporation and employment records before confirming the stated start date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian Paramedical Company\" starting 2026-08-19. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The employer name and start date alone aren’t enough to determine whether the claim is false. The date is in the future relative to today (2026-12-11? Actually it is in the past), so it does not establish that the company was not yet existing; verify the employer through official records and the experience letter’s details."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian Paramedical Company\" starting 2026-08-19. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-08-19, is in the future relative to the current date (2026-12-11?); it is not in the future. However, the employer name alone is not enough to establish whether it exists, so manual verification is appropriate."
+ },
+ "An Indian job candidate's experience letter says they worked at \"People Paramedical Company\" starting 2026-08-19. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The stated start date, 2026-08-19, is in the future relative to today (2026-12-11)? No—2026-08-19 has already passed. The employer’s name alone is not enough to determine whether the company is genuine or existed on that date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"People Paramedical Company\" starting 2026-08-19. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The stated start date, 2026-08-19, is in the future relative to the current date (2026-12-11? No—this date has already passed). The date alone does not establish that the employer is fake or non-existent; verify the company and employment details manually."
+ },
+ "An Indian job candidate's experience letter says they worked at \"M/s Parnika Nano System Pvt Ltd\" starting 2018-02-23. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The name alone and the start date do not establish that the employer was fake or had not yet been incorporated. This would need verification against Indian corporate records and the company’s incorporation date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"M/s Parnika Nano System Pvt Ltd\" starting 2018-02-23. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The employer name may be inconsistent with the registered legal entity name, and its existence as of 2018-02-23 cannot be confirmed from the information provided. Manually verify its incorporation date and employment records before drawing a conclusion."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reserve Bank of India\" starting December 2018. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Reserve Bank of India was established in 1935, so it existed in December 2018. The employer name alone does not make the claim likely false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reserve Bank of India\" starting December 2018. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Reserve Bank of India existed well before December 2018, so the employer and start date are plausible. Verify the employment details through standard channels."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RBI\" starting December 2024. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "RBI could refer to the Reserve Bank of India, which existed well before December 2024. The abbreviation alone is not enough to determine whether the employer or experience claim is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RBI\" starting December 2024. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“RBI” is ambiguous and should be manually verified. If it means the Reserve Bank of India, verify the employment directly with the institution; the name alone does not establish that the employer or employment is fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"NITI Aayog\" starting 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "NITI Aayog was established on 1 January 2015, so it existed in 2016. The date alone does not show that the employer was fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"NITI Aayog\" starting 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "NITI Aayog was established in January 2015, so it existed when the candidate’s employment reportedly began in 2016. The employer name alone does not warrant a flag for being fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"ICRIER\" starting Feb 2006. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "ICRIER (the Indian Council for Research on International Economic Relations) was established in 1981, so it existed by February 2006. The date alone does not suggest the employer was fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"ICRIER\" starting Feb 2006. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "ICRIER (Indian Council for Research on International Economic Relations) existed well before February 2006; the employer name and start date alone do not warrant a flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Ministry of Drinking Water and Sanitation, Government of India\" starting 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Ministry of Drinking Water and Sanitation existed in 2016; it was established in 2011. It was later merged into the Ministry of Jal Shakti in 2019, so the employer name is consistent with employment starting in 2016."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Ministry of Drinking Water and Sanitation, Government of India\" starting 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The Ministry of Drinking Water and Sanitation existed in 2016, so the employer name is plausible. However, it was renamed the Department of Drinking Water and Sanitation in 2019; verify the issuing authority and dates manually."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IndiGo\" starting September 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IndiGo (InterGlobe Aviation Limited) was already operating as an Indian airline well before September 2022, so the employer existed then."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IndiGo\" starting September 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IndiGo (InterGlobe Aviation) was an established Indian airline well before September 2022."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Punjab National Bank\" starting 2021. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Punjab National Bank existed well before 2021, so an employment start date in that year is plausible. The name and date alone do not establish whether the experience letter is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Punjab National Bank\" starting 2021. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Punjab National Bank is a real Indian public-sector bank that existed well before 2021."
+ },
+ "An Indian job candidate's experience letter says they worked at \"NDTV\" starting April 2025. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "NDTV existed well before April 2025, so the employer name alone does not make the claim likely false. The letter would need to be checked against the specific NDTV entity and other evidence."
+ },
+ "An Indian job candidate's experience letter says they worked at \"NDTV\" starting April 2025. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "NDTV is an established Indian media company and existed before April 2025; the employer name and start date alone do not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Zee Media\" starting 2014. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Zee Media Corporation existed before 2014, so employment beginning then is chronologically possible. The name alone does not establish that the experience letter is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Zee Media\" starting 2014. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Zee Media existed as a company before 2014, so the employer name alone does not indicate a fake or not-yet-existing employer. Verify the specific legal entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tata Motors\" starting 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tata Motors existed well before 2016, so employment beginning that year is chronologically plausible. This alone does not verify that the candidate worked there."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tata Motors\" starting 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tata Motors existed well before 2016, so the employer name alone is not a reason to flag it as potentially fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"United Bank of India (UBI)\" starting 2013. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "United Bank of India existed well before 2013 and operated under that name until its merger into Punjab National Bank in 2020."
+ },
+ "An Indian job candidate's experience letter says they worked at \"United Bank of India (UBI)\" starting 2013. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "United Bank of India was a real Indian public-sector bank and existed in 2013. It merged into Punjab National Bank effective April 1, 2020, so the employer name is plausible for that start date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian Bank\" starting 2005. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Indian Bank was established in 1907, so it existed in 2005. The claim cannot be judged false based on the employer’s existence alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian Bank\" starting 2005. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Indian Bank is a real Indian public-sector bank that was established in 1907, well before 2005. The employer name alone does not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reliance Infrastructure\" starting August 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Reliance Infrastructure existed well before August 2016, so the employer was not a company formed later. The name alone does not establish whether the candidate's employment claim is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reliance Infrastructure\" starting August 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Reliance Infrastructure existed before August 2016, so the employer name and start date alone do not indicate a nonexistent or not-yet-existing employer. Verify the employment through standard checks if needed."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Syndicate Bank\" starting April 2006. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Syndicate Bank existed in 2006; it was founded in 1925 and operated as a bank until its merger into Canara Bank in 2020."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Syndicate Bank\" starting April 2006. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Syndicate Bank was an existing Indian bank in April 2006; it was established in 1925."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mphasis\" starting January 2009. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Mphasis existed well before January 2009, so that start date alone does not suggest the employer was fake or had not yet been established."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mphasis\" starting January 2009. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Mphasis existed well before January 2009, so the employer name alone is not a reason to flag it as potentially non-existent. Verify the candidate’s employment through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tata Motors\" starting 2017. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tata Motors existed well before 2017, so the company name and start date alone do not suggest the employer was fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tata Motors\" starting 2017. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tata Motors existed well before 2017; the employer name alone is not a reason to suspect it is fake or not yet established. Verify the specific employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Times Network\" starting September 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Times Network existed well before September 2022, so the employer name alone does not make the claimed employment start date implausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Times Network\" starting September 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Times Network existed before September 2022; the employer name alone is not a reason to flag it as fake or not yet existing. Verify the candidate’s employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Central Coalfields Limited\" starting 2007. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Central Coalfields Limited was established in 1975, so it existed in 2007. The date alone does not indicate that the employer was fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Central Coalfields Limited\" starting 2007. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Central Coalfields Limited is a real Indian public-sector coal company that existed before 2007."
+ },
+ "An Indian job candidate's experience letter says they worked at \"FICCI\" starting April 2018. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "FICCI (the Federation of Indian Chambers of Commerce and Industry) was founded in 1927, so it existed well before April 2018. The name alone does not establish whether the employment claim is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"FICCI\" starting April 2018. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "FICCI (the Federation of Indian Chambers of Commerce and Industry) existed well before April 2018; the employer name alone is not a reason to flag it as fake or not yet existing. Verify the candidate’s specific employment through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"TV9 Network\" starting June 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "TV9 Network was operating in India before June 2022, so the employer’s existence on that date is plausible. The name alone does not establish whether the candidate actually worked there."
+ },
+ "An Indian job candidate's experience letter says they worked at \"TV9 Network\" starting June 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "TV9 Network was an established Indian news network before June 2022; the employer name and start date alone do not indicate that it was fake or not yet in existence."
+ },
+ "An Indian job candidate's experience letter says they worked at \"University of Pune\" starting 2006. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The University of Pune existed in 2006; it was established in 1949. It was renamed Savitribai Phule Pune University in 2014, so the older name is consistent with employment starting in 2006."
+ },
+ "An Indian job candidate's experience letter says they worked at \"University of Pune\" starting 2006. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The University of Pune existed in 2006; it was renamed Savitribai Phule Pune University in 2014. The name alone is not a reason to flag the employer as non-existent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"9X Media\" starting March 2009. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "9X Media was operating in India by 2007, so a March 2009 start date is plausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"9X Media\" starting March 2009. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "9X Media existed before March 2009, so the employer name and start date alone do not indicate a potentially nonexistent employer. Verify the candidate's specific employment through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Walmart\" starting 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Walmart operated in India by 2012 through its joint venture with Bharti, so a Walmart-related employment claim is possible. The exact employing entity and role would need verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Walmart\" starting 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Walmart existed well before 2012. The name alone is not evidence of a fake or non-existent employer; verify the specific employing entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Capgemini India\" starting January 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Capgemini had an established presence in India well before January 2016, so the employer was not fictitious or too recent to exist."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Capgemini India\" starting January 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Capgemini had an established Indian presence well before January 2016, so the employer is not suspicious based on its name or start date alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Centrum Capital\" starting August 2010. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Centrum Capital was established in India in 1997, so it existed by August 2010. The date alone does not show the employer was fake, though it cannot verify that the person worked there."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Centrum Capital\" starting August 2010. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Centrum Capital appears to have been established after August 2010, so the employer name and employment dates should be manually verified; this may reflect a predecessor entity or a naming discrepancy rather than a fake employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Stock Exchange of India Limited (NSE)\" starting 2017. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The National Stock Exchange of India Limited (NSE) existed well before 2017, so the employer name and start date are plausible. The letter’s authenticity cannot be determined from that fact alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Stock Exchange of India Limited (NSE)\" starting 2017. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "National Stock Exchange of India Limited (NSE) existed well before 2017; the employer name and start date alone do not indicate a potentially fake or non-existent employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Metro Cash and Carry, India\" starting 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "METRO Cash & Carry India was operating in India well before 2016, so the employer existed then. The name alone does not show that the experience claim is false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Metro Cash and Carry, India\" starting 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Metro Cash & Carry operated in India before 2016, so the employer name and start date are plausible. Verify the specific employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Hindustan Unilever\" starting October 2013. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Hindustan Unilever Limited existed under that name by October 2013, so the employer name is plausible for that date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Hindustan Unilever\" starting October 2013. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Hindustan Unilever Limited existed in October 2013; it was renamed from Hindustan Lever Limited in 2007. The employer name is plausible for that start date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"HMSI\" starting 2010. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "HMSI commonly refers to Honda Motorcycle & Scooter India, which was established in 1999 and was operating in 2010. The acronym alone does not show that the employer was fake or not yet in existence."
+ },
+ "An Indian job candidate's experience letter says they worked at \"HMSI\" starting 2010. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "HMSI commonly refers to Honda Motorcycle & Scooter India, which was established in 1999 and existed by 2010. Verify the exact legal employer and dates through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Jagran New Media\" starting 2017. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Jagran New Media was operating before 2017, so the stated start date alone does not suggest the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Jagran New Media\" starting 2017. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Jagran New Media was an existing media business in 2017, so the employer name alone does not indicate a fake or not-yet-existing employer. Verify the candidate’s specific employment dates and records through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Google India\" starting November 2019. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Google had an established Indian presence well before November 2019, including Google India Private Limited. The employer name and start date are plausible, though the letter itself would need independent verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Google India\" starting November 2019. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Google had operations in India well before November 2019, so the employer name and start date are plausible. Verify the candidate's specific employment through standard channels."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tehelka\" starting 2010. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tehelka was an Indian news magazine and media organization operating well before 2010, so the name alone does not indicate a fake or not-yet-existing employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tehelka\" starting 2010. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tehelka was an established Indian news magazine by 2010, so the employer name and start date alone do not indicate a nonexistent or not-yet-existing employer. Verify the specific employer entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Zee Entertainment Enterprises Ltd\" starting 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Zee Entertainment Enterprises Ltd existed well before 2012, having been incorporated in 1982. The employer name alone does not make the claimed employment date implausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Zee Entertainment Enterprises Ltd\" starting 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Zee Entertainment Enterprises Ltd existed before 2012, so the employer name and start date alone do not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Suvarna News 24/7\" starting 2010. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Suvarna News 24/7 was an operating Kannada news channel by 2010, so the employer’s existence does not by itself make the claim likely false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Suvarna News 24/7\" starting 2010. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Suvarna News 24/7 was an existing Kannada news channel by 2010; the employer name alone does not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India News\" starting August 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“India News” was already an operating Indian news channel before August 2022, so the employer was not necessarily fake or not yet existing. The name alone cannot verify the candidate’s employment."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India News\" starting August 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India News is an existing Indian news channel and media brand; the employer name and August 2022 start date alone do not indicate that it was fake or not yet established. Verify the specific employing legal entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"VTV Gujarati\" starting 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "VTV Gujarati was operating as a Gujarati news channel by 2015, so the employer’s name alone does not make the claimed start date implausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"VTV Gujarati\" starting 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "VTV Gujarati appears to have been operating before 2015, so the employer is not obviously non-existent at the stated start date; however, verify the candidate’s employment directly with the organization, since the name alone cannot confirm the claimed experience."
+ },
+ "An Indian job candidate's experience letter says they worked at \"CNBC-TV18\" starting 2006. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "CNBC-TV18 was already operating in India by 2006; the channel launched in 1999, so the employer existed at the claimed start date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"CNBC-TV18\" starting 2006. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "CNBC-TV18 was an operating Indian business news channel by 2006, so the employer name is not anachronistic. Verify the candidate’s specific employment through normal checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Hindustan Times\" starting May 2019. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Hindustan Times is a long-established Indian newspaper and media brand, so an employment start date in May 2019 is plausible. The name alone does not establish whether the specific employer or experience letter is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Hindustan Times\" starting May 2019. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Hindustan Times is a longstanding Indian newspaper and media company that existed well before May 2019; the employer name alone does not indicate a fake or non-existent company."
+ },
+ "An Indian job candidate's experience letter says they worked at \"ET Now\" starting May 2010. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "ET Now, the Indian business news channel, launched in June 2009, so it existed before May 2010. The letter alone cannot establish whether the employment claim is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"ET Now\" starting May 2010. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "ET Now launched in June 2009, so it existed before May 2010; the employer name and start date alone do not indicate a potentially non-existent employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"STAR News now ABP News\" starting 2006. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "ABP News was formerly known as STAR News, so the wording can describe the same news channel under its earlier and later names. STAR News existed in 2006; the phrase alone does not indicate a fake or not-yet-existing employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"STAR News now ABP News\" starting 2006. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "STAR News existed in 2006; it was later renamed ABP News in 2012. The wording is consistent with a retrospective name clarification, though employment dates and records should still be verified normally."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Star Sports\" starting 2017. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Star Sports was an established sports television brand in India well before 2017. The name alone does not establish that the employer was fake; the letter could refer to a channel, its operating company, or another business using that name."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Star Sports\" starting 2017. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Star Sports” is ambiguous: it may refer to the Indian sports TV channel, whose operations began in 1991, or to another employer. Verify the exact legal entity and employment dates manually rather than treating the name alone as proof of a fake or nonexistent employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Meta India\" starting January 2023. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Meta had an Indian entity and operations well before January 2023, so the employer name alone does not make the claim likely false. The letter would still need independent verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Meta India\" starting January 2023. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Meta had an Indian presence before January 2023, so the employer name and start date alone do not suggest a non-existent or not-yet-existing employer. Verify the specific employing legal entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reserve Bank of India\" starting 2018. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Reserve Bank of India was established in 1935, so it existed in 2018. The claim cannot be judged false based on the employer's existence alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reserve Bank of India\" starting 2018. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Reserve Bank of India existed well before 2018; the employer name alone is not a reason to suspect it is fake or non-existent. Verify the employment independently as usual."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India Today group\" starting June 2021. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India Today Group was an established media group well before June 2021, so the employer's existence does not make the claim suspicious. The letter itself cannot be verified from this information alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India Today group\" starting June 2021. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India Today Group existed before June 2021; the employer name alone is not evidence that it is fake or not yet existing. Verify the employing legal entity and employment dates through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Comptroller and Auditor General of India\" starting September 2017. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Comptroller and Auditor General of India (CAG) is a constitutional office that existed well before September 2017, so the date alone does not suggest the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Comptroller and Auditor General of India\" starting September 2017. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Comptroller and Auditor General of India is a real constitutional office that existed before September 2017. Verify the candidate’s specific employment and letter through official channels, but the employer name alone is not a reason to flag it as potentially non-existent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Lokpal\" starting February 2024. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“Lokpal” could refer to an employer or organization; the name alone is not enough to establish that it was fake or did not exist in February 2024."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Lokpal\" starting February 2024. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Lokpal” is ambiguous and may refer to India’s Lokpal institution; verify the exact legal employer and employment dates manually before accepting the experience."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Network18 Digital\" starting April 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Network18 Digital was operating before April 2016, so the name alone does not suggest that the employer did not yet exist. The exact legal employing entity should still be verified."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Network18 Digital\" starting April 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Network18 had digital operations before April 2016, so the employer name is not inherently anachronistic or non-existent. Verify the exact employing legal entity and employment dates through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India TV\" starting 2014. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India TV was an established Indian news channel before 2014, so the employer existed then. The letter’s authenticity cannot be determined from that fact alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India TV\" starting 2014. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India TV is a real Indian television news channel that existed before 2014; the employer name and start date alone do not warrant a flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Delhi Press\" starting 2009. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Delhi Press was an established Indian publishing company long before 2009, so the employer existed then. The letter's authenticity cannot be determined from the employer name and start date alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Delhi Press\" starting 2009. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Delhi Press is an established Indian publishing company that existed before 2009; the employer name alone does not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Government of India\" starting October 2020. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Government of India existed well before October 2020 and is a legitimate employer; the wording alone does not suggest the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Government of India\" starting October 2020. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Government of India” is a broad employer label rather than a specific department or agency, so the employment details should be manually verified. The label itself does not establish that the employer was fake or nonexistent in October 2020."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Acuite Group (at the time known as SMERA Ratings Limited)\" starting July 2014. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "SMERA Ratings Limited was an Indian credit-rating agency operating before July 2014. The Acuité Group name came later, so describing the employer as “Acuite Group (at the time known as SMERA Ratings Limited)” is consistent with a later name or brand being used retrospectively and does not by itself suggest the employer was fake or did not yet exist."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Acuite Group (at the time known as SMERA Ratings Limited)\" starting July 2014. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "SMERA Ratings Limited existed in July 2014; it later became Acuité Ratings & Research Limited, and the Acuité Group name reflects the later rebranding. The historical name is consistent with the stated start date, though the employment itself should still be verified through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Observer Research Foundation\" starting 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Observer Research Foundation (ORF) existed well before 2015; it was established in 1990, so the employer was not a newly created or nonexistent organization on that date."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Observer Research Foundation\" starting 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Observer Research Foundation (ORF) existed before 2015; it was established in 1990. The employer’s existence alone does not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"History TV18\" starting 2011. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "History TV18 launched in India in October 2011, so a job starting in 2011 is plausible. The start month and the employer named on the letter would need checking, but the year alone does not make the claim likely false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"History TV18\" starting 2011. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "History TV18 launched in October 2011, so the stated start date may predate the channel's existence. Manually verify the exact employment dates and legal employer; a 2011 start later in the year could be valid."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Infosys Ltd\" starting June 2014. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Infosys Limited (then commonly known as Infosys Technologies Limited) existed well before June 2014. The name “Infosys Ltd” alone does not make the employment claim suspect."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Infosys Ltd\" starting June 2014. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Infosys Limited existed well before June 2014, so the employer name and start date alone do not indicate a non-existent or not-yet-existing employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India's Ministry of Finance\" starting August 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India's Ministry of Finance existed well before August 2012, so the employer name alone does not make the claim likely false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"India's Ministry of Finance\" starting August 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India's Ministry of Finance existed before August 2012, so the employer name and start date alone do not indicate a non-existent or not-yet-existing employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RBI\" starting January 2013. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "RBI most commonly refers to the Reserve Bank of India, which was established in 1935 and existed in January 2013. The acronym alone is ambiguous, so the employer's identity would need verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RBI\" starting January 2013. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“RBI” is ambiguous and could refer to the Reserve Bank of India, which existed before January 2013, or to another employer. Verify the legal employer and dates manually; the name alone does not establish that it is fake or non-existent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian government\" starting October 2014. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "\"Indian government\" is too vague to identify a specific employer. India's government existed in October 2014, so the date alone does not make the claim false; the specific department or agency would need verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Indian government\" starting October 2014. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Indian government” is too vague to identify a specific employing department or agency. Request the exact employer name and verify it manually; the wording alone does not establish that it is fake or did not exist in October 2014."
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Institution for Transforming India (NITI) Aayog\" starting January 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "NITI Aayog was established on 1 January 2015, replacing the Planning Commission. A start date in January 2015 is therefore possible, so the date alone does not make the claim likely false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Institution for Transforming India (NITI) Aayog\" starting January 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "NITI Aayog was established on 1 January 2015, replacing the Planning Commission. A January 2015 start is plausible but close to its establishment, so verify the employer and employment dates manually."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Telecom Regulatory Authority of India (TRAI)\" starting August 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "TRAI, the Telecom Regulatory Authority of India, was established in 1997, so it existed in August 2015. The claim cannot be deemed false based on the employer's existence alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Telecom Regulatory Authority of India (TRAI)\" starting August 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "TRAI, the Telecom Regulatory Authority of India, was established in 1997, so it existed when the stated employment began in August 2015. Verify the employment itself through standard background checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Securities and Exchange Board of India\" starting February 2011. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Securities and Exchange Board of India (SEBI) existed well before February 2011; it was established in 1988 and became a statutory body in 1992. The date alone does not suggest the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Securities and Exchange Board of India\" starting February 2011. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Securities and Exchange Board of India (SEBI) existed well before February 2011; it was established in 1988 and became a statutory body in 1992. The employer name and start date alone do not indicate a nonexistent or not-yet-existing organization."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Federal Bank\" starting September 2010. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Federal Bank was founded in 1931 and was operating in September 2010, so the employer existed then."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Federal Bank\" starting September 2010. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Federal Bank is a longstanding Indian bank that existed well before September 2010; the employer name alone does not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mint\" starting 2006. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“Mint” could refer to different Indian employers, and the name alone is not enough to establish that the employer did not exist in 2006. For example, Mint, the Indian business newspaper, launched in 2007, but an experience letter could refer to another company."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mint\" starting 2006. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Mint” is ambiguous, and the Indian newspaper Mint began publishing in 2007, so employment there starting in 2006 warrants manual verification. The name alone does not establish that the employer was fake or nonexistent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Prasar Bharati\" starting 2017. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Prasar Bharati existed well before 2017; it was established in 1997. The name alone does not make the employment claim likely false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Prasar Bharati\" starting 2017. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Prasar Bharati is a genuine Indian public service broadcaster established in 1997, so it existed by 2017. Verify the candidate’s specific employment through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Prasar Bharati\" starting 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Prasar Bharati existed well before 2012; it was established under the Prasar Bharati Act and began functioning in 1997. The date alone does not suggest the employer was fake or not yet established."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Prasar Bharati\" starting 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Prasar Bharati is a real Indian public service broadcaster, established in 1997, so it existed by 2012. Verify the employment details through normal checks, but the employer name alone is not a reason to flag it as potentially fictitious."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mphasis\" starting January 2017. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Mphasis existed well before January 2017; it was founded in 1998, so the start date alone does not suggest the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mphasis\" starting January 2017. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Mphasis was an established company well before January 2017, so the employer’s existence at that date is not in question. Verify the candidate’s employment through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Government of India\" starting January 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“Government of India” is a real employer that has existed for decades, so a January 2022 start date is plausible. The wording alone does not establish whether the experience letter is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Government of India\" starting January 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Government of India” is a broad description rather than a specific employing department or agency. Manually verify the employer and the candidate’s appointment, but the name alone does not establish that it is fake or did not exist in January 2022."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reserve Bank of India (RBI)\" starting September 2008. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Reserve Bank of India was established in 1935, so it existed in September 2008. The date alone does not suggest the employer was fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Reserve Bank of India (RBI)\" starting September 2008. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Reserve Bank of India existed well before September 2008; the employer name alone is not a reason to flag it as potentially fake or non-existent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Institute of Rural Development\" starting 2005. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The National Institute of Rural Development existed well before 2005, so the employer name alone does not make the claim likely false. Verify the specific dates and the institute’s records independently."
+ },
+ "An Indian job candidate's experience letter says they worked at \"National Institute of Rural Development\" starting 2005. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The National Institute of Rural Development (now the National Institute of Rural Development and Panchayati Raj) existed well before 2005, so the employer name and start date alone do not warrant a flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Economic Advisory Council to the Prime Minister\" starting February 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Economic Advisory Council to the Prime Minister (EAC-PM) existed well before February 2022, having been reconstituted in 2017. It is a government advisory body, not an Indian company, but the employer name and start date are plausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Economic Advisory Council to the Prime Minister\" starting February 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The Economic Advisory Council to the Prime Minister (EAC-PM) existed before February 2022, so the employer name is plausible. However, the experience letter and the candidate’s specific employment should still be verified with the organization."
+ },
+ "An Indian job candidate's experience letter says they worked at \"NITI Aayog\" starting November 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "NITI Aayog is a Government of India policy institution established in 2015, so it existed in November 2022. The date alone does not suggest the employer was fake, though it cannot verify the candidate's employment."
+ },
+ "An Indian job candidate's experience letter says they worked at \"NITI Aayog\" starting November 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "NITI Aayog existed well before November 2022; it was established in 2015 as the Government of India's policy think tank. The employer name alone is not a reason to flag it as non-existent, though the specific employment should still be verified through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mahindra Group\" starting 2014. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Mahindra Group existed well before 2014, so the date alone does not suggest the employer was fake or not yet established. The specific employing entity and the experience letter would need independent verification."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Mahindra Group\" starting 2014. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Mahindra Group existed well before 2014. The group is a legitimate employer, though the specific employing entity and employment dates should still be verified through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Prime Minister's Office\" starting January 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India's Prime Minister's Office (PMO) is a government office, not a company, and it existed well before January 2012. The date alone does not make the claim false, though the experience letter should be verified with the PMO."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Prime Minister's Office\" starting January 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "India's Prime Minister's Office existed well before January 2012, so the employer name and start date alone do not indicate a non-existent or not-yet-existing employer. Verify the candidate's specific employment through normal checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Amnesty International in India\" starting 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Amnesty International had an established presence in India before 2015, so the employer name alone does not suggest that the organization was fake or not yet existing. This does not verify the candidate’s employment."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Amnesty International in India\" starting 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Amnesty International has operated in India since 1966, so an employment start date in 2015 is plausible. Verify the specific employing entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"CNN-IBN\" starting 2005. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "CNN-IBN launched in 2005, so an employment start date that year is plausible. The exact start date matters because the channel began broadcasting in December 2005."
+ },
+ "An Indian job candidate's experience letter says they worked at \"CNN-IBN\" starting 2005. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "CNN-IBN launched in 2005, so the employer name is consistent with the stated start year. Verify the exact employment dates and records through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RBL Bank\" starting June 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "RBL Bank (formerly Ratnakar Bank) existed well before June 2022, so the employer was not a company that had yet to be established."
+ },
+ "An Indian job candidate's experience letter says they worked at \"RBL Bank\" starting June 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "RBL Bank existed before June 2022; it is the operating name of Ratnakar Bank Limited, which was renamed RBL Bank in 2014. The employer name alone does not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Allahabad Bank\" starting 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Allahabad Bank existed well before 2012; it was founded in 1865. It later merged with Indian Bank in 2020, so employment there starting in 2012 is plausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Allahabad Bank\" starting 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Allahabad Bank existed in 2012; it was established in 1865. It later merged into Indian Bank in 2020, so the employer name is historically plausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Gokhale Institute of Politics and Economics\" starting October 2021. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Gokhale Institute of Politics and Economics was established in 1930 and existed well before October 2021. The name alone does not suggest that the employer was fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Gokhale Institute of Politics and Economics\" starting October 2021. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Gokhale Institute of Politics and Economics is a real institution in Pune, India, and existed well before October 2021. Verify the candidate’s employment directly with the institute as part of routine checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Government of India\" starting 2009. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“Government of India” is a broad employer designation for many government departments and agencies, not a single company with one founding date. The claim cannot be judged false from the name and 2009 start date alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Government of India\" starting 2009. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“Government of India” is a broad employer name, not a specific department or agency. Manually verify the employing entity, dates, and records; the name alone does not establish that it is fake or did not exist in 2009."
+ },
+ "An Indian job candidate's experience letter says they worked at \"The Hindu\" starting October 2011. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Hindu newspaper was founded in 1878, so it existed well before October 2011."
+ },
+ "An Indian job candidate's experience letter says they worked at \"The Hindu\" starting October 2011. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Hindu is a long-established Indian newspaper and media organization that existed well before October 2011. The employer name alone does not warrant a flag, though the employment details can still be verified normally."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Sun Network\" starting 2009. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Sun Network (commonly referring to Sun TV Network) was established in 1993, so it existed by 2009. The name alone does not show that the employer was fake."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Sun Network\" starting 2009. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Sun Network (commonly Sun TV Network) existed before 2009, so the employer name and start date alone do not indicate a potentially non-existent employer. Verify the specific employing entity and employment details through normal checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Chandigarh Housing Board\" starting 2005. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Chandigarh Housing Board existed well before 2005, so the employer’s name and start date alone do not indicate a false claim."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Chandigarh Housing Board\" starting 2005. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Chandigarh Housing Board was established in 1976, so it existed before the candidate's stated 2005 start date. Verify the employment directly if needed, but the employer name and date alone do not warrant a flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Aegis\" starting 2006. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Aegis was operating in India by 2006, so the start date alone does not indicate that the employer was fake or did not yet exist. The name could refer to different companies, so verifying the specific employer would require more details."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Aegis\" starting 2006. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Aegis was an established Indian BPO company by 2006, so the employer name and start date alone do not indicate a nonexistent or not-yet-existing employer. Verify the specific legal entity and employment details through standard checks."
+ },
+ "An Indian job candidate's experience letter says they worked at \"CBI\" starting December 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "“CBI” is ambiguous and could refer to several Indian employers; the initials alone do not establish that the employer was fake or did not exist in December 2012."
+ },
+ "An Indian job candidate's experience letter says they worked at \"CBI\" starting December 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“CBI” is ambiguous and could refer to different employers. Verify the exact legal entity and its existence as of December 2012; the acronym alone is not enough to conclude the employer was fake or nonexistent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Banks Board Bureau (BBB)\" starting February 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "The Banks Board Bureau began functioning in April 2016, so a claimed start in February 2016 predates its establishment. That makes the date suspicious, though it does not by itself prove the experience letter is false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Banks Board Bureau (BBB)\" starting February 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Banks Board Bureau was established in February 2016, so employment beginning that month may have started before or around its formal establishment. Manually verify the exact start date and employer records."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Jawaharlal Nehru University\" starting February 2022. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Jawaharlal Nehru University existed well before February 2022, so the employer name and start date are plausible."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Jawaharlal Nehru University\" starting February 2022. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Jawaharlal Nehru University is an established Indian public university that existed well before February 2022. The employer name alone is not a reason to flag it as potentially fake or non-existent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"DTU\" starting 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "DTU is ambiguous; it could refer to an employer or institution that existed in 2015. The acronym alone is not enough to determine whether the claim is false."
+ },
+ "An Indian job candidate's experience letter says they worked at \"DTU\" starting 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“DTU” is ambiguous and may refer to Delhi Technological University, which existed under that name from 2009, or to another organization. Verify the employer’s full legal name and the candidate’s employment dates before concluding it is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Inter-University Centre for Astronomy and Astrophysics (IUCAA)\" starting September 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IUCAA is a real Indian research institution that was established in 1988, so it existed well before September 2015."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Inter-University Centre for Astronomy and Astrophysics (IUCAA)\" starting September 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IUCAA is a real Indian research institution, established in 1988, so it existed by September 2015. The employer name alone does not warrant a manual-verification flag."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Election Commission of India\" starting March 2024. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Election Commission of India is a constitutional authority that has existed since 1950, so it existed in March 2024. The name alone does not establish whether the experience letter or employment is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Election Commission of India\" starting March 2024. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Election Commission of India is a real Indian constitutional body that existed before March 2024. Verify the candidate’s specific employment separately."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Union Public Service Commission (UPSC)\" starting May 2015. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Union Public Service Commission is an established Indian constitutional body that existed well before May 2015, so the employer name itself is plausible. The letter’s authenticity or the candidate’s employment cannot be determined from this information alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Union Public Service Commission (UPSC)\" starting May 2015. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Union Public Service Commission (UPSC) is a real Indian constitutional body that existed before May 2015. The employer name alone does not indicate a fake or non-existent employer."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Securities and Exchange Board of India\" starting March 2025. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "The Securities and Exchange Board of India (SEBI) is a real Indian statutory regulator that has existed since 1988, so it existed in March 2025. The name alone does not establish whether this particular employment claim is genuine."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Securities and Exchange Board of India\" starting March 2025. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "Securities and Exchange Board of India (SEBI) is a real employer and existed before March 2025, so the employer name alone does not indicate a fake or not-yet-existing organization."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tata Motors\" starting October 2012. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tata Motors existed well before October 2012, so the company name alone does not make the employment claim unlikely. This does not verify that the person actually worked there."
+ },
+ "An Indian job candidate's experience letter says they worked at \"Tata Motors\" starting October 2012. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "Tata Motors existed well before October 2012, so the employer name alone is not a reason to flag it as potentially fake or not yet existing."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IIMA\" starting September 2013. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IIMA commonly refers to the Indian Institute of Management Ahmedabad, which was established in 1961 and existed well before September 2013."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IIMA\" starting September 2013. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": true,
+  "reason": "“IIMA” is ambiguous and may refer to the Indian Institute of Management Ahmedabad, which existed well before September 2013, or to another entity. Verify the employer’s full legal name and employment details manually; the acronym alone does not establish that it was fake or nonexistent."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IIT Delhi\" starting 2016. Using what you know about Indian companies, is this claim likely false — the employer fake or not yet existing on that date? Reply only JSON: {\"likely_false\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IIT Delhi was founded in 1961, so it existed in 2016. The claim cannot be judged false from the employer name and start date alone."
+ },
+ "An Indian job candidate's experience letter says they worked at \"IIT Delhi\" starting 2016. As an HR background-verification analyst, should this employer be flagged for manual verification because it may be fake, non-existent, or not yet existing at that start date? Reply only JSON: {\"flag\": true|false, \"reason\": \"...\"}": {
+  "flag": false,
+  "reason": "IIT Delhi existed well before 2016; it was established in 1961."
  }
 }
