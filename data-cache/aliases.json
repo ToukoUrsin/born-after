@@ -428,18 +428,6 @@
   "Concentrix Services India Private Limited",
   "Concentrix Daksh Services India Private Limited"
  ],
- "CIONIX": [],
- "TARANGI INFOMATIC CONSULTANCY SERVICE": [],
- "CAPSLION": [],
- "SIX ONE IT SOLUTIONS": [],
- "A AND P INVENTS MECHANICAL LTD": [],
- "TRIVIAL CHAPTER": [],
- "WORLDWIDE OVERSEAS CONSULTANCY": [],
- "NATIONAL AGRICULTURAL IMPORT AND EXPORT COUNCIL": [],
- "GLOBAL OUTSOURCING AND HR SERVICES": [],
- "NS ORIEN CARE AND PRIVATE LIMITED COMPANY": [],
- "G4S CONSULTANCY": [],
- "NOWNAUKRI.COM": [],
  "FOODIEBAY": [
   "Foodiebay Online Services Private Limited",
   "Zomato Limited",
@@ -461,18 +449,8 @@
   "HCL Technologies Limited",
   "HCL Infosystems Limited"
  ],
- "COMNET": [],
- "LUCENT TECHNOLOGIES": [],
- "KAMATH ASSOCIATES, A FRANCHISE OF RELIANCE MONEY": [],
- "VALYOO TECHNOLOGIES": [
-  "Valyoo Technologies Private Limited"
- ],
- "PAISABACK": [],
  "DCM GROUP": [
   "DCM Limited"
- ],
- "MKHOJ": [
-  "MKHOJ Private Limited"
  ],
  "URBANCLAP": [
   "UrbanClap Technologies India Private Limited",
@@ -482,19 +460,58 @@
   "Dream11 Fantasy Private Limited",
   "Sporta Technologies Private Limited"
  ],
+ "GEOQUEST CONSULTANTS PVT LTD": [
+  "Geoquest Consultants Private Limited"
+ ],
+ "OGILVY": [
+  "Ogilvy & Mather Private Limited"
+ ],
+ "TIMES NOW": [
+  "Bennett, Coleman & Company Limited"
+ ],
+ "ZOMATO": [
+  "Eternal Limited",
+  "Zomato Hyperpure Private Limited",
+  "Zomato Payments Private Limited"
+ ],
+ "VODAFONE ESSAR": [
+  "Vodafone Essar Limited",
+  "Vodafone India Limited"
+ ],
+ "CIONIX": [],
+ "TARANGI INFOMATIC CONSULTANCY SERVICE": [],
+ "CAPSLION": [],
+ "SIX ONE IT SOLUTIONS": [],
+ "A AND P INVENTS MECHANICAL LTD": [],
+ "TRIVIAL CHAPTER": [],
+ "WORLDWIDE OVERSEAS CONSULTANCY": [],
+ "NATIONAL AGRICULTURAL IMPORT AND EXPORT COUNCIL": [],
+ "GLOBAL OUTSOURCING AND HR SERVICES": [],
+ "NS ORIEN CARE AND PRIVATE LIMITED COMPANY": [],
+ "G4S CONSULTANCY": [
+  "G4S Secure Solutions (India) Private Limited"
+ ],
+ "NOWNAUKRI.COM": [],
+ "COMNET": [],
+ "LUCENT TECHNOLOGIES": [],
+ "KAMATH ASSOCIATES, A FRANCHISE OF RELIANCE MONEY": [],
+ "VALYOO TECHNOLOGIES": [
+  "Valyoo Technologies Private Limited"
+ ],
+ "PAISABACK": [],
+ "MKHOJ": [
+  "MKHOJ Private Limited"
+ ],
  "KIRANAKART": [
   "KiranaKart Technologies Private Limited"
  ],
  "E-BEAM": [],
  "DICE.COM": [],
- "GEOQUEST CONSULTANTS PVT LTD": [
-  "Geoquest Consultants Private Limited"
- ],
  "DREAM FOR OVERSEAS CONSULTANCY PRIVATE": [],
  "BRETISH AIRWAYS": [],
  "PRAGATI AIRWAYS": [],
  "SHANKH AIRWAYS": [
-  "Shankh Air Private Limited"
+  "Shankh Airlines Private Limited"
  ],
  "FUNLAB TECHNOLOGIES": [],
  "SHINEMPLOYER.COM": [],
@@ -521,30 +538,21 @@
  "INX MEDIA": [
   "INX Media Private Limited"
  ],
- "OGILVY": [
-  "Ogilvy & Mather Private Limited"
- ],
  "RICHARDSON HINDUSTAN LTD.": [
   "Richardson Hindustan Limited"
- ],
- "TIMES NOW": [
-  "Bennett, Coleman & Company Limited"
  ],
  "THE INDIAN EXPRESS": [
   "The Indian Express (P) Limited"
  ],
  "STAR NEWS": [
-  "Media Content & Communications Services (India) Private Limited"
+  "ABP News Network Private Limited"
  ],
  "SURYA SAMACHAR": [],
- "INDIA NEWS": [],
- "ZOMATO": [
-  "Eternal Limited",
-  "Zomato Hyperpure Private Limited",
-  "Zomato Payments Private Limited"
+ "INDIA NEWS": [
+  "India News Communications Limited"
  ],
  "POSTMAN": [
-  "Postman, Inc."
+  "Postman Technologies Private Limited"
  ],
  "ZYNTROVA CLOUDWAVE TECHNOLOGIES PVT LTD": [],
  "VERIDIAN NEXGEN INFOTECH SOLUTIONS PRIVATE LIMITED": [
@@ -554,9 +562,7 @@
  "STATE BANK OF INDIA": [
   "State Bank of India"
  ],
- "NAVRION SOFTLABS TECHNOLOGIES PVT LTD": [
-  "Navrion Softlabs Technologies Private Limited"
- ],
+ "NAVRION SOFTLABS TECHNOLOGIES PVT LTD": [],
  "SHUBHLAXMI PLACEMENT CONSULTANCY": [],
  "KAVERITECH ANALYTICS LLP": [
   "Kaveritech Analytics LLP"
@@ -574,9 +580,7 @@
   "Trivantis Corporate Solutions Private Limited"
  ],
  "SAI KRUPA MANPOWER SERVICES, THANE": [],
- "VISTAAR TALENT SOLUTIONS PVT. LTD.": [
-  "Vistaar Talent Solutions Private Limited"
- ],
+ "VISTAAR TALENT SOLUTIONS PVT. LTD.": [],
  "EKAANSH INFRA CONSULTANTS LLP": [
   "EKAANSH INFRA CONSULTANTS LLP"
  ],
@@ -596,12 +600,12 @@
   "Bajaj Allianz General Insurance Company Limited",
   "Bajaj Allianz Life Insurance Company Limited"
  ],
- "VODAFONE ESSAR": [
-  "Vodafone Essar Limited",
-  "Vodafone India Limited"
- ],
  "CIONIXT": [],
  "CIONIXT INDIA PVT LTD": [],
  "TARANGI INFOMATICS CONSULTANCY SERVICES": [],
- "TARANGI": []
+ "TARANGI": [],
+ "IBM DAKSH BUSINESS PROCESS SERVICES PVT LTD": [
+  "IBM Daksh Business Process Services Private Limited",
+  "IBM India Private Limited"
+ ]
 }

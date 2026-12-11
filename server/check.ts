@@ -248,18 +248,26 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       level: legal ? "amber" : "green",
       code: "alias",
       text: legal
-        ? `"${ex.alias.asWritten}" is not on the register under this name today (it may be a former name); the registered entity is ${match.name}. Ask for the CIN or a payslip from this entity.`
+        ? `"${ex.alias.asWritten}" is not on the register under this name today (it may be a former name). A language model maps it to ${match.name}; ask for the CIN to confirm the entity.`
         : `"${ex.alias.asWritten}" is a trade or former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}.`,
       source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
     });
   }
 
   // A lookalike of a real firm's name ("Sunrise Global Solutions" vs SUNRISE GLOBAL SOLUTION) is how some fake employers pass a search.
-  if (match && matchedBy === "fuzzy" && ex.employer && nsq(ex.employer) !== match.nsq) {
+  const toks = (s: string) => normName(s).split(" ").filter((t) => t && t !== "P"); // "(P) Ltd" is Private Limited
+  const tight = (s: string) => toks(s).join("");
+  const loose = (s: string) => toks(s).map((t) => t.replace(/(IES|S)$/, "")).join("");
+  if (match && matchedBy === "fuzzy" && ex.employer && tight(ex.employer) !== tight(match.name)) {
+    // A plural slip ("Accountant"/ACCOUNTANTS) on an established firm is a typo; on a tiny company it is the lookalike trick.
+    const slip = loose(ex.employer) === loose(match.name);
+    const small = match.kind === 0 && (match.paid ?? 0) < 1e7;
     flags.push({
-      level: "amber",
+      level: slip && !small ? "green" : "amber",
       code: "near_name",
-      text: `The register has "${match.name}", not exactly "${ex.employer}". Lookalike names of real firms are a known trick: ask for the CIN and check it is this company.`,
+      text: slip && !small
+        ? `Spelled slightly differently from the registered name ${match.name}.`
+        : `The register has "${match.name}", not exactly "${ex.employer}". Lookalike names of real firms are a known trick: ask for the CIN and check it is this company.`,
       source: `${regRow(match)} ${SOURCE_LINE}`,
     });
   }

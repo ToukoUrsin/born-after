@@ -11,7 +11,13 @@ export function Chips({ r }: { r: CheckResult }) {
     <div className="flex flex-wrap gap-1.5">
       {chips.map((f) => (
         <Badge key={f.code} variant={f.level}>
-          {f.code === "status" ? r.match?.status : f.code === "cluster" ? `${r.match?.cluster} at this address` : CHIP[f.code]}
+          {f.code === "status"
+            ? r.match?.status
+            : f.code === "cluster"
+              ? `${r.match?.cluster} at this address`
+              : f.code === "brand" && r.match && r.match.status !== "Active"
+                ? `${CHIP.brand} · ${r.match.status}`
+                : CHIP[f.code]}
         </Badge>
       ))}
       {r.match && r.match.status === "Active" && <Badge variant="green">Active</Badge>}

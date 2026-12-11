@@ -39,11 +39,11 @@ All cases (the first 17 fakes and 62 tenures were seen while building):
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **76%** (95% CI 62%–89%) | 26% (18%–34%); employees 23% |
+| Born-After, any register flag | **73%** (95% CI 57%–86%) | 26% (18%–34%); employees 23% |
 | Plain language model, "is this claim likely false?" | 0% | 39% |
 | Plain language model, "should HR verify this by hand?" | 100% | 64% |
 
-The model (gpt-6-luna) believes every fake name when asked if it is false, and doubts about half of real careers when asked to be careful, with no record behind either answer. Born-After's misses are fakes that borrowed a real registered name (a struck-off E-Beam, Nokia's NSN); its false alarms are employers older than their current entity (TCS before its 1995 incorporation, Indian arms of foreign firms) and names the register no longer carries (Star News, Times Now). 95% intervals are bootstrap (2,000 resamples). Reproduce: `bun scripts/eval.ts` (writes `numbers.json` and `eval/rows.jsonl`; model answers are cached in `eval/llm_cache.json`).
+The model (gpt-6-luna) believes every fake name when asked if it is false, and doubts about half of real careers when asked to be careful, with no record behind either answer. Born-After's misses are fakes that borrowed a real registered name (a struck-off E-Beam, Nokia's NSN, G4S); its false alarms are employers older than their current entity (TCS before its 1995 incorporation, Indian arms of foreign firms) and names the register no longer carries (Star News, Times Now). 95% intervals are bootstrap (2,000 resamples). Reproduce: `bun scripts/eval.ts` (writes `numbers.json` and `eval/rows.jsonl`; model answers are cached in `eval/llm_cache.json`).
 
 ## Data
 MCA company and LLP master data from the Ministry of Corporate Affairs' Corporate Data Management portal (mcacdm.nic.in), exported 11 Dec 2026 with registrations to 3 Dec 2026: 3,278,826 companies and 605,782 LLPs, all states. Name, CIN/LLPIN, registration date, status, class, paid-up capital and registered address. The register file is not in this repo (866 MB); the app ships it read-only in its image.
