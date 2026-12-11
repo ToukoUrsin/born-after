@@ -1,0 +1,231 @@
+import type { Extracted, Span } from "../shared/types.ts";
+import { CIN_RE } from "./cin.ts";
+import { findDates, type FoundDate } from "./dates.ts";
+import { nsq } from "./normalise.ts";
+
+const SUFFIX = String.raw`(?:private\s+limited|pvt\.?\s*ltd\.?|limited|ltd\.?|llp)(?![a-z])`;
+const MS = String.raw`(?:m\s*\/\s*s\.?\s*)?`;
+
+const HEADINGS =
+  /^(to\s+whom(so)?ever|experience|relieving|service|employment|certificate|letter|date|dated|ref|sub(ject)?|offer|appointment|salary|private\s*&?\s*confidential|strictly)/i;
+
+interface Cand {
+  name: string;
+  start: number;
+  end: number;
+  weight: number;
+}
+
+function clean(name: string): string {
+  return name
+    .replace(/^\s*m\s*\/\s*s\.?\s*/i, "")
+    .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function hasSuffix(s: string) {
+  return new RegExp(String.raw`\b${SUFFIX}\.?\s*$`, "i").test(s.trim());
+}
+
+/** Shortest company name ending in a legal suffix at the start of `win`; else cut at a terminator. */
+function nameAt(win: string): { name: string; len: number } | null {
+  const suf = win.match(new RegExp(String.raw`^([^\n]{2,90}?\b${SUFFIX}\.?)`, "i"));
+  if (suf && !/\b(as|from|since|during)\b\s/i.test(suf[1].replace(/\b(pvt|ltd)\./gi, ""))) {
+    return { name: suf[1], len: suf[1].length };
+  }
+  const cut = win.match(/^([^\n]{2,80}?)(?=\s+(?:as|from|since|during|for\s+the\s+period|in\s+the\s+capacity|w\.?e\.?f|between|on)\b|[,;\n]|\.\s|\.$|$)/i);
+  if (!cut) return null;
+  return { name: cut[1], len: cut[1].length };
+}
+
+function employerCandidates(text: string): Cand[] {
+  const out: Cand[] = [];
+  const push = (raw: string, at: number, weight: number) => {
+    const name = clean(raw);
+    if (name.length < 3 || /^(us|our|the\s+company|this\s+company|the\s+organi[sz]ation)$/i.test(name)) return;
+    if (!/[a-z]{2}/i.test(name)) return;
+    const offset = raw.indexOf(name.slice(0, 3));
+    const s = at + Math.max(0, offset);
+    out.push({ name, start: s, end: s + name.length, weight: weight + (hasSuffix(name) ? 2 : 0) });
+  };
+
+  // "employed with X", "working with X", "an employee of X", "associated with X"
+  const phrase = new RegExp(
+    String.raw`\b(?:(?:was|is|has\s+been|been)\s+)?(?:employed|working|worked|associated|engaged|serving|served)\s+(?:with|in|at|by)\s+(?:us\s+at\s+)?${MS}|\b(?:employee|employment|services?)\s+(?:of|with)\s+${MS}|\bon\s+the\s+rolls\s+of\s+${MS}`,
+    "gi",
+  );
+  for (const m of text.matchAll(phrase)) {
+    const at = m.index! + m[0].length;
+    const n = nameAt(text.slice(at, at + 120));
+    if (n) push(text.slice(at, at + n.len), at, 2);
+  }
+
+  // "For X" sign-off line
+  for (const m of text.matchAll(/^[ \t]*for[ \t]+(?:and\s+on\s+behalf\s+of[ \t]+)?(.+)$/gim)) {
+    const raw = m[1];
+    if (/^(the\s+period|a\s+period|any|further|your|his|her|their|all|this|period|future)\b/i.test(raw)) continue;
+    const at = m.index! + m[0].length - raw.length;
+    const n = nameAt(raw);
+    if (n) push(raw.slice(0, n.len), at, 2);
+  }
+
+  // Letterhead: one of the first non-empty lines
+  let pos = 0, seen = 0;
+  for (const line of text.split("\n")) {
+    const t = line.trim();
+    if (t && seen < 4) {
+      seen++;
+      const upper = t === t.toUpperCase() && /[A-Z]{3}/.test(t);
+      if (!HEADINGS.test(t) && t.length <= 90 && !/\d{3,}/.test(t) && (hasSuffix(t) || (upper && seen === 1))) {
+        push(t, pos + line.indexOf(t), 1);
+      }
+    }
+    pos += line.length + 1;
+  }
+  return out;
+}
+
+function pickEmployer(cands: Cand[]): Cand[] {
+  if (!cands.length) return [];
+  const groups = new Map<string, { score: number; items: Cand[] }>();
+  for (const c of cands) {
+    const k = nsq(c.name);
+    if (!k) continue;
+    const g = groups.get(k) ?? { score: 0, items: [] };
+    g.score += c.weight;
+    g.items.push(c);
+    groups.set(k, g);
+  }
+  let best: { score: number; items: Cand[] } | null = null;
+  for (const g of groups.values()) if (!best || g.score > best.score) best = g;
+  return best ? best.items : [];
+}
+
+const START_KW = /\b(from|since|joined|joining|doj|commenc\w*|w\.?\s?e\.?\s?f\.?|appointed|appointment|start\w*|employed\s+on)\b/gi;
+const END_KW = /\b(to|till|until|upto|up\s+to|relieved|relieving|last\s+working\s+day|leaving|left|dor|resign\w*|separat\w*|ending|exit|through)\b/gi;
+const ISSUE_KW = /(?:^|\n)[ \t]*(?:date|dated)[ \t]*[:\-.]?[ \t]*$/i;
+
+type Role = "start" | "end" | "issue" | null;
+
+function roleOf(text: string, d: FoundDate): Role {
+  const before = text.slice(Math.max(0, d.start - 60), d.start);
+  if (ISSUE_KW.test(before)) return "issue";
+  const lastIdx = (re: RegExp) => {
+    let i = -1;
+    for (const m of before.matchAll(re)) i = m.index! + m[0].length;
+    return i;
+  };
+  const s = lastIdx(START_KW), e = lastIdx(END_KW);
+  if (s < 0 && e < 0) return null;
+  const nearest = Math.max(s, e);
+  if (before.length - nearest > 45) return null;
+  return s > e ? "start" : "end";
+}
+
+function designation(text: string): { value: string; start: number } | null {
+  const lab = text.match(/\b(?:designation|position|role|post)\s*[:\-]\s*([^\n]{2,60})/i);
+  if (lab) {
+    const v = lab[1].trim();
+    return { value: v, start: lab.index! + lab[0].length - lab[1].length + lab[1].indexOf(v) };
+  }
+  const as = text.match(
+    /\bas\s+(?:an?\s+|our\s+)?((?:[A-Z][A-Za-z.&/-]*|of|and|in|-)(?:\s+(?:[A-Z][A-Za-z.&/-]*|of|and|in|-)){0,6})(?=\s+(?:from|since|in|with|w\.?e\.?f|for|during|at|on|between)\b|[,.;\n(])/,
+  );
+  if (as && !/^(per|on|a\s|the\s|under)/i.test(as[1]) && !/\d/.test(as[1])) {
+    return { value: as[1].trim(), start: as.index! + as[0].indexOf(as[1]) };
+  }
+  return null;
+}
+
+function signatory(text: string, employerEnd: number | null): { value: string; start: number } | null {
+  const anchors = [
+    ...text.matchAll(/^[ \t]*for[ \t]+.+$/gim),
+    ...text.matchAll(/yours\s+(?:faithfully|sincerely|truly)\s*,?/gi),
+  ].map((m) => m.index! + m[0].length);
+  if (employerEnd != null) anchors.push(employerEnd);
+  const from = anchors.length ? Math.max(...anchors) : -1;
+  if (from < 0) return null;
+  let pos = from;
+  for (const line of text.slice(from).split("\n")) {
+    const t = line.trim();
+    if (
+      t &&
+      /^(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?[A-Z][a-zA-Z.]*(?:\s+[A-Z][a-zA-Z.]*){1,3}$/.test(t) &&
+      !/(signatory|manager|head|director|officer|hr|human|resources|limited|ltd|pvt|private|llp|sd\/?|seal|stamp|department|executive|lead|partner|president)/i.test(t)
+    ) {
+      return { value: t, start: pos + line.indexOf(t) };
+    }
+    pos += line.length + 1;
+  }
+  return null;
+}
+
+export function extract(text: string): Extracted {
+  const spans: Span[] = [];
+  const ex: Extracted = { spans, via: "rules" };
+
+  // CIN / LLPIN
+  const cinRe = new RegExp(CIN_RE.source, "g");
+  const cin = cinRe.exec(text.toUpperCase());
+  if (cin) {
+    ex.cin = cin[0];
+    ex.cinKind = "CIN";
+    spans.push({ field: "cin", start: cin.index, end: cin.index + 21 });
+  } else {
+    const llp = text.match(/\bLLP\s*(?:IN|ID|identification\s+number|reg(?:istration)?\.?\s*no\.?)\s*(?:no\.?)?\s*[:\-]?\s*([A-Z]{3}-\d{4})\b/i);
+    if (llp) {
+      ex.cin = llp[1].toUpperCase();
+      ex.cinKind = "LLPIN";
+      const s = llp.index! + llp[0].length - llp[1].length;
+      spans.push({ field: "cin", start: s, end: s + llp[1].length });
+    }
+  }
+
+  // Employer
+  const chosen = pickEmployer(employerCandidates(text));
+  if (chosen.length) {
+    const best = chosen.reduce((a, b) => (hasSuffix(b.name) && !hasSuffix(a.name) ? b : a));
+    ex.employer = best.name;
+    for (const c of chosen) spans.push({ field: "employer", start: c.start, end: c.end });
+  }
+
+  // Dates
+  const cinSpan = spans.find((s) => s.field === "cin");
+  const dates = findDates(text).filter((d) => !cinSpan || d.end <= cinSpan.start || d.start >= cinSpan.end);
+  const roles = dates.map((d) => roleOf(text, d));
+  let si = roles.indexOf("start");
+  let ei = roles.findIndex((r, i) => r === "end" && (si < 0 || i > si));
+  const loose = dates.map((_, i) => i).filter((i) => roles[i] === null);
+  if (si < 0 && loose.length) si = loose[0];
+  if (ei < 0) {
+    const later = loose.filter((i) => i > si);
+    if (later.length) ei = later[later.length - 1];
+  }
+  if (si >= 0) {
+    ex.start = dates[si].value;
+    spans.push({ field: "start", start: dates[si].start, end: dates[si].end });
+  }
+  if (ei >= 0 && ei !== si) {
+    ex.end = dates[ei].value;
+    spans.push({ field: "end", start: dates[ei].start, end: dates[ei].end });
+  }
+  if (!ex.end && /\b(till|to|until)\s+(date|now|present|the\s+present)\b|\bcurrently\s+(working|employed)\b|\bis\s+working\b/i.test(text)) {
+    ex.current = true;
+  }
+
+  const des = designation(text);
+  if (des) {
+    ex.designation = des.value;
+    spans.push({ field: "designation", start: des.start, end: des.start + des.value.length });
+  }
+  const lastEmployer = chosen.length ? Math.max(...chosen.map((c) => c.end)) : null;
+  const sig = signatory(text, lastEmployer && lastEmployer > text.length * 0.5 ? lastEmployer : null);
+  if (sig) {
+    ex.signatory = sig.value;
+    spans.push({ field: "signatory", start: sig.start, end: sig.start + sig.value.length });
+  }
+
+  spans.sort((a, b) => a.start - b.start);
+  return ex;
+}

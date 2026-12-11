@@ -1,0 +1,114 @@
+// Types shared by the server and the frontend.
+
+export type Level = "red" | "amber" | "green";
+export type Verdict = "verify" | "check" | "clear";
+export type Field = "employer" | "cin" | "start" | "end" | "designation" | "signatory";
+
+export interface Span {
+  field: Field;
+  start: number;
+  end: number;
+}
+
+export interface DateValue {
+  /** Earliest day the text can mean, YYYY-MM-DD. */
+  iso: string;
+  /** Latest day the text can mean ("February 2020" -> 2020-02-29). */
+  latest: string;
+  precision: "day" | "month" | "year";
+  text: string;
+}
+
+export interface Extracted {
+  employer?: string;
+  cin?: string;
+  cinKind?: "CIN" | "LLPIN";
+  start?: DateValue;
+  end?: DateValue;
+  /** True when the letter says the person still works there ("till date"). */
+  current?: boolean;
+  designation?: string;
+  signatory?: string;
+  spans: Span[];
+  via: "rules" | "llm" | "form";
+}
+
+export interface CinInfo {
+  cin: string;
+  listed: boolean;
+  nic: string;
+  stateCode: string;
+  state: string;
+  year: number;
+  type: string;
+  typeLabel: string;
+  number: string;
+}
+
+export interface Company {
+  id: string;
+  kind: 0 | 1;
+  name: string;
+  reg: string;
+  status: string;
+  state: string;
+  cls: string;
+  paid: number | null;
+  cluster: number;
+  addr: string | null;
+  score?: number;
+}
+
+export interface Flag {
+  level: Level;
+  code:
+    | "no_employer"
+    | "no_cin"
+    | "cin_year"
+    | "cin_unknown"
+    | "cin_other"
+    | "not_found"
+    | "born_after"
+    | "group_restructure"
+    | "status"
+    | "cluster"
+    | "no_start";
+  text: string;
+  source: string;
+}
+
+export interface CheckResult {
+  id: string;
+  extracted: Extracted;
+  cinInfo: CinInfo | null;
+  /** Register entity the letter's employer resolves to. */
+  match: Company | null;
+  /** Register entity that owns the CIN printed on the letter, when it differs from `match`. */
+  cinCompany: Company | null;
+  /** Closest register names when the employer is not found. */
+  candidates: Company[];
+  /** Other register entities of the same brand (group companies). */
+  siblings: Company[];
+  flags: Flag[];
+  verdict: Verdict;
+  ms: number;
+}
+
+export interface LetterInput {
+  id: string;
+  text?: string;
+  /** Quick-form fields; override what is read from the text. */
+  fields?: { employer?: string; start?: string; end?: string; cin?: string };
+}
+
+export interface Stats {
+  total: number;
+  companies: number;
+  llps: number;
+  active: number;
+  exported: string;
+  through: string;
+}
+
+export const SOURCE_LINE =
+  "Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)";

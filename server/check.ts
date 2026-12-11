@@ -1,0 +1,248 @@
+import type { CheckResult, Company, Extracted, Flag, LetterInput, Verdict } from "../shared/types.ts";
+import { SOURCE_LINE } from "../shared/types.ts";
+import { decodeCin } from "./cin.ts";
+import { daysBetween, fmtDate, parseDate } from "./dates.ts";
+import { extract } from "./extract.ts";
+import { normName, nsq } from "./normalise.ts";
+import { ACCEPT, byId, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
+import { nameScore } from "./similarity.ts";
+
+/** Days of slack before "start earlier than registration" is raised. */
+export const GRACE_DAYS = 31;
+
+const LAW_CIN = "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters";
+const LAW_LLPIN = "LLP Act 2008, s.21: name, registered office and LLPIN on official correspondence";
+const LAW_CIN_FORMAT = "CIN format (MCA): characters 9–12 are the year of incorporation";
+
+const STATUS_MEANING: [RegExp, string][] = [
+  [/^strike off-awaiting/i, "struck off, awaiting publication in the Gazette"],
+  [/^strike off/i, "removed from the register by the Registrar (Companies Act 2013 s.248); it no longer exists"],
+  [/process of strik/i, "the Registrar has started removing it from the register"],
+  [/^amalgamated/i, "merged into another company; its business continues there"],
+  [/^converted to llp/i, "converted into an LLP; the company itself ended"],
+  [/converted/i, "converted and dissolved"],
+  [/under liquidation/i, "being wound up"],
+  [/dissolved/i, "wound up and dissolved"],
+  [/cirp/i, "in insolvency resolution under the Insolvency and Bankruptcy Code"],
+  [/dormant/i, "registered as dormant (s.455): no significant business"],
+  [/inactive|not available/i, "marked inactive for not filing returns with the Registrar"],
+  [/vanished/i, "listed by the Registrar as vanished: not traceable at its address"],
+];
+
+export function statusMeaning(status: string): string {
+  return STATUS_MEANING.find(([re]) => re.test(status))?.[1] ?? "not active";
+}
+
+function regRow(h: Company): string {
+  return `MCA register row ${h.id}: ${h.name}, registered ${h.reg || "date not recorded"}, ${h.status}.`;
+}
+const regSource = (h: Company) => `${regRow(h)} ${SOURCE_LINE}`;
+
+/**
+ * A brand-sharing entity counts as a likely group company only when it is the same kind (company/LLP)
+ * and either sits in the same state or has large capital (>= INR 10 crore paid up). Unrelated
+ * small companies that happen to share a word (e.g. older "ZEPTO ..." shells) do not soften a red flag.
+ */
+export function isGroupPeer(match: Company, s: Company): boolean {
+  if (s.kind !== match.kind) return false;
+  return s.state === match.state || (s.paid ?? 0) >= 1e8;
+}
+
+const verdictOf = (flags: Flag[]): Verdict =>
+  flags.some((f) => f.level === "red") ? "verify" : flags.some((f) => f.level === "amber") ? "check" : "clear";
+
+function sameEntityName(a: string, b: Hit): boolean {
+  const toks = normName(a).split(" ").filter(Boolean);
+  return nameScore(toks, nsq(a), b.tokens, b.nsq) >= ACCEPT;
+}
+
+/** Apply quick-form fields on top of what was read from the text. */
+export function mergeFields(ex: Extracted, f: LetterInput["fields"]): Extracted {
+  if (!f) return ex;
+  const out = { ...ex };
+  if (f.employer?.trim()) out.employer = f.employer.trim();
+  if (f.cin?.trim()) {
+    out.cin = f.cin.trim().toUpperCase();
+    out.cinKind = /^[A-Z]{3}-\d{4}$/.test(out.cin) ? "LLPIN" : "CIN";
+  }
+  const s = f.start ? parseDate(f.start) : null;
+  if (s) out.start = s;
+  const e = f.end ? parseDate(f.end) : null;
+  if (e) out.end = e;
+  if (f.employer || f.start) out.via = ex.spans.length ? ex.via : "form";
+  return out;
+}
+
+/** Run every register check on extracted letter fields. Deterministic, no I/O beyond the read-only register. */
+export function checkExtracted(id: string, ex: Extracted): CheckResult {
+  const t0 = performance.now();
+  const flags: Flag[] = [];
+  const start = ex.start;
+  const wantLlp = ex.cinKind === "LLPIN" || (ex.employer ? /\bLLP\b/i.test(ex.employer) : undefined);
+
+  // 3. CIN decode
+  const cinInfo = ex.cin && ex.cinKind === "CIN" ? decodeCin(ex.cin) : null;
+
+  // 4. CIN on the register
+  const cinHit = ex.cin ? byId(ex.cin) : null;
+
+  // 5. Resolve the employer name
+  let match: Hit | null = null;
+  let sameName: Hit[] = [];
+  let candidates: Hit[] = [];
+  if (ex.employer) {
+    const r = resolveName(ex.employer, start?.iso, wantLlp || undefined);
+    match = r.match;
+    sameName = r.sameName;
+    candidates = r.candidates;
+  }
+  let cinCompany: Hit | null = null;
+  if (cinHit) {
+    if (!ex.employer || sameEntityName(ex.employer, cinHit) || (match && match.rid === cinHit.rid)) {
+      match = { ...cinHit, score: match?.rid === cinHit.rid ? match.score : ex.employer ? 1 : undefined };
+      candidates = [];
+    } else {
+      cinCompany = cinHit;
+    }
+  }
+
+  if (!ex.employer && !cinHit) {
+    flags.push({
+      level: "amber",
+      code: "no_employer",
+      text: "No employer name found on the letter.",
+      source: "Letter text",
+    });
+  }
+
+  // 2. CIN present?
+  const isLlp = ex.cinKind === "LLPIN" || match?.kind === 1 || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
+  if (!ex.cin) {
+    flags.push(
+      isLlp
+        ? { level: "amber", code: "no_cin", text: "No LLPIN on the letter — LLP Act 2008 s.21 requires it on official correspondence.", source: LAW_LLPIN }
+        : { level: "amber", code: "no_cin", text: "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.", source: LAW_CIN },
+    );
+  } else if (!cinHit) {
+    flags.push({
+      level: "red",
+      code: "cin_unknown",
+      text: `${ex.cinKind ?? "CIN"} ${ex.cin} is not on the register.`,
+      source: `No row with this ${ex.cinKind ?? "CIN"} among 3,884,608 entities. ${SOURCE_LINE}`,
+    });
+  } else if (cinCompany) {
+    flags.push({
+      level: "red",
+      code: "cin_other",
+      text: `The ${ex.cinKind ?? "CIN"} on the letter belongs to ${cinCompany.name}, not ${ex.employer}.`,
+      source: `${regSource(cinCompany)} A renamed company keeps its CIN: check its name history on the MCA site.`,
+    });
+  }
+
+  // Group companies (used by the restructure guard)
+  const group = match ? groupOf(match) : { brand: "", siblings: [] as Hit[] };
+  const others = [...group.siblings, ...sameName.filter((h) => h.rid !== match?.rid && !group.siblings.some((s) => s.rid === h.rid))];
+  const olderSibling =
+    start && match
+      ? others
+          .filter((s) => s.reg && s.reg <= start.latest && isGroupPeer(match!, s))
+          .sort((a, b) => a.reg.localeCompare(b.reg))[0]
+      : undefined;
+
+  const guardText = (s: Hit) =>
+    `A group company of the same name existed since ${s.reg.slice(0, 4)} — the employer may have restructured; ask which entity issued payroll.`;
+
+  // 3b. CIN year after the start year
+  if (cinInfo && start) {
+    const startYear = Number(start.latest.slice(0, 4));
+    if (cinInfo.year > startYear) {
+      const guarded = cinHit && match?.rid === cinHit.rid && olderSibling;
+      flags.push({
+        level: guarded ? "amber" : "red",
+        code: "cin_year",
+        text: `The CIN on the letter encodes incorporation in ${cinInfo.year}, after the start date ${fmtDate(start)}.`,
+        source: `${LAW_CIN_FORMAT} (${ex.cin}).`,
+      });
+    }
+  }
+
+  // 5b. Not on the register
+  if (ex.employer && !match) {
+    flags.push({
+      level: "amber",
+      code: "not_found",
+      text: "Not on the company or LLP register — proprietorships and partnership firms are not on it; check GST or Shops & Establishments registration.",
+      source: candidates.length
+        ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
+        : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,
+    });
+  }
+
+  if (match) {
+    // 6. Born after
+    if (start && match.reg) {
+      const gap = daysBetween(start.latest, match.reg);
+      if (gap > GRACE_DAYS) {
+        if (olderSibling) {
+          flags.push({
+            level: "amber",
+            code: "group_restructure",
+            text: guardText(olderSibling),
+            source: `${regRow(match)} Group company: ${regRow(olderSibling)} ${SOURCE_LINE}`,
+          });
+        } else {
+          flags.push({
+            level: "red",
+            code: "born_after",
+            text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}.`,
+            source: regSource(match),
+          });
+        }
+      }
+    }
+    if (!start) {
+      flags.push({ level: "amber", code: "no_start", text: "No start date found on the letter.", source: "Letter text" });
+    }
+
+    // 7. Status
+    if (match.status && match.status !== "Active") {
+      flags.push({
+        level: "amber",
+        code: "status",
+        text: `Status today: ${match.status} — ${statusMeaning(match.status)}.`,
+        source: regSource(match),
+      });
+    }
+
+    // 8. Address cluster
+    if (match.cluster >= 10) {
+      flags.push({
+        level: "amber",
+        code: "cluster",
+        text: `${match.cluster} companies registered at this address.`,
+        source: `MCA register: registered office of ${match.id}${match.addr ? `, ${match.addr}` : ""}. ${SOURCE_LINE}`,
+      });
+    }
+  }
+
+  const order = { red: 0, amber: 1, green: 2 };
+  flags.sort((a, b) => order[a.level] - order[b.level]);
+
+  return {
+    id,
+    extracted: ex,
+    cinInfo,
+    match: match ? publicCompany(match) : null,
+    cinCompany: cinCompany ? publicCompany(cinCompany) : null,
+    candidates: candidates.map(publicCompany),
+    siblings: others.slice(0, 12).map(publicCompany),
+    flags,
+    verdict: verdictOf(flags),
+    ms: Math.round((performance.now() - t0) * 100) / 100,
+  };
+}
+
+export function checkLetter(input: LetterInput): CheckResult {
+  const ex = mergeFields(extract(input.text ?? ""), input.fields);
+  return checkExtracted(input.id, ex);
+}

@@ -1,0 +1,194 @@
+import { Database, type Statement } from "bun:sqlite";
+import type { Company, Stats } from "../shared/types.ts";
+import { normName, nsq as toNsq } from "./normalise.ts";
+import { nameScore } from "./similarity.ts";
+
+export const ACCEPT = 0.92;
+
+interface Row {
+  rid: number;
+  id: string;
+  kind: 0 | 1;
+  name: string;
+  nsq: string;
+  reg: string | null;
+  status: string;
+  state: string;
+  cls: string | null;
+  paid: number | null;
+  cluster: number | null;
+  addr: string | null;
+}
+
+export interface Hit extends Company {
+  rid: number;
+  nsq: string;
+  tokens: string[];
+}
+
+let db: Database | null = null;
+const stmts = new Map<string, Statement>();
+
+export function openRegister(path = process.env.MCA_DB ?? "data/mca.db") {
+  if (!db) db = new Database(path, { readonly: true });
+  return db;
+}
+
+function q(sql: string): Statement {
+  let s = stmts.get(sql);
+  if (!s) {
+    s = openRegister().query(sql);
+    stmts.set(sql, s);
+  }
+  return s;
+}
+
+/** Register dates outside 1850..export date are data-entry noise; treat as unknown. */
+export function validReg(reg: string | null | undefined): reg is string {
+  return !!reg && /^\d{4}-\d{2}-\d{2}$/.test(reg) && reg >= "1850-01-01" && reg <= "2026-12-11";
+}
+
+function toHit(r: Row): Hit {
+  return {
+    rid: r.rid,
+    id: r.id,
+    kind: r.kind,
+    name: r.name,
+    nsq: r.nsq,
+    tokens: normName(r.name).split(" ").filter(Boolean),
+    reg: validReg(r.reg) ? r.reg : "",
+    status: r.status ?? "",
+    state: r.state ?? "",
+    cls: r.cls ?? "",
+    paid: r.paid,
+    cluster: r.cluster ?? 1,
+    addr: r.addr || null,
+  };
+}
+
+export function publicCompany(h: Hit): Company {
+  const { rid: _r, nsq: _n, tokens: _t, ...c } = h;
+  return c;
+}
+
+export function byId(id: string): Hit | null {
+  const r = q("SELECT * FROM co WHERE id = ?").get(id.toUpperCase()) as Row | null;
+  return r ? toHit(r) : null;
+}
+
+export function byNsq(n: string): Hit[] {
+  return (q("SELECT * FROM co WHERE nsq = ? LIMIT 50").all(n) as Row[]).map(toHit);
+}
+
+function ftsQuote(tokens: string[], prefixLast = false) {
+  return tokens.map((t, i) => (prefixLast && i === tokens.length - 1 ? `"${t}"*` : `"${t}"`)).join(" ");
+}
+
+export function fts(tokens: string[], limit = 50, prefixLast = false): Hit[] {
+  if (!tokens.length) return [];
+  return (
+    q("SELECT co.* FROM fts JOIN co ON co.rid = fts.rowid WHERE fts MATCH ? LIMIT ?").all(
+      ftsQuote(tokens, prefixLast),
+      limit,
+    ) as Row[]
+  ).map(toHit);
+}
+
+export interface Resolution {
+  match: Hit | null;
+  /** All rows with the same normalised name as the match. */
+  sameName: Hit[];
+  candidates: Hit[];
+}
+
+/** Order rows that share a name: the one that fits the letter best first. */
+export function rankSameName(rows: Hit[], start?: string): Hit[] {
+  const fits = (h: Hit) => (start && h.reg && h.reg <= start ? 0 : 1);
+  const active = (h: Hit) => (h.status === "Active" ? 0 : 1);
+  return [...rows].sort(
+    (a, b) => fits(a) - fits(b) || active(a) - active(b) || (b.paid ?? 0) - (a.paid ?? 0) || a.reg.localeCompare(b.reg),
+  );
+}
+
+/** Resolve an employer name to a register entity: exact normalised name, else fuzzy (>= 0.92). */
+export function resolveName(name: string, start?: string, wantLlp?: boolean): Resolution {
+  const n = toNsq(name);
+  const toks = [...new Set(normName(name).split(" ").filter(Boolean))];
+  if (!n) return { match: null, sameName: [], candidates: [] };
+
+  const exact = byNsq(n);
+  if (exact.length) {
+    let rows = exact;
+    if (wantLlp !== undefined) {
+      const k = exact.filter((r) => (r.kind === 1) === wantLlp);
+      if (k.length) rows = k;
+    }
+    const ranked = rankSameName(rows, start);
+    return { match: { ...ranked[0], score: 1 }, sameName: ranked, candidates: [] };
+  }
+
+  const seen = new Map<number, Hit>();
+  const addAll = (hs: Hit[]) => hs.forEach((h) => seen.set(h.rid, h));
+  addAll(fts(toks, 60));
+  if (seen.size < 5 && toks.length > 1) {
+    for (let i = 0; i < toks.length; i++) addAll(fts(toks.filter((_, j) => j !== i), 30));
+  }
+  if (seen.size < 5) addAll(fts(toks, 30, true));
+  if (seen.size < 3 && toks[0] && toks[0].length >= 4) addAll(fts([toks[0].slice(0, 4)], 60, true));
+
+  const scored = [...seen.values()]
+    .map((h) => ({ ...h, score: Math.round(nameScore(toks, n, h.tokens, h.nsq) * 1000) / 1000 }))
+    .sort((a, b) => b.score! - a.score! || (a.status === "Active" ? -1 : 1));
+  const top = scored[0];
+  if (top && top.score! >= ACCEPT) {
+    const same = rankSameName(scored.filter((h) => h.nsq === top.nsq), start);
+    return { match: { ...same[0], score: top.score }, sameName: same, candidates: [] };
+  }
+  const uniq: Hit[] = [];
+  for (const h of scored) if (!uniq.some((u) => u.nsq === h.nsq)) uniq.push(h);
+  return { match: null, sameName: [], candidates: uniq.slice(0, 3) };
+}
+
+const GENERIC = new Set([
+  "SHRI", "SRI", "SREE", "SHREE", "NEW", "INDIA", "INDIAN", "GLOBAL", "M", "S", "MS", "ONE", "THE", "AND", "OF",
+  "SAI", "OM", "JAI", "MAA", "MAHA", "UNITED", "NATIONAL", "INTERNATIONAL", "ROYAL", "STAR", "SUPER", "GREEN",
+  "BLUE", "RED", "GOLDEN", "SUN", "NEXT", "SMART", "FIRST", "BEST", "TOP", "GOOD", "ALL",
+]);
+
+/** Brand tokens: the first word, or first two when the first is generic or short. */
+export function brandOf(tokens: string[]): string[] {
+  if (!tokens.length) return [];
+  if (tokens.length > 1 && (GENERIC.has(tokens[0]) || tokens[0].length < 4)) return tokens.slice(0, 2);
+  return tokens.slice(0, 1);
+}
+
+/** Group companies: other entities whose names begin with the same distinctive brand. */
+export function groupOf(h: Hit): { brand: string; siblings: Hit[] } {
+  const brand = brandOf(h.tokens);
+  if (!brand.length || brand.join("").length < 4) return { brand: "", siblings: [] };
+  const prefix = brand.join(" ");
+  const rows = fts(brand, 600).filter((r) => r.tokens.slice(0, brand.length).join(" ") === prefix);
+  // A brand shared by more than 40 entities is a common word, not a group.
+  if (rows.length > 40) return { brand: prefix, siblings: [] };
+  return {
+    brand: prefix,
+    siblings: rows.filter((r) => r.rid !== h.rid).sort((a, b) => (a.reg || "9").localeCompare(b.reg || "9")),
+  };
+}
+
+let statsCache: Stats | null = null;
+let statsPromise: Promise<Stats> | null = null;
+
+export function stats(): Promise<Stats> {
+  if (statsCache) return Promise.resolve(statsCache);
+  statsPromise ??= new Promise((resolve) => {
+    setTimeout(() => {
+      const row = q(
+        "SELECT count(*) AS total, sum(kind = 0) AS companies, sum(kind = 1) AS llps, sum(status = 'Active') AS active FROM co",
+      ).get() as { total: number; companies: number; llps: number; active: number };
+      statsCache = { ...row, exported: "2026-12-11", through: "2026-12-03" };
+      resolve(statsCache);
+    }, 0);
+  });
+  return statsPromise;
+}

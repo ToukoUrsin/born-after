@@ -1,0 +1,129 @@
+// Register-backed checks on real MCA rows (needs data/mca.db).
+import { describe, expect, test } from "bun:test";
+import { checkLetter } from "../server/check.ts";
+import { byId, resolveName } from "../server/register.ts";
+
+const letter = (employer: string, start: string, opts: { cin?: string; end?: string } = {}) =>
+  `${employer.toUpperCase()}\n${opts.cin ? `CIN: ${opts.cin}\n` : ""}\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Mr. Test Person was employed with ${employer} as Engineer from ${start} to ${opts.end ?? "31/03/2024"}.\n\nFor ${employer}\n\nAnita Das\nAuthorised Signatory`;
+
+const codes = (r: ReturnType<typeof checkLetter>) => r.flags.map((f) => `${f.level}:${f.code}`);
+
+describe("register rows", () => {
+  test("INFOSYS LIMITED registered 1981-07-02", () => {
+    expect(byId("L85110KA1981PLC013115")).toMatchObject({ name: "INFOSYS LIMITED", reg: "1981-07-02", status: "Active" });
+  });
+  test("ONE 97 COMMUNICATIONS LIMITED registered 2000-12-22", () => {
+    expect(resolveName("One 97 Communications Ltd").match).toMatchObject({ id: "L72200DL2000PLC108985", reg: "2000-12-22" });
+  });
+  test("FLIPKART INTERNET 2012, FLIPKART ONLINE SERVICES 2008", () => {
+    expect(resolveName("Flipkart Internet Pvt Ltd").match?.reg).toBe("2012-10-01");
+    expect(resolveName("Flipkart Online Services Private Limited").match?.reg).toBe("2008-10-14");
+  });
+  test("fuzzy name accepted at >= 0.92", () => {
+    const r = resolveName("Tata Consultancy Service Ltd");
+    expect(r.match?.name).toBe("TATA CONSULTANCY SERVICES LIMITED");
+    expect(r.match!.score!).toBeGreaterThanOrEqual(0.92);
+  });
+});
+
+describe("checks", () => {
+  test("Infosys, joined 2010 with its real CIN: no conflict", () => {
+    const r = checkLetter({ id: "a", text: letter("Infosys Limited", "12/07/2010", { cin: "L85110KA1981PLC013115" }) });
+    expect(r.match?.id).toBe("L85110KA1981PLC013115");
+    expect(r.flags).toEqual([]);
+    expect(r.verdict).toBe("clear");
+  });
+
+  test("One 97 Communications, start 1998: born after (red)", () => {
+    const r = checkLetter({ id: "b", text: letter("One 97 Communications Limited", "01/06/1998", { cin: "L72200DL2000PLC108985" }) });
+    expect(codes(r)).toContain("red:born_after");
+    expect(codes(r)).toContain("red:cin_year");
+    expect(r.flags.find((f) => f.code === "born_after")!.text).toBe(
+      "Incorporated 22 Dec 2000 — 935 days after the letter's start date 1 Jun 1998.",
+    );
+    expect(r.flags.find((f) => f.code === "born_after")!.source).toContain("L72200DL2000PLC108985");
+    expect(r.verdict).toBe("verify");
+  });
+
+  test("plan wording: 29 Feb 2020 vs a company incorporated 14 Jul 2021", () => {
+    const r = checkLetter({ id: "c", text: letter("Birdcall Private Limited", "29 February 2020", { cin: "U70109HR2021PTC096332" }) });
+    expect(r.flags.find((f) => f.code === "born_after")!.text).toBe(
+      "Incorporated 14 Jul 2021 — 501 days after the letter's start date 29 Feb 2020.",
+    );
+  });
+
+  test("within 31 days of incorporation is not raised", () => {
+    const r = checkLetter({ id: "d", text: letter("Birdcall Private Limited", "01/07/2021", { cin: "U70109HR2021PTC096332" }) });
+    expect(codes(r)).not.toContain("red:born_after");
+  });
+
+  test("Flipkart Internet, start 2010: group company since 2008 -> amber, not red", () => {
+    const r = checkLetter({ id: "e", text: letter("Flipkart Internet Private Limited", "01/06/2010") });
+    expect(r.match?.reg).toBe("2012-10-01");
+    expect(codes(r)).toContain("amber:group_restructure");
+    expect(codes(r).some((c) => c.startsWith("red"))).toBe(false);
+    expect(r.flags.find((f) => f.code === "group_restructure")!.text).toBe(
+      "A group company of the same name existed since 2008 — the employer may have restructured; ask which entity issued payroll.",
+    );
+    expect(r.siblings.map((s) => s.name)).toContain("FLIPKART ONLINE SERVICES PRIVATE LIMITED");
+    expect(r.verdict).toBe("check");
+  });
+
+  test("no CIN -> amber with the law", () => {
+    const r = checkLetter({ id: "f", text: letter("Swiggy Limited", "01/01/2016") });
+    const f = r.flags.find((x) => x.code === "no_cin")!;
+    expect(f.level).toBe("amber");
+    expect(f.text).toBe("No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.");
+  });
+
+  test("CIN of another company -> red", () => {
+    const r = checkLetter({ id: "g", text: letter("Swiggy Limited", "01/01/2016", { cin: "L85110KA1981PLC013115" }) });
+    expect(codes(r)).toContain("red:cin_other");
+    expect(r.cinCompany?.name).toBe("INFOSYS LIMITED");
+    expect(r.match?.name).toBe("SWIGGY LIMITED");
+  });
+
+  test("CIN not on the register -> red", () => {
+    const r = checkLetter({ id: "h", text: letter("Swiggy Limited", "01/01/2016", { cin: "L74110KA2013PLC999999" }) });
+    expect(codes(r)).toContain("red:cin_unknown");
+  });
+
+  test("invented employer -> amber not found, with closest names", () => {
+    const r = checkLetter({ id: "i", text: letter("Nexora Quantlytics Solutions Pvt. Ltd.", "01/01/2019") });
+    expect(r.match).toBeNull();
+    expect(codes(r)).toContain("amber:not_found");
+    expect(r.candidates.length).toBeGreaterThan(0);
+    expect(r.verdict).toBe("check");
+  });
+
+  test("struck-off employer -> amber status", () => {
+    const r = checkLetter({ id: "j", text: letter("Durafast Automotive Private Limited", "01/04/2009", { cin: "U34102AP2005PTC047854" }) });
+    const f = r.flags.find((x) => x.code === "status")!;
+    expect(f.level).toBe("amber");
+    expect(f.text).toStartWith("Status today: Strike Off — removed from the register");
+  });
+
+  test("Think & Learn under CIRP -> amber status", () => {
+    const r = checkLetter({ id: "k", text: letter("Think & Learn Private Limited", "01/04/2019", { cin: "U80903KA2011PTC061427" }) });
+    expect(codes(r)).toEqual(["amber:status"]);
+  });
+
+  test("address cluster >= 10 -> amber", () => {
+    const r = checkLetter({ id: "l", text: letter("Kintsugi Technologies Private Limited", "01/04/2024", { cin: "U62011AP2024PTC113629" }) });
+    expect(r.flags.find((f) => f.code === "cluster")!.text).toBe("17 companies registered at this address.");
+  });
+
+  test("quick form: company + joining date", () => {
+    const r = checkLetter({ id: "m", fields: { employer: "Zepto", start: "2019-06-01" } });
+    expect(r.match?.name).toBe("ZEPTO LIMITED");
+    expect(codes(r)).toContain("red:born_after");
+  });
+
+  test("each letter checks in under 5 ms (warm)", () => {
+    const t = letter("One 97 Communications Limited", "01/06/1998", { cin: "L72200DL2000PLC108985" });
+    checkLetter({ id: "w", text: t });
+    const t0 = performance.now();
+    for (let i = 0; i < 20; i++) checkLetter({ id: String(i), text: t });
+    expect((performance.now() - t0) / 20).toBeLessThan(5);
+  });
+});
