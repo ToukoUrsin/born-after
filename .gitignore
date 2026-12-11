@@ -6,3 +6,4 @@ data/
 *.zst
 .env
 .DS_Store
+*.tsbuildinfo
