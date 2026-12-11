@@ -15,42 +15,42 @@
   },
   "born_after_any_flag": {
     "caught_fake": {
-      "value": 0.607,
+      "value": 0.6,
       "ci95": [
-        0.524,
-        0.683
+        0.517,
+        0.676
       ],
       "n": 145
     },
     "false_alarm": {
-      "value": 0.238,
+      "value": 0.23,
       "ci95": [
-        0.196,
-        0.283
+        0.188,
+        0.275
       ],
       "n": 378
     },
-    "false_alarm_employees": 0.224,
+    "false_alarm_employees": 0.214,
     "false_alarm_founders": 0.321
   },
   "born_after_red_only": {
     "caught_fake": {
-      "value": 0.124,
+      "value": 0.117,
       "ci95": [
-        0.076,
-        0.179
+        0.069,
+        0.172
       ],
       "n": 145
     },
     "false_alarm": {
-      "value": 0.066,
+      "value": 0.056,
       "ci95": [
-        0.042,
-        0.093
+        0.034,
+        0.079
       ],
       "n": 378
     },
-    "false_alarm_employees": 0.043,
+    "false_alarm_employees": 0.031,
     "false_alarm_founders": 0.196
   },
   "plain_llm_strict": {

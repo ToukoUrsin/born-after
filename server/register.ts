@@ -160,7 +160,7 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
   if (!exact.length) {
     const long = name
       .replace(/\bCorp\b\.?/gi, "Corporation").replace(/\bMfg\b\.?/gi, "Manufacturing")
-      .replace(/\bInds?\b\.?/gi, "Industries").replace(/\bIntl\b\.?/gi, "International");
+      .replace(/\bInds?\b\.?/gi, "Industries").replace(/\bIntl\b\.?/gi, "International").replace(/\bMohd\b\.?/gi, "Mohammad");
     if (long !== name) exact = byNsq(toNsq(long));
     if (!exact.length && /\bLLP\b/i.test(name)) exact = byNsq(toNsq(name.replace(/\bLLP\b/i, "Limited Liability Partnership")));
   }
@@ -172,6 +172,21 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
     }
     const ranked = rankSameName(rows, start);
     return { via: "exact", match: { ...ranked[0], score: 1 }, sameName: ranked, candidates: [] };
+  }
+
+  // A singular/plural slip after the first word ("Atlas Logistic" / ATLAS LOGISTICS PRIVATE LIMITED) is the same name;
+  // it comes back as fuzzy so the check can say how it differs.
+  // Only for names written with a legal form: "Royal Transport Company" is a firm, not a slip of ROYAL TRANSPORTS.
+  const words = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(name) ? normName(name).split(" ").filter(Boolean) : [];
+  for (let i = 1; i < words.length; i++) {
+    const w = words[i]!;
+    if (w.length < 4) continue;
+    const alt = w.endsWith("S") ? w.slice(0, -1) : w + "S";
+    const hits = byNsq(words.map((x, j) => (j === i ? alt : x)).join(""));
+    if (hits.length) {
+      const ranked = rankSameName(hits, start);
+      return { via: "fuzzy", match: { ...ranked[0], score: 0.97 }, sameName: ranked, candidates: [] };
+    }
   }
 
   const seen = new Map<number, Hit>();

@@ -225,6 +225,8 @@ export function mergeFields(ex: Extracted, f: LetterInput["fields"]): Extracted 
 /** Run every register check on extracted letter fields. Deterministic, no I/O beyond the read-only register. */
 export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const t0 = performance.now();
+  // "M/s Tread Stone Ltd." — M/s (Messrs) is a courtesy prefix, not part of the registered name.
+  if (ex.employer && /^\s*(M\/s\.?|Messrs\.?)\s+\S/i.test(ex.employer)) ex = { ...ex, employer: ex.employer.replace(/^\s*(M\/s\.?|Messrs\.?)\s+/i, "") };
   const flags: Flag[] = [];
   const start = ex.start;
   const wantLlp = ex.cinKind === "LLPIN" || (ex.employer ? /\bLLP\b/i.test(ex.employer) : undefined);

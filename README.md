@@ -76,16 +76,18 @@ Why: this set is mostly job-seeker scams (fake placement agencies, call centres,
 
 On employees a court later confirmed, the careful model asked HR to check 51 of 64 by hand; Born-After asked for 15. All 8 of Born-After's reds on real employments are "not on the register", and at least four are near-misses of its name matcher rather than missing companies (ATLAS LOGISTIC for ATLAS LOGISTICS PRIVATE LIMITED, DISCOVERY JOURNEY for DISCOVERY JOURNEYS, TREAD STONE for TREADSTONE, TRIG DETECTIVE for TRIG DETECTIVES); Novartis India Limited is missing from the register export used. The new "just born" check fired on 2 fakes and 4 real employers.
 
+After this run, so not a fresh test, the matcher drops a leading "M/s" and accepts a singular/plural slip after the first word of a name written with a legal form. On this set that clears three real employers and turns three more reds into amber. It also turns two real ambers into reds: India Offset Printers (incorporated 2008, employee since 2002) and Deccan Charters (incorporated 2007, employee since 2006) are younger than the business that hired them. And it loses one run-3 fake, Parnika Nano System, a real registered company whose name was used for fake salary accounts, caught before only because of the miss. Current method on held-out 4: 18 of 32 fakes, 12 of 64 real employments (4 red).
+
 **All four blind runs together** (first runs only, 128 fake employers, 316 real careers, 239 of them at companies): Born-After flagged 63 of 128 fakes (49%), and 95 of 316 real careers (30%), 48 of 239 at companies (20%). The plain model told to be careful flagged 114 of 128 fakes (89%), and 135 of 316 real careers (43%), 111 of 239 at companies (46%). The start date added little: a register lookup without it flagged 58 of 128 fakes. So Born-After is not a fraud detector. It is a fast first pass that shows the register row behind each answer, catches employers that were never registered, and tells HR which letters to verify first, through the company's registered office rather than the number printed on the letter.
 
-All 113 fakes and 314 tenures, current method (the first 17 fakes and 62 tenures were seen while building; the held-out ones were seen after their run):
+All 145 fakes and 378 tenures, current method (the first 17 fakes and 62 tenures were seen while building; the held-out ones were seen after their run):
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **62%** (95% CI 53%–71%) | 24% (19%–29%); employees 22% |
-| Born-After, red only | 9% (4%–14%) | 5% (3%–8%); employees 2% |
-| Plain language model, "is this claim likely false?" | 0% | 20% |
-| Plain language model, "should HR verify this by hand?" | 92% | 43% |
+| Born-After, any register flag | **60%** (95% CI 52%–68%) | 23% (19%–28%); employees 21% |
+| Born-After, red only | 12% (7%–17%) | 6% (3%–8%); employees 3% |
+| Plain language model, "is this claim likely false?" | 0% | 17% |
+| Plain language model, "should HR verify this by hand?" | 90% | 49% |
 
 Red alone is not a detector: most fakes give no legal form, so "not on the register" stays amber, and red fires mostly on founders' months before incorporation (flagged by design) and on employers older than their current entity. Use red to order the hand checks, and amber as "ask for the CIN".
 
