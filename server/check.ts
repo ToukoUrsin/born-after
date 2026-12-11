@@ -84,7 +84,10 @@ function lookalikeOf(employer: string): Hit | null {
   for (const [w, id] of big) {
     if (!oneOff(first, w)) continue;
     const h = byId(id);
-    if (h && own.every((t) => h.tokens.includes(t))) return h;
+    if (!h || !own.every((t) => h.tokens.includes(t))) continue;
+    // "Wiprro Limited" is a copy of WIPRO LIMITED, not of the larger WIPRO ENTERPRISES: prefer the bare brand's entity.
+    const bare = ftsBig([w], 0, 30).find((r) => r.tokens.length === 1 && r.tokens[0] === w && r.status === "Active" && (r.paid ?? 0) >= 5e8);
+    return bare && own.every((t) => bare.tokens.includes(t)) ? bare : h;
   }
   return null;
 }
@@ -145,7 +148,7 @@ export function bigKin(employer: string): Hit | null {
   return ok[0] ?? null;
 }
 
-const verdictOf = (flags: Flag[]): Verdict =>
+export const verdictOf = (flags: Flag[]): Verdict =>
   flags.some((f) => f.level === "red") ? "verify" : flags.some((f) => f.level === "amber") ? "check" : "clear";
 
 function sameEntityName(a: string, b: Hit): boolean {

@@ -87,6 +87,53 @@ export async function llmLatin(name: string): Promise<string | null> {
   return out;
 }
 
+const FOUNDED_FILE = process.env.FOUNDED_CACHE ?? "data-cache/founded.json";
+const foundedCache: Record<string, { year: number; how: string } | null> = (() => {
+  try {
+    return JSON.parse(require("node:fs").readFileSync(FOUNDED_FILE, "utf8"));
+  } catch {
+    return {};
+  }
+})();
+/**
+ * When the business behind a large company began, if it ran before the company was incorporated
+ * (TCS was a division of Tata Sons from 1968; the company was incorporated in 1995).
+ */
+export async function llmFounded(name: string): Promise<{ year: number; how: string } | null> {
+  const key = name.trim().toUpperCase();
+  if (key in foundedCache) return foundedCache[key];
+  if (!llmEnabled()) return null;
+  let out: { year: number; how: string } | null = null;
+  try {
+    const res = await fetch(`${process.env.OPENAI_BASE_URL!.replace(/\/$/, "")}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+      body: JSON.stringify({
+        model: MODEL,
+        temperature: 0,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: 'You know Indian companies. Given a company on the MCA register, give the year its business first employed people in India under this name or brand, counting time as a division of another company, a partnership firm, a statutory body or a foreign company\'s branch before this company was incorporated. Only if you are confident; otherwise null. Answer JSON only: {"year": number | null, "how": string (at most 12 words, e.g. "began 1968 as a division of Tata Sons")}' },
+          { role: "user", content: name.slice(0, 200) },
+        ],
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const raw = body.choices?.[0]?.message?.content ?? "";
+    const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+    if (Number.isInteger(j.year) && j.year > 1800 && j.year < 2100 && typeof j.how === "string") out = { year: j.year, how: j.how.trim().slice(0, 120) };
+  } catch {
+    return null;
+  }
+  foundedCache[key] = out;
+  try {
+    require("node:fs").writeFileSync(FOUNDED_FILE, JSON.stringify(foundedCache, null, 1));
+  } catch {}
+  return out;
+}
+
 /** Fill only the gaps the rules left. */
 export function mergeLlm(ex: Extracted, llm: Partial<Extracted> | null): Extracted {
   if (!llm) return ex;

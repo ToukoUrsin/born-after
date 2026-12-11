@@ -1,9 +1,9 @@
 // Born-After server: register checks over bun:sqlite (read-only) and the built frontend from dist/.
 import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
-import { checkExtracted, mergeFields, oneOff } from "./server/check.ts";
+import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
-import { llmEnabled, llmExtract, llmLatin, mergeLlm } from "./server/llm.ts";
+import { llmEnabled, llmExtract, llmFounded, llmLatin, mergeLlm } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases } from "./server/alias.ts";
 import { normName } from "./server/normalise.ts";
@@ -25,7 +25,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
         const latin = await llmLatin(ex.employer);
         if (latin) ex = { ...ex, employer: latin, latinFrom: ex.employer, via: "llm" };
       }
-      const res = checkExtracted(String(l.id), ex);
+      const res = await olderBusiness(checkExtracted(String(l.id), ex));
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.
       const lookalike = res.flags.some((f) => f.code === "near_name") && !res.match;
       if (!ex.employer || !needsAlias(res, ex.employer)) return res;
@@ -33,9 +33,29 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       // The model "corrects" Infosis to INFOSYS; a real brand (Vistara) maps to another name (TATA SIA AIRLINES).
       const first = (s: string) => normName(s).split(" ")[0] ?? "";
       if (lookalike && next.match && oneOff(first(ex.employer), first(next.match.name))) return res;
-      return next;
+      return olderBusiness(next);
     }),
   );
+}
+
+/**
+ * A large company can be younger than its business: TCS ran as a division of Tata Sons from 1968 and was incorporated
+ * in 1995. A red "born after" on such a company becomes amber when a language model dates the business before the start.
+ */
+async function olderBusiness(res: CheckResult): Promise<CheckResult> {
+  const i = res.flags.findIndex((f) => f.code === "born_after" && f.level === "red");
+  const m = res.match;
+  const start = res.extracted.start?.latest;
+  if (i < 0 || !m || (m.paid ?? 0) < 1e9 || !start || !llmEnabled()) return res;
+  const f = await llmFounded(m.name);
+  if (!f || f.year > Number(start.slice(0, 4))) return res;
+  const flags = res.flags.slice();
+  flags[i] = {
+    ...flags[i]!,
+    level: "amber",
+    text: `${flags[i]!.text} But the business is older than this company: ${f.how} (a language model's answer, not the register). Ask which entity ran payroll.`,
+  };
+  return { ...res, flags, verdict: verdictOf(flags) };
 }
 
 /** Trade names: not on the register, or a brand (the closest registered name sharing the word may be an unrelated company). */
@@ -88,7 +108,9 @@ async function api(req: Request, url: URL): Promise<Response> {
       !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u097F]{2}/.test(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
     const usable = letters.filter(filled);
     if (!usable.length) return json({ error: "No letter text or employer name to check." }, 400);
-    return json(await checkLetters(usable));
+    // An empty letter still gets a row ("No employer name found"), so a batch never loses one silently.
+    const done = new Map((await checkLetters(usable)).map((r) => [r.id, r]));
+    return json(letters.filter(Boolean).map((l) => done.get(String(l.id)) ?? checkExtracted(String(l.id), {} as Extracted)));
   }
   if (url.pathname === "/api/company" && req.method === "GET") {
     const qs = (url.searchParams.get("q") ?? "").slice(0, 120);

@@ -217,6 +217,10 @@ describe("frontline and renamed employers", () => {
     expect(codes(r)).toContain("amber:near_name");
     expect(r.flags.find((f) => f.code === "near_name")!.text).toContain("INFOSYS LIMITED");
   });
+  test("a lookalike names the bare brand's company, not a larger group entity", () => {
+    const r = checkLetter({ id: "x", text: "This is to certify that Mr. Ravi worked with Wiprro Limited as Project Engineer from 1 July 2019 to 30 June 2022." });
+    expect(r.flags.find((f) => f.code === "near_name")!.text).toContain("off WIPRO LIMITED");
+  });
   test("a '<brand> Technologies Limited' missing from the export, with older same-word entities, is amber", () => {
     const r = checkLetter({ id: "x", text: "This is to certify that Ms. Kavya worked at Allsec Technologies Limited, Chennai as Customer Support Executive from 1 June 2014 to 30 May 2017." });
     expect(codes(r)).toContain("amber:not_found");

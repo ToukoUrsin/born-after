@@ -87,7 +87,7 @@ function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (f: File[]) => vo
     >
       {busy ? <Loader2 className="text-muted-foreground size-5 animate-spin" /> : <FileUp className="text-muted-foreground size-5" />}
       <p className="text-sm">Drop experience letters here</p>
-      <p className="text-muted-foreground text-xs">PDF, photo or scan, or .txt. Files are read in your browser; their text is sent to be checked and is not kept.</p>
+      <p className="text-muted-foreground text-xs">PDF, photo or scan, or .txt. Files are read in your browser; their text is sent to be checked and is not kept. If the rules cannot read a letter, its text also goes to OpenAI's API. Check with the candidate's consent, as for any background check.</p>
       <Button variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
         Choose files
       </Button>
