@@ -2500,6 +2500,12 @@
    "flags": [
     {
      "level": "amber",
+     "code": "just_born",
+     "text": "KINTSUGI TECHNOLOGIES PRIVATE LIMITED was 2 months old when the job started (incorporated 22 Jan 2024) and has ₹20,000 paid-up capital. Fake-letter rackets often use small new companies; so do real startups. Ask for payslips with PF deductions or the UAN service history.",
+     "source": "MCA register row U62011AP2024PTC113629: KINTSUGI TECHNOLOGIES PRIVATE LIMITED, registered 2024-01-22, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
      "code": "cluster",
      "text": "17 companies registered at this address.",
      "source": "MCA register: registered office of U62011AP2024PTC113629, GSR & KKR Educational Soc,iety, Vatticherukuru (M),Guntur,Guntur,Andhra Pradesh,522017-India. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
