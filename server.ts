@@ -3,7 +3,7 @@ import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
-import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm } from "./server/llm.ts";
+import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, rulesOnly } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated } from "./server/alias.ts";
 import { normName } from "./server/normalise.ts";
@@ -124,9 +124,9 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
 
 async function api(req: Request, url: URL): Promise<Response> {
   if (url.pathname === "/api/check" && req.method === "POST") {
-    let body: { letters?: LetterInput[] };
+    let body: { letters?: LetterInput[]; rulesOnly?: boolean };
     try {
-      body = (await req.json()) as { letters?: LetterInput[] };
+      body = (await req.json()) as { letters?: LetterInput[]; rulesOnly?: boolean };
     } catch {
       return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
     }
@@ -137,7 +137,8 @@ async function api(req: Request, url: URL): Promise<Response> {
     const usable = letters.filter(filled);
     if (!usable.length) return json({ error: "No letter text or employer name to check." }, 400);
     // An empty letter still gets a row ("No employer name found"), so a batch never loses one silently.
-    const done = new Map((await checkLetters(usable)).map((r) => [r.id, r]));
+    // rulesOnly: the user asked that nothing be sent to the model (no extraction, aliases or founding dates).
+    const done = new Map((await rulesOnly.run(body.rulesOnly === true, () => checkLetters(usable))).map((r) => [r.id, r]));
     return json(letters.filter(Boolean).map((l) => done.get(String(l.id)) ?? checkExtracted(String(l.id), {} as Extracted)));
   }
   if (url.pathname === "/api/company" && req.method === "GET") {

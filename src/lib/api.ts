@@ -1,10 +1,26 @@
 import type { CheckResult, Company, LetterInput, Stats } from "@shared/types";
 
-export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[]> {
+const RULES_ONLY = "born-after.rulesOnly";
+export const getRulesOnly = () => {
+  try {
+    return localStorage.getItem(RULES_ONLY) === "1";
+  } catch {
+    return false;
+  }
+};
+export const setRulesOnly = (on: boolean) => {
+  try {
+    localStorage.setItem(RULES_ONLY, on ? "1" : "0");
+  } catch {
+    /* private mode: the choice lasts for this page only */
+  }
+};
+
+export async function checkLetters(letters: LetterInput[], rulesOnly = getRulesOnly()): Promise<CheckResult[]> {
   const res = await fetch("/api/check", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ letters }),
+    body: JSON.stringify({ letters, rulesOnly }),
   });
   if (!res.ok) throw new Error(`The checker answered ${res.status}. Try again in a moment.`);
   return res.json();

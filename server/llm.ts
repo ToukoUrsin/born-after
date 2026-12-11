@@ -1,12 +1,15 @@
 // Optional LLM extraction for letters the rules cannot read (no employer or no start date).
 // OpenAI-compatible endpoint from OPENAI_BASE_URL / OPENAI_API_KEY. If unset or failing, the rules stand.
+import { AsyncLocalStorage } from "node:async_hooks";
 import type { Extracted } from "../shared/types.ts";
 import { parseDate } from "./dates.ts";
 
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-6-luna";
 const cache = new Map<string, Partial<Extracted> | null>();
 
-export const llmEnabled = () => !!(process.env.OPENAI_BASE_URL && process.env.OPENAI_API_KEY);
+/** Set for a request that asked for rules only: nothing from it goes to the model. */
+export const rulesOnly = new AsyncLocalStorage<boolean>();
+export const llmEnabled = () => !rulesOnly.getStore() && !!(process.env.OPENAI_BASE_URL && process.env.OPENAI_API_KEY);
 
 const PROMPT = `You read Indian experience and relieving letters. Answer with JSON only:
 {"employer": string|null, "cin": string|null, "start": "YYYY-MM-DD"|"YYYY-MM"|"YYYY"|null, "end": same|null, "designation": string|null, "signatory": string|null}
