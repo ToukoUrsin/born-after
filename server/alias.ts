@@ -9,8 +9,9 @@ const cache: Record<string, string[]> = existsSync(FILE) ? JSON.parse(readFileSy
 
 const PROMPT = `You know Indian companies. Given a brand or trade name an employee wrote on a CV or letter,
 list the legal entity names registered in India (companies or LLPs on the MCA register) that operate or operated it,
-including former registered names and, if it was renamed or merged, the current registered name
-(e.g. Zomato Limited is now Eternal Limited). Only names you are confident of; [] if unsure or not an Indian entity.
+including former registered names and, if it was renamed, converted to a public company or merged, the current
+registered name (e.g. Zomato Limited is now Eternal Limited). The input may itself be an old legal name: then list the
+name it has now, first. Only names you are confident of; [] if unsure or not an Indian entity.
 Answer JSON only: {"names": [string, ...]} (at most 5).`;
 
 export const aliasKey = (name: string) => name.trim().toUpperCase().replace(/\s+/g, " ");

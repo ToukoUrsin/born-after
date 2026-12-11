@@ -623,7 +623,8 @@
  "SUNRISE COURIER SERVICES": [],
  "MEHTA & SONS": [],
  "INFOSIS TECHNOLOGIES LIMITED": [
-  "Infosys Limited"
+  "Infosys Limited",
+  "Infosys Technologies Limited"
  ],
  "ALLSEC TECHNOLOGIES LIMITED": [
   "Allsec Technologies Limited"
@@ -631,5 +632,47 @@
  "SHARMA ELECTRONICS": [],
  "SHRI SAI LOGISTICS PRIVATE LIMITED": [
   "SHRI SAI LOGISTICS PRIVATE LIMITED"
+ ],
+ "BUNDL TECHNOLOGIES PRIVATE LIMITED": [
+  "Swiggy Limited",
+  "Bundl Technologies Private Limited"
+ ],
+ "BUNDL TECHNOLOGIES PRIVATE LIMITED, BENGALURU": [
+  "Bundl Technologies Private Limited"
+ ],
+ "GROFERS INDIA PRIVATE LIMITED": [
+  "Blink Commerce Private Limited",
+  "Grofers India Private Limited"
+ ],
+ "ORAVEL STAYS PRIVATE LIMITED": [
+  "Oravel Stays Limited"
+ ],
+ "NEXORA SOLUTIONS PRIVATE LIMITED": [
+  "Nexora Solutions Private Limited"
+ ],
+ "MAHINDRA BRITISH TELECOM LIMITED": [
+  "Tech Mahindra Limited",
+  "Mahindra British Telecom Limited"
+ ],
+ "SILICON AUTOMATION SYSTEMS": [
+  "Silicon Automation Systems Limited"
+ ],
+ "SATYAM COMPUTER SERVICES LIMITED": [
+  "Tech Mahindra Limited",
+  "Satyam Computer Services Limited"
+ ],
+ "URBANCLAP TECHNOLOGIES INDIA PRIVATE LIMITED": [
+  "Urban Company Limited",
+  "UrbanClap Technologies India Private Limited"
+ ],
+ "FASHNEAR TECHNOLOGIES PRIVATE LIMITED": [
+  "Fashnear Technologies Private Limited"
+ ],
+ "JASPER INFOTECH PRIVATE LIMITED": [
+  "Snapdeal Limited"
+ ],
+ "ZOMATO MEDIA PRIVATE LIMITED": [
+  "Eternal Limited",
+  "Zomato Media Private Limited"
  ]
 }

@@ -122,6 +122,8 @@ function withCi(k: K, P = P0, N = N0) {
 }
 const FIRST_RUN = readFileSync(path.join(DIR, "held_out_first_run.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 function heldOut(xs: any[], note: string) {
+  // What a register lookup gives without the date: the same matching, flagging only "not on the register".
+  xs = xs.map((r) => ({ ...r, lookup: (r.codes ?? []).includes("not_found") ? 1 : 0 }));
   const hp = xs.filter((r) => r.label === 1), hn = xs.filter((r) => r.label === 0);
   const cnt = (ys: any[], k: K) => ys.filter((r) => r[k]).length;
   const m = (k: K) => ({ ...withCi(k, hp, hn), fakes_flagged: cnt(hp, k), real_flagged: cnt(hn, k), real_employees_flagged: cnt(hn.filter((r) => !r.founder), k) });
@@ -130,6 +132,7 @@ function heldOut(xs: any[], note: string) {
     cases: { fake_employers: hp.length, genuine_tenures: hn.length, genuine_employees: hn.filter((r) => !r.founder).length },
     born_after_any_flag: m("ours"),
     born_after_red_only: m("red"),
+    register_lookup_without_date: m("lookup" as K),
     plain_llm_strict: m("llm_strict"),
     plain_llm_cautious: m("llm_cautious"),
   };

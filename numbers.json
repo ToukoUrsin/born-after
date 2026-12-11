@@ -146,6 +146,29 @@
       "real_flagged": 6,
       "real_employees_flagged": 5
     },
+    "register_lookup_without_date": {
+      "caught_fake": {
+        "value": 0.75,
+        "ci95": [
+          0.55,
+          0.95
+        ],
+        "n": 20
+      },
+      "false_alarm": {
+        "value": 0.085,
+        "ci95": [
+          0.017,
+          0.153
+        ],
+        "n": 59
+      },
+      "false_alarm_employees": 0.083,
+      "false_alarm_founders": 0.091,
+      "fakes_flagged": 15,
+      "real_flagged": 5,
+      "real_employees_flagged": 4
+    },
     "plain_llm_strict": {
       "caught_fake": {
         "value": 0,
@@ -245,6 +268,29 @@
       "fakes_flagged": 2,
       "real_flagged": 6,
       "real_employees_flagged": 5
+    },
+    "register_lookup_without_date": {
+      "caught_fake": {
+        "value": 0.75,
+        "ci95": [
+          0.55,
+          0.95
+        ],
+        "n": 20
+      },
+      "false_alarm": {
+        "value": 0.068,
+        "ci95": [
+          0.017,
+          0.136
+        ],
+        "n": 59
+      },
+      "false_alarm_employees": 0.083,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 15,
+      "real_flagged": 4,
+      "real_employees_flagged": 4
     },
     "plain_llm_strict": {
       "caught_fake": {
