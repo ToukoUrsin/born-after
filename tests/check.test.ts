@@ -88,12 +88,31 @@ describe("checks", () => {
     expect(codes(r)).toContain("red:cin_unknown");
   });
 
-  test("invented employer -> amber not found, with closest names", () => {
+  test("invented employer calling itself Pvt. Ltd. -> red not found, with closest names", () => {
     const r = checkLetter({ id: "i", text: letter("Nexora Quantlytics Solutions Pvt. Ltd.", "01/01/2019") });
     expect(r.match).toBeNull();
-    expect(codes(r)).toContain("amber:not_found");
+    expect(codes(r)).toContain("red:not_found");
     expect(r.candidates.length).toBeGreaterThan(0);
-    expect(r.verdict).toBe("check");
+    expect(r.verdict).toBe("verify");
+  });
+
+  test("invented name without a company suffix -> amber not found (could be a proprietorship)", () => {
+    const r = checkLetter({ id: "p", fields: { employer: "Veltrix Infoserve Technologies", start: "2020-01-06" } });
+    expect(r.match).toBeNull();
+    expect(codes(r)).toContain("amber:not_found");
+  });
+
+  test("brand on a CV -> the group entity registered by the start date, no born-after", () => {
+    const r = checkLetter({ id: "b", fields: { employer: "Flipkart", start: "2010-06-01" } });
+    expect(r.matchedBy).toBe("brand");
+    expect(r.match?.name).toBe("FLIPKART ONLINE SERVICES PRIVATE LIMITED");
+    expect(codes(r)).toContain("amber:brand");
+    expect(codes(r)).not.toContain("red:born_after");
+  });
+
+  test("one-letter slip in the first word is not a match (PATNI is not PATLI)", () => {
+    const r = checkLetter({ id: "s", fields: { employer: "Patni Computer Systems", start: "1990-01-01" } });
+    expect(r.match?.name ?? "").not.toContain("PATLI");
   });
 
   test("struck-off employer -> amber status", () => {

@@ -3,8 +3,8 @@
  "generated": "2026-12-11",
  "seed": 20261211,
  "counts": {
-  "verify": 9,
-  "check": 7,
+  "verify": 11,
+  "check": 5,
   "clear": 8
  },
  "letters": [
@@ -51,18 +51,6 @@
    "text": "RAZORPAY SOFTWARE LIMITED\nRegistered Office: Karnataka, India\nCIN: U62099KA2013PLC097389\n\nSERVICE CERTIFICATE\n\nDate: 09-Jan-2016\n\nEmployee Name: Candidate 07\nDesignation: Customer Support Executive\nDate of Joining: 20-Jun-2011\nDate of Relieving: 31-Dec-2015\n\nThe above employee was on the rolls of Razorpay Software Limited. This certificate is issued at the request of the employee.\n\nFor Razorpay Software Limited\n\nSample Signer Seven\nHead - HR Operations"
   },
   {
-   "id": "S11",
-   "category": "cin_mismatch",
-   "employer": "PhonePe Limited",
-   "text": "PHONEPE LIMITED\nRegistered Office: Karnataka, India\nCIN: U80902MH2012PTC258559\n\nSERVICE CERTIFICATE\n\nDate: 16/04/2020\n\nEmployee Name: Candidate 11\nDesignation: Operations Executive\nDate of Joining: 01/09/2016\nDate of Relieving: 31/03/2020\n\nThe above employee was on the rolls of PhonePe Limited. This certificate is issued at the request of the employee.\n\nFor PhonePe Limited\n\nSample Signer Eleven\nManager - Human Resources"
-  },
-  {
-   "id": "S12",
-   "category": "cin_mismatch",
-   "employer": "Reliance Jio Infocomm Limited",
-   "text": "RELIANCE JIO INFOCOMM LIMITED\nRegistered Office: Gujarat, India\nCIN: U72900GJ2012PLC105869\n\nDate: 14/10/2014\n\nRELIEVING LETTER\n\nDear Candidate 12,\n\nThis has reference to your resignation. You are relieved from the services of Reliance Jio Infocomm Limited with effect from the close of business hours.\nYour period of service: from 12/04/2010 to 30/09/2014, last designation HR Executive.\n\nWe thank you for your contribution.\n\nFor Reliance Jio Infocomm Limited\n\nSample Signer Twelve\nHead - HR Operations"
-  },
-  {
    "id": "S08",
    "category": "not_on_register",
    "employer": "Nexora Quantlytics Solutions Pvt. Ltd.",
@@ -73,6 +61,18 @@
    "category": "not_on_register",
    "employer": "Brightvane Talentsphere Services Pvt. Ltd.",
    "text": "BRIGHTVANE TALENTSPHERE SERVICES PVT. LTD.\nRegistered Office: India\n\nDate: 6 March 2021\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 09 was employed with Brightvane Talentsphere Services Pvt. Ltd. as Business Analyst from 3 July 2017 to 26 February 2021.\n\nDuring their tenure we found them sincere and hardworking. We wish them all the best.\n\nFor Brightvane Talentsphere Services Pvt. Ltd.\n\nSample Signer Nine\nAuthorised Signatory"
+  },
+  {
+   "id": "S11",
+   "category": "cin_mismatch",
+   "employer": "PhonePe Limited",
+   "text": "PHONEPE LIMITED\nRegistered Office: Karnataka, India\nCIN: U80902MH2012PTC258559\n\nSERVICE CERTIFICATE\n\nDate: 16/04/2020\n\nEmployee Name: Candidate 11\nDesignation: Operations Executive\nDate of Joining: 01/09/2016\nDate of Relieving: 31/03/2020\n\nThe above employee was on the rolls of PhonePe Limited. This certificate is issued at the request of the employee.\n\nFor PhonePe Limited\n\nSample Signer Eleven\nManager - Human Resources"
+  },
+  {
+   "id": "S12",
+   "category": "cin_mismatch",
+   "employer": "Reliance Jio Infocomm Limited",
+   "text": "RELIANCE JIO INFOCOMM LIMITED\nRegistered Office: Gujarat, India\nCIN: U72900GJ2012PLC105869\n\nDate: 14/10/2014\n\nRELIEVING LETTER\n\nDear Candidate 12,\n\nThis has reference to your resignation. You are relieved from the services of Reliance Jio Infocomm Limited with effect from the close of business hours.\nYour period of service: from 12/04/2010 to 30/09/2014, last designation HR Executive.\n\nWe thank you for your contribution.\n\nFor Reliance Jio Infocomm Limited\n\nSample Signer Twelve\nHead - HR Operations"
   },
   {
    "id": "S10",
@@ -242,6 +242,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [],
@@ -333,6 +334,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "exact",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -580,6 +582,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -690,6 +693,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "exact",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -837,6 +841,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -977,6 +982,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "exact",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -1170,6 +1176,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -1288,6 +1295,240 @@
    "ms": 0
   },
   {
+   "id": "S08",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 38
+     },
+     {
+      "field": "employer",
+      "start": 206,
+      "end": 244
+     },
+     {
+      "field": "start",
+      "start": 320,
+      "end": 333
+     },
+     {
+      "field": "end",
+      "start": 337,
+      "end": 351
+     },
+     {
+      "field": "employer",
+      "start": 423,
+      "end": 461
+     },
+     {
+      "field": "signatory",
+      "start": 463,
+      "end": 482
+     }
+    ],
+    "via": "rules",
+    "employer": "Nexora Quantlytics Solutions Pvt. Ltd.",
+    "start": {
+     "iso": "2019-03-11",
+     "latest": "2019-03-11",
+     "precision": "day",
+     "text": "11 March 2019"
+    },
+    "end": {
+     "iso": "2022-08-31",
+     "latest": "2022-08-31",
+     "precision": "day",
+     "text": "31 August 2022"
+    },
+    "signatory": "Sample Signer Eight"
+   },
+   "cinInfo": null,
+   "match": null,
+   "matchedBy": null,
+   "cinCompany": null,
+   "candidates": [
+    {
+     "id": "ACY-9130",
+     "kind": 1,
+     "name": "NEXORA SOLUTIONS LLP",
+     "reg": "2026-06-02",
+     "status": "Active",
+     "state": "Gujarat",
+     "cls": "Community, personal and Social Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.828
+    },
+    {
+     "id": "ACT-5160",
+     "kind": 1,
+     "name": "NEXORA AI SOLUTIONS LLP",
+     "reg": "2025-12-15",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.772
+    },
+    {
+     "id": "ADC-2107",
+     "kind": 1,
+     "name": "NEXORA DISPLAY SOLUTIONS LLP",
+     "reg": "2026-09-15",
+     "status": "Active",
+     "state": "Gujarat",
+     "cls": "Trading",
+     "paid": null,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.769
+    }
+   ],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "red",
+     "code": "not_found",
+     "text": "Calls itself a registered company or LLP, but no such name is on the register.",
+     "source": "Closest register names: NEXORA SOLUTIONS LLP (ACY-9130); NEXORA AI SOLUTIONS LLP (ACT-5160); NEXORA DISPLAY SOLUTIONS LLP (ADC-2107). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S09",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 42
+     },
+     {
+      "field": "employer",
+      "start": 174,
+      "end": 216
+     },
+     {
+      "field": "designation",
+      "start": 220,
+      "end": 236
+     },
+     {
+      "field": "start",
+      "start": 242,
+      "end": 253
+     },
+     {
+      "field": "end",
+      "start": 257,
+      "end": 273
+     },
+     {
+      "field": "employer",
+      "start": 367,
+      "end": 409
+     },
+     {
+      "field": "signatory",
+      "start": 411,
+      "end": 429
+     }
+    ],
+    "via": "rules",
+    "employer": "Brightvane Talentsphere Services Pvt. Ltd.",
+    "start": {
+     "iso": "2017-07-03",
+     "latest": "2017-07-03",
+     "precision": "day",
+     "text": "3 July 2017"
+    },
+    "end": {
+     "iso": "2021-02-26",
+     "latest": "2021-02-26",
+     "precision": "day",
+     "text": "26 February 2021"
+    },
+    "designation": "Business Analyst",
+    "signatory": "Sample Signer Nine"
+   },
+   "cinInfo": null,
+   "match": null,
+   "matchedBy": null,
+   "cinCompany": null,
+   "candidates": [
+    {
+     "id": "U62020AP2026PTC127308",
+     "kind": 0,
+     "name": "BRIGHTSCALE GLOBAL SERVICES PRIVATE LIMITED",
+     "reg": "2026-07-29",
+     "status": "Active",
+     "state": "Andhra Pradesh",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.728
+    },
+    {
+     "id": "U41002BR2024PTC069491",
+     "kind": 0,
+     "name": "BRIGHTLANE ENTERPRISES PRIVATE LIMITED",
+     "reg": "2024-05-22",
+     "status": "Active",
+     "state": "Bihar",
+     "cls": "Construction",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.631
+    },
+    {
+     "id": "U82910BR2025PTC078886",
+     "kind": 0,
+     "name": "BRIGHTANCHOR SERVICES PRIVATE LIMITED",
+     "reg": "2025-09-11",
+     "status": "Active",
+     "state": "Bihar",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.617
+    }
+   ],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "red",
+     "code": "not_found",
+     "text": "Calls itself a registered company or LLP, but no such name is on the register.",
+     "source": "Closest register names: BRIGHTSCALE GLOBAL SERVICES PRIVATE LIMITED (U62020AP2026PTC127308); BRIGHTLANE ENTERPRISES PRIVATE LIMITED (U41002BR2024PTC069491); BRIGHTANCHOR SERVICES PRIVATE LIMITED (U82910BR2025PTC078886). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
    "id": "S11",
    "extracted": {
     "spans": [
@@ -1375,6 +1616,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "exact",
    "cinCompany": {
     "id": "U80902MH2012PTC258559",
     "kind": 0,
@@ -1579,6 +1821,7 @@
     "addr": "Office -101, Saffron   Nr. Centre Point, Panchwati 5 Rasta,Amba,wadi,Ahmedabad,Ahmedabad,Gujarat,380006-India",
     "score": 1
    },
+   "matchedBy": "exact",
    "cinCompany": null,
    "candidates": [],
    "siblings": [],
@@ -1603,238 +1846,6 @@
     }
    ],
    "verdict": "verify",
-   "ms": 0
-  },
-  {
-   "id": "S08",
-   "extracted": {
-    "spans": [
-     {
-      "field": "employer",
-      "start": 0,
-      "end": 38
-     },
-     {
-      "field": "employer",
-      "start": 206,
-      "end": 244
-     },
-     {
-      "field": "start",
-      "start": 320,
-      "end": 333
-     },
-     {
-      "field": "end",
-      "start": 337,
-      "end": 351
-     },
-     {
-      "field": "employer",
-      "start": 423,
-      "end": 461
-     },
-     {
-      "field": "signatory",
-      "start": 463,
-      "end": 482
-     }
-    ],
-    "via": "rules",
-    "employer": "Nexora Quantlytics Solutions Pvt. Ltd.",
-    "start": {
-     "iso": "2019-03-11",
-     "latest": "2019-03-11",
-     "precision": "day",
-     "text": "11 March 2019"
-    },
-    "end": {
-     "iso": "2022-08-31",
-     "latest": "2022-08-31",
-     "precision": "day",
-     "text": "31 August 2022"
-    },
-    "signatory": "Sample Signer Eight"
-   },
-   "cinInfo": null,
-   "match": null,
-   "cinCompany": null,
-   "candidates": [
-    {
-     "id": "ACY-9130",
-     "kind": 1,
-     "name": "NEXORA SOLUTIONS LLP",
-     "reg": "2026-06-02",
-     "status": "Active",
-     "state": "Gujarat",
-     "cls": "Community, personal and Social Services",
-     "paid": null,
-     "cluster": 1,
-     "addr": null,
-     "score": 0.828
-    },
-    {
-     "id": "ACT-5160",
-     "kind": 1,
-     "name": "NEXORA AI SOLUTIONS LLP",
-     "reg": "2025-12-15",
-     "status": "Active",
-     "state": "Karnataka",
-     "cls": "Business Services",
-     "paid": null,
-     "cluster": 1,
-     "addr": null,
-     "score": 0.772
-    },
-    {
-     "id": "ADC-2107",
-     "kind": 1,
-     "name": "NEXORA DISPLAY SOLUTIONS LLP",
-     "reg": "2026-09-15",
-     "status": "Active",
-     "state": "Gujarat",
-     "cls": "Trading",
-     "paid": null,
-     "cluster": 1,
-     "addr": null,
-     "score": 0.769
-    }
-   ],
-   "siblings": [],
-   "flags": [
-    {
-     "level": "amber",
-     "code": "not_found",
-     "text": "Not on the company or LLP register — proprietorships and partnership firms are not on it; check GST or Shops & Establishments registration.",
-     "source": "Closest register names: NEXORA SOLUTIONS LLP (ACY-9130); NEXORA AI SOLUTIONS LLP (ACT-5160); NEXORA DISPLAY SOLUTIONS LLP (ADC-2107). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
-    },
-    {
-     "level": "amber",
-     "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
-     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
-    }
-   ],
-   "verdict": "check",
-   "ms": 0
-  },
-  {
-   "id": "S09",
-   "extracted": {
-    "spans": [
-     {
-      "field": "employer",
-      "start": 0,
-      "end": 42
-     },
-     {
-      "field": "employer",
-      "start": 174,
-      "end": 216
-     },
-     {
-      "field": "designation",
-      "start": 220,
-      "end": 236
-     },
-     {
-      "field": "start",
-      "start": 242,
-      "end": 253
-     },
-     {
-      "field": "end",
-      "start": 257,
-      "end": 273
-     },
-     {
-      "field": "employer",
-      "start": 367,
-      "end": 409
-     },
-     {
-      "field": "signatory",
-      "start": 411,
-      "end": 429
-     }
-    ],
-    "via": "rules",
-    "employer": "Brightvane Talentsphere Services Pvt. Ltd.",
-    "start": {
-     "iso": "2017-07-03",
-     "latest": "2017-07-03",
-     "precision": "day",
-     "text": "3 July 2017"
-    },
-    "end": {
-     "iso": "2021-02-26",
-     "latest": "2021-02-26",
-     "precision": "day",
-     "text": "26 February 2021"
-    },
-    "designation": "Business Analyst",
-    "signatory": "Sample Signer Nine"
-   },
-   "cinInfo": null,
-   "match": null,
-   "cinCompany": null,
-   "candidates": [
-    {
-     "id": "U62020AP2026PTC127308",
-     "kind": 0,
-     "name": "BRIGHTSCALE GLOBAL SERVICES PRIVATE LIMITED",
-     "reg": "2026-07-29",
-     "status": "Active",
-     "state": "Andhra Pradesh",
-     "cls": "Business Services",
-     "paid": 100000,
-     "cluster": 1,
-     "addr": null,
-     "score": 0.728
-    },
-    {
-     "id": "U41002BR2024PTC069491",
-     "kind": 0,
-     "name": "BRIGHTLANE ENTERPRISES PRIVATE LIMITED",
-     "reg": "2024-05-22",
-     "status": "Active",
-     "state": "Bihar",
-     "cls": "Construction",
-     "paid": 100000,
-     "cluster": 1,
-     "addr": null,
-     "score": 0.631
-    },
-    {
-     "id": "U82910BR2025PTC078886",
-     "kind": 0,
-     "name": "BRIGHTANCHOR SERVICES PRIVATE LIMITED",
-     "reg": "2025-09-11",
-     "status": "Active",
-     "state": "Bihar",
-     "cls": "Community, personal and Social Services",
-     "paid": 100000,
-     "cluster": 1,
-     "addr": null,
-     "score": 0.617
-    }
-   ],
-   "siblings": [],
-   "flags": [
-    {
-     "level": "amber",
-     "code": "not_found",
-     "text": "Not on the company or LLP register — proprietorships and partnership firms are not on it; check GST or Shops & Establishments registration.",
-     "source": "Closest register names: BRIGHTSCALE GLOBAL SERVICES PRIVATE LIMITED (U62020AP2026PTC127308); BRIGHTLANE ENTERPRISES PRIVATE LIMITED (U41002BR2024PTC069491); BRIGHTANCHOR SERVICES PRIVATE LIMITED (U82910BR2025PTC078886). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
-    },
-    {
-     "level": "amber",
-     "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
-     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
-    }
-   ],
-   "verdict": "check",
    "ms": 0
   },
   {
@@ -1896,6 +1907,7 @@
    },
    "cinInfo": null,
    "match": null,
+   "matchedBy": null,
    "cinCompany": null,
    "candidates": [
     {
@@ -2044,6 +2056,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -2159,6 +2172,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [],
@@ -2255,6 +2269,7 @@
     "addr": "GSR & KKR Educational Soc,iety, Vatticherukuru (M),Guntur,Guntur,Andhra Pradesh,522017-India",
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -2479,6 +2494,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "exact",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -2720,6 +2736,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -2912,6 +2929,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [],
@@ -3007,6 +3025,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -3109,6 +3128,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -3301,6 +3321,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -3507,6 +3528,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [
@@ -3675,6 +3697,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [],
@@ -3764,6 +3787,7 @@
     "addr": null,
     "score": 1
    },
+   "matchedBy": "cin",
    "cinCompany": null,
    "candidates": [],
    "siblings": [],

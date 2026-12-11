@@ -38,8 +38,8 @@ const CASES: Case[] = [
   { category: "born_after", employer: "Swiggy Limited", expect: "L74110KA2013PLC096530", start: "2011-11-14", end: "2016-01-29", verdict: "verify", codes: ["born_after"] },
   { category: "born_after", employer: "Razorpay Software Limited", cin: "U62099KA2013PLC097389", expect: "U62099KA2013PLC097389", start: "2011-06-20", end: "2015-12-31", verdict: "verify", codes: ["born_after", "cin_year"] },
   // 3 employers not on the register (invented names)
-  { category: "not_on_register", employer: "Nexora Quantlytics Solutions Pvt. Ltd.", start: "2019-03-11", end: "2022-08-31", verdict: "check", codes: ["not_found"] },
-  { category: "not_on_register", employer: "Brightvane Talentsphere Services Pvt. Ltd.", start: "2017-07-03", end: "2021-02-26", verdict: "check", codes: ["not_found"] },
+  { category: "not_on_register", employer: "Nexora Quantlytics Solutions Pvt. Ltd.", start: "2019-03-11", end: "2022-08-31", verdict: "verify", codes: ["not_found"] },
+  { category: "not_on_register", employer: "Brightvane Talentsphere Services Pvt. Ltd.", start: "2017-07-03", end: "2021-02-26", verdict: "verify", codes: ["not_found"] },
   { category: "not_on_register", employer: "Veltrix Infoserve Technologies", start: "2020-01-06", end: "2023-04-30", verdict: "check", codes: ["not_found"] },
   // 2 CIN problems: CIN of another company; CIN encoding a later year (and not on the register)
   { category: "cin_mismatch", employer: "PhonePe Limited", cin: "U80902MH2012PTC258559", expect: "U67190KA2012PLC176031", start: "2016-09-01", end: "2020-03-31", verdict: "verify", codes: ["cin_other"] },
