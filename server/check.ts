@@ -1,4 +1,5 @@
 import type { CheckResult, Company, Extracted, Flag, LetterInput, Verdict } from "../shared/types.ts";
+import { outsideRegister, outsideText } from "./outside.ts";
 import { SOURCE_LINE } from "../shared/types.ts";
 import { decodeCin } from "./cin.ts";
 import { daysBetween, fmtDate, parseDate } from "./dates.ts";
@@ -10,7 +11,7 @@ import { nameScore } from "./similarity.ts";
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "not_found", "alias", "brand",
-  "near_name", "namesake", "status", "cluster", "start_future", "no_cin", "no_start", "no_employer",
+  "near_name", "namesake", "status", "cluster", "start_future", "outside_register", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -195,8 +196,11 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     // "Roppen Transportation Services Pvt Ltd (Rapido)": a brand in brackets after the legal suffix is not part of the name.
     const legalName = ex.employer.replace(/(\b(?:LIMITED|LTD|LLP)\.?)\s*\([^)]*\)\s*$/i, "$1");
     const r = resolveName(legalName, start?.latest, wantLlp || undefined);
-    match = r.match;
-    matchedBy = r.match ? (ex.alias ? "alias" : r.via ?? null) : null;
+    // A statutory bank or government body is not a company: a brand-word or fuzzy hit ("IDBI" in IDBI CAPITAL
+    // MARKETS) would be some other entity. Only an exact register name is kept (THE BANK OF BARODA LIMITED, 1911).
+    const notCo = !ex.alias && !!outsideRegister(ex.employer) && r.via !== "exact";
+    match = notCo ? null : r.match;
+    matchedBy = match ? (ex.alias ? "alias" : r.via ?? null) : null;
     sameName = r.sameName;
     candidates = r.candidates;
   }
@@ -294,7 +298,10 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
   const legalForm = !!ex.employer && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer);
   const older = ex.employer && !match && legalForm && !look ? olderKin(ex.employer, start?.latest) : null;
-  if (ex.employer && !match && ex.latinFrom) {
+  const outside = ex.employer && !match ? outsideRegister(ex.employer) : null;
+  if (outside) {
+    flags.push({ level: "green", code: "outside_register", text: outsideText[outside], source: `Letter text. ${SOURCE_LINE}` });
+  } else if (ex.employer && !match && ex.latinFrom) {
     flags.push({
       level: "amber",
       code: "not_found",

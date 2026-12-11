@@ -217,6 +217,16 @@ describe("frontline and renamed employers", () => {
     expect(codes(r)).toContain("amber:near_name");
     expect(r.flags.find((f) => f.code === "near_name")!.text).toContain("INFOSYS LIMITED");
   });
+  test("a bank set up by an Act or a government body is outside the company register, not a false alarm", () => {
+    for (const employer of ["State Bank of India", "SBI", "ISRO", "All India Radio, Cuttack", "Citibank", "Industrial Development Bank of India (IDBI)"]) {
+      const r = checkLetter({ id: "x", text: "", fields: { employer, start: "1990-01-01" } } as any);
+      expect(codes(r)).toContain("green:outside_register");
+      expect(r.verdict).toBe("clear");
+    }
+    // A company that only shares the words is not exempt.
+    const air = checkLetter({ id: "x", text: "", fields: { employer: "Air India Limited", start: "1990-01-01" } } as any);
+    expect(codes(air)).not.toContain("green:outside_register");
+  });
   test("a lookalike names the bare brand's company, not a larger group entity", () => {
     const r = checkLetter({ id: "x", text: "This is to certify that Mr. Ravi worked with Wiprro Limited as Project Engineer from 1 July 2019 to 30 June 2022." });
     expect(r.flags.find((f) => f.code === "near_name")!.text).toContain("off WIPRO LIMITED");

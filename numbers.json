@@ -15,23 +15,23 @@
   },
   "born_after_any_flag": {
     "caught_fake": {
-      "value": 0.571,
+      "value": 0.584,
       "ci95": [
         0.468,
-        0.675
+        0.701
       ],
       "n": 77
     },
     "false_alarm": {
-      "value": 0.353,
+      "value": 0.226,
       "ci95": [
-        0.294,
-        0.416
+        0.172,
+        0.276
       ],
       "n": 221
     },
-    "false_alarm_employees": 0.376,
-    "false_alarm_founders": 0.286
+    "false_alarm_employees": 0.188,
+    "false_alarm_founders": 0.339
   },
   "born_after_red_only": {
     "caught_fake": {
@@ -43,15 +43,15 @@
       "n": 77
     },
     "false_alarm": {
-      "value": 0.095,
+      "value": 0.081,
       "ci95": [
-        0.059,
-        0.136
+        0.045,
+        0.118
       ],
       "n": 221
     },
-    "false_alarm_employees": 0.073,
-    "false_alarm_founders": 0.161
+    "false_alarm_employees": 0.048,
+    "false_alarm_founders": 0.179
   },
   "plain_llm_strict": {
     "caught_fake": {
@@ -471,10 +471,10 @@
     },
     "born_after_any_flag": {
       "caught_fake": {
-        "value": 0.8,
+        "value": 0.85,
         "ci95": [
-          0.6,
-          0.95
+          0.7,
+          1
         ],
         "n": 20
       },
@@ -488,7 +488,7 @@
       },
       "false_alarm_employees": 0.167,
       "false_alarm_founders": 0.091,
-      "fakes_flagged": 16,
+      "fakes_flagged": 17,
       "real_flagged": 9,
       "real_employees_flagged": 8
     },
@@ -517,9 +517,9 @@
     },
     "register_lookup_without_date": {
       "caught_fake": {
-        "value": 0.75,
+        "value": 0.8,
         "ci95": [
-          0.55,
+          0.6,
           0.95
         ],
         "n": 20
@@ -534,7 +534,7 @@
       },
       "false_alarm_employees": 0.083,
       "false_alarm_founders": 0,
-      "fakes_flagged": 15,
+      "fakes_flagged": 16,
       "real_flagged": 4,
       "real_employees_flagged": 4
     },

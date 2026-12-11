@@ -46,7 +46,8 @@ async function olderBusiness(res: CheckResult): Promise<CheckResult> {
   const i = res.flags.findIndex((f) => f.code === "born_after" && f.level === "red");
   const m = res.match;
   const start = res.extracted.start?.latest;
-  if (i < 0 || !m || (m.paid ?? 0) < 1e9 || !start || !llmEnabled()) return res;
+  // Large (₹100 crore paid up) or listed (CIN starting with L) companies only: their history is public.
+  if (i < 0 || !m || ((m.paid ?? 0) < 1e9 && !/^L/.test(m.id)) || !start || !llmEnabled()) return res;
   const f = await llmFounded(m.name);
   if (!f || f.year > Number(start.slice(0, 4))) return res;
   const flags = res.flags.slice();
@@ -62,6 +63,7 @@ async function olderBusiness(res: CheckResult): Promise<CheckResult> {
 const conflict = (r: CheckResult) => r.flags.some((f) => f.code === "born_after" || f.code === "group_restructure");
 const LEGAL_FORM = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i;
 const needsAlias = (r: CheckResult, written: string) =>
+  !r.flags.some((f) => f.code === "outside_register") && (
   r.matchedBy === null || r.matchedBy === "brand" ||
   // A register row without a registration date is an old-name shell, not an employer the date can be checked against.
   ((r.matchedBy === "exact" || r.matchedBy === "fuzzy") && !!r.match && !r.match.reg) ||
@@ -69,7 +71,7 @@ const needsAlias = (r: CheckResult, written: string) =>
   (r.matchedBy === "fuzzy" && !LEGAL_FORM.test(written)) ||
   (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && (conflict(r) || (!!r.match && r.match.status !== "Active") ||
     // "Amazon India" is also a tiny company at a crowded address; the brand's real employer is another entity.
-    (!!r.match && (r.match.paid ?? 0) < 1e7 && (r.match.cluster ?? 1) >= 10)));
+    (!!r.match && (r.match.paid ?? 0) < 1e7 && (r.match.cluster ?? 1) >= 10))));
 
 /** Try registered names a language model suggests for a trade name; keep only what the register confirms. */
 async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<CheckResult> {

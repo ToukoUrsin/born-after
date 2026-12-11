@@ -60,6 +60,7 @@ export const CHIP: Record<string, string> = {
   cin_unknown: "CIN not on register",
   cin_year: "CIN year after start",
   group_restructure: "Group company older",
+  outside_register: "Not a company",
   not_found: "Not on register",
   status: "Status",
   cluster: "Address cluster",

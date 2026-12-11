@@ -7,17 +7,14 @@
  ],
  "FLIPKART": [
   "Flipkart Internet Private Limited",
-  "Flipkart India Private Limited",
-  "Flipkart Marketplace Private Limited",
-  "Flipkart Logistics Private Limited",
-  "Flipkart Health Private Limited"
+  "Flipkart Private Limited"
  ],
  "AMAZON": [
   "Amazon Seller Services Private Limited",
   "Amazon Pay (India) Private Limited",
   "Amazon Transportation Services Private Limited",
   "Amazon Data Services India Private Limited",
-  "Amazon Wholesale (India) Private Limited"
+  "Amazon Development Centre India Private Limited"
  ],
  "OLA CABS": [
   "ANI Technologies Private Limited"
@@ -38,45 +35,38 @@
   "Wipro Limited"
  ],
  "WALCHAND GROUP'S COOPER ENGINEERING LTD.": [
-  "Cooper Engineering Limited"
+  "Cooper Corporation Private Limited"
  ],
  "HCL": [
   "HCL Technologies Limited",
   "HCL Infosystems Limited",
   "HCL Technologies BPO Services Limited",
-  "HCL Comnet Systems and Services Limited",
-  "HCL Healthcare Private Limited"
+  "HCL Comnet Systems and Services Limited"
  ],
  "TECH MAHINDRA": [
   "Tech Mahindra Limited"
  ],
  "DCM": [
-  "DCM Limited",
-  "DCM Shriram Industries Limited",
-  "DCM Shriram Limited",
-  "DCM Nouvelle Limited"
+  "DCM Limited"
  ],
  "MINDTREE": [
-  "Mindtree Limited",
-  "Mindtree Consulting Private Limited"
+  "LTIMindtree Limited",
+  "Mindtree Limited"
  ],
  "FRESHDESK": [
   "Freshworks Technologies Private Limited",
-  "Freshworks Inc."
+  "Freshworks Technologies Limited"
  ],
  "BYJU'S CLASSES": [
-  "Think & Learn Private Limited"
+  "Think and Learn Private Limited"
  ],
  "BYJU'S": [
   "Think and Learn Private Limited"
  ],
- "ORAVEL STAYS": [
-  "Oravel Stays Limited"
- ],
+ "ORAVEL STAYS": [],
  "KOTAK MAHINDRA GROUP": [
   "Kotak Mahindra Bank Limited",
   "Kotak Mahindra Capital Company Limited",
-  "Kotak Mahindra Investments Limited",
   "Kotak Mahindra Life Insurance Company Limited",
   "Kotak Mahindra Asset Management Company Limited"
  ],
@@ -93,40 +83,35 @@
   "Info Edge (India) Limited"
  ],
  "GE CAPITAL": [
-  "GE Capital Services India Limited",
-  "GE Capital Business Process Management Services Private Limited",
-  "GE Capital Transportation Financial Services Limited"
+  "GE Capital Services India Limited"
  ],
  "MAKEMYTRIP": [
-  "MakeMyTrip (India) Private Limited"
+  "MakeMyTrip Limited"
  ],
  "ZERODHA": [
   "Zerodha Broking Limited",
-  "Zerodha Commodities Private Limited",
   "Zerodha Technology Private Limited"
  ],
  "SNAPDEAL": [
-  "Jasper Infotech Private Limited",
-  "AceVector Limited"
+  "AceVector Limited",
+  "Snapdeal Private Limited"
  ],
  "LENSKART": [
-  "Lenskart Solutions Limited",
-  "Lenskart Solutions Private Limited"
+  "Lenskart Solutions Limited"
  ],
  "MYNTRA": [
-  "Myntra Designs Private Limited"
+  "Myntra Designs Limited"
  ],
  "FREECHARGE": [
-  "Freecharge Payment Technologies Private Limited",
-  "Freecharge Payment Technologies Limited"
+  "Freecharge Payment Technologies Private Limited"
  ],
  "INFOTECH ENTERPRISES": [
-  "Infotech Enterprises Limited",
-  "Cyient Limited"
+  "Cyient Limited",
+  "Infotech Enterprises Limited"
  ],
  "SASKEN (SILICON AUTOMATION SYSTEMS)": [
   "Sasken Technologies Limited",
-  "Silicon Automation Systems Limited"
+  "Sasken Communication Technologies Limited"
  ],
  "DELHIVERY": [
   "Delhivery Limited"
@@ -136,10 +121,10 @@
   "Policybazaar Insurance Brokers Private Limited"
  ],
  "MEESHO": [
-  "Fashnear Technologies Private Limited",
-  "Meesho Private Limited"
+  "Meesho Limited"
  ],
  "PHONEPE": [
+  "PhonePe Limited",
   "PhonePe Private Limited"
  ],
  "UNACADEMY": [
@@ -152,8 +137,7 @@
   "Mu Sigma Business Solutions Private Limited"
  ],
  "TANLA": [
-  "Tanla Platforms Limited",
-  "Tanla Solutions Limited"
+  "Tanla Platforms Limited"
  ],
  "SUBEX": [
   "Subex Limited"
@@ -161,9 +145,7 @@
  "PERSISTENT SYSTEMS": [
   "Persistent Systems Limited"
  ],
- "NSN COMPANY": [
-  "Nokia Solutions and Networks India Private Limited"
- ],
+ "NSN COMPANY": [],
  "FINTRADE TECHNOLOGIES PRIVATE LIMITED / TECHFIN": [
   "Fintrade Technologies Private Limited"
  ],
@@ -174,29 +156,26 @@
   "Larsen & Toubro Limited"
  ],
  "BSE": [
-  "BSE Limited",
-  "The Stock Exchange, Mumbai"
+  "BSE Limited"
  ],
  "TATA STEEL": [
   "Tata Steel Limited"
  ],
  "ICICI": [
   "ICICI Bank Limited",
+  "ICICI Limited",
   "ICICI Prudential Life Insurance Company Limited",
-  "ICICI Lombard General Insurance Company Limited",
-  "ICICI Securities Limited",
-  "ICICI Prudential Asset Management Company Limited"
+  "ICICI Lombard General Insurance Company Limited"
  ],
  "HOUSING DEVELOPMENT FINANCE CORPORATION (HDFC)": [
-  "Housing Development Finance Corporation Limited",
-  "HDFC Bank Limited"
+  "HDFC Bank Limited",
+  "Housing Development Finance Corporation Limited"
  ],
  "HINDUSTAN UNILEVER LIMITED (HUL)": [
   "Hindustan Unilever Limited"
  ],
  "UNILEVER IN INDIA (HINDUSTAN LEVER LIMITED)": [
-  "Hindustan Unilever Limited",
-  "Hindustan Lever Limited"
+  "Hindustan Unilever Limited"
  ],
  "MARUTI": [
   "Maruti Suzuki India Limited"
@@ -210,8 +189,8 @@
   "Housing Development Finance Corporation Limited"
  ],
  "ICICI (INDUSTRIAL CREDIT AND INVESTMENT CORPORATION OF INDIA)": [
-  "ICICI Limited",
-  "ICICI Bank Limited"
+  "ICICI Bank Limited",
+  "Industrial Credit and Investment Corporation of India Limited"
  ],
  "HINDUSTAN UNILEVER (HUL)": [
   "Hindustan Unilever Limited"
@@ -226,14 +205,13 @@
   "Hindustan Unilever Limited"
  ],
  "MCCANN-ERICKSON": [
-  "McCann Erickson India Private Limited"
+  "McCann-Erickson (India) Limited"
  ],
  "LARSEN & TOUBRO LIMITED": [
   "Larsen & Toubro Limited"
  ],
  "IDFC": [
-  "IDFC Limited",
-  "IDFC First Bank Limited"
+  "IDFC Limited"
  ],
  "HINDUSTAN LEVER": [
   "Hindustan Unilever Limited"
@@ -242,7 +220,8 @@
   "HDFC Bank Limited"
  ],
  "ICICI LTD.": [
-  "ICICI Limited"
+  "ICICI Limited",
+  "ICICI Bank Limited"
  ],
  "ECC DIVISION OF LARSEN & TOUBRO": [
   "Larsen & Toubro Limited"
@@ -254,7 +233,8 @@
   "Dabur India Limited"
  ],
  "MAHINDRA BRITISH TELECOM (MBT)": [
-  "Tech Mahindra Limited"
+  "Tech Mahindra Limited",
+  "Mahindra British Telecom Limited"
  ],
  "BRITANNIA INDUSTRIES": [
   "Britannia Industries Limited"
@@ -263,7 +243,10 @@
   "InterGlobe Aviation Limited"
  ],
  "MICROSOFT INDIA": [
-  "Microsoft Corporation (India) Private Limited"
+  "Microsoft Corporation India Private Limited",
+  "Microsoft India (R&D) Private Limited",
+  "Microsoft India Development Center Private Limited",
+  "Microsoft India Global Technical Support Center Private Limited"
  ],
  "INDUSIND BANK": [
   "IndusInd Bank Limited"
@@ -278,17 +261,16 @@
   "Bennett, Coleman & Company Limited"
  ],
  "AAJ TAK": [
-  "Living Media India Limited"
+  "TV Today Network Limited"
  ],
  "NEWS 24": [
-  "News24 Broadcast India Limited"
+  "NEWS24 BROADCAST INDIA LIMITED"
  ],
  "CNBC-TV18": [
   "TV18 Broadcast Limited"
  ],
  "ZEE NEWS": [
-  "Zee Media Corporation Limited",
-  "Zee News Limited"
+  "Zee Media Corporation Limited"
  ],
  "DIGITAL EQUIPMENT INDIA LTD. (DEIL)": [
   "Digital Equipment (India) Limited"
@@ -297,9 +279,8 @@
   "Bennett, Coleman & Company Limited"
  ],
  "ANANDA BAZAR PATRIKA (ABP) GROUP": [
-  "Ananda Publishers Private Limited",
-  "ABP Private Limited",
-  "ABP Network Private Limited"
+  "Ananda Bazar Patrika Private Limited",
+  "ABP Private Limited"
  ],
  "VISTARA": [
   "Tata SIA Airlines Limited"
@@ -315,7 +296,8 @@
  ],
  "GROWW": [
   "Groww Invest Tech Private Limited",
-  "Nextbillion Technology Private Limited"
+  "Groww Asset Management Limited",
+  "Groww Creditserv Technology Private Limited"
  ],
  "LICIOUS": [
   "Delightful Gourmet Private Limited"
@@ -345,8 +327,7 @@
   "Imagine Marketing Limited"
  ],
  "CARDEKHO": [
-  "Girnar Software Private Limited",
-  "Girnar Software (SEZ) Private Limited"
+  "CarDekho Group"
  ],
  "BHARAT PETROLEUM CORP. LTD. (BPCL)": [
   "Bharat Petroleum Corporation Limited"
@@ -361,17 +342,18 @@
   "Practo Technologies Private Limited"
  ],
  "BIGBASKET": [
+  "Supermarket Grocery Supplies Private Limited",
   "Innovative Retail Concepts Private Limited"
  ],
  "CULT.FIT": [
-  "Cult.fit Healthcare Private Limited"
+  "Curefit Healthcare Private Limited"
  ],
  "AKASA AIR": [
   "SNV Aviation Private Limited"
  ],
  "HERO HONDA MOTORS LTD": [
-  "Hero Honda Motors Limited",
-  "Hero MotoCorp Limited"
+  "Hero MotoCorp Limited",
+  "Hero Honda Motors Limited"
  ],
  "BDO INDIA LLP": [
   "BDO India LLP"
@@ -399,8 +381,8 @@
   "AZB & Partners"
  ],
  "SATYAM COMPUTER SERVICES": [
-  "Satyam Computer Services Limited",
-  "Mahindra Satyam Limited"
+  "Tech Mahindra Limited",
+  "Satyam Computer Services Limited"
  ],
  "TELEPERFORMANCE": [
   "Teleperformance Global Services Private Limited"
@@ -412,53 +394,46 @@
   "Kingfisher Airlines Limited"
  ],
  "SHRIRAM TRANSPORT FINANCE": [
-  "Shriram Transport Finance Company Limited",
-  "Shriram Finance Limited"
+  "Shriram Finance Limited",
+  "Shriram Transport Finance Company Limited"
  ],
  "ACCENTURE": [
-  "Accenture Solutions Private Limited"
+  "Accenture Solutions Private Limited",
+  "Accenture Services Private Limited",
+  "Accenture Solutions Limited"
  ],
  "GENPACT": [
   "Genpact India Private Limited",
-  "Genpact India Services Private Limited",
-  "Genpact Enterprise Services Private Limited",
-  "Genpact Business Services Private Limited"
+  "Genpact India Limited",
+  "Genpact Limited"
  ],
  "CONCENTRIX": [
-  "Concentrix Services India Private Limited",
-  "Concentrix Daksh Services India Private Limited"
+  "Concentrix Services India Private Limited"
  ],
  "FOODIEBAY": [
-  "Foodiebay Online Services Private Limited",
   "Zomato Limited",
-  "Eternal Limited"
+  "Foodiebay Online Services Private Limited"
  ],
  "PATNI COMPUTER SYSTEMS": [
   "Patni Computer Systems Limited",
-  "iGATE Global Solutions Limited",
-  "iGATE Computer Systems Limited",
-  "iGATE Global Solutions Limited"
+  "iGate Global Solutions Limited"
  ],
  "PATNI COMPUTER SYSTEMS, MUMBAI": [
   "Patni Computer Systems Limited",
   "iGATE Global Solutions Limited",
-  "iGATE Computer Systems Limited"
+  "iGATE Computer Systems Limited",
+  "iGATE Corporation"
  ],
  "HCL LIMITED": [
-  "HCL Limited",
-  "HCL Technologies Limited",
-  "HCL Infosystems Limited"
+  "HCL Limited"
  ],
- "DCM GROUP": [
-  "DCM Limited"
- ],
+ "DCM GROUP": [],
  "URBANCLAP": [
   "UrbanClap Technologies India Private Limited",
   "Urban Company Limited"
  ],
  "DREAM11": [
-  "Dream11 Fantasy Private Limited",
-  "Sporta Technologies Private Limited"
+  "Dream11 Fantasy Private Limited"
  ],
  "GEOQUEST CONSULTANTS PVT LTD": [
   "Geoquest Consultants Private Limited"
@@ -467,16 +442,16 @@
   "Ogilvy & Mather Private Limited"
  ],
  "TIMES NOW": [
+  "Times Network Limited",
   "Bennett, Coleman & Company Limited"
  ],
  "ZOMATO": [
   "Eternal Limited",
-  "Zomato Hyperpure Private Limited",
-  "Zomato Payments Private Limited"
+  "Zomato Limited"
  ],
  "VODAFONE ESSAR": [
-  "Vodafone Essar Limited",
-  "Vodafone India Limited"
+  "Vodafone Idea Limited",
+  "Vodafone Essar Limited"
  ],
  "CIONIX": [],
  "TARANGI INFOMATIC CONSULTANCY SERVICE": [],
@@ -489,11 +464,13 @@
  "GLOBAL OUTSOURCING AND HR SERVICES": [],
  "NS ORIEN CARE AND PRIVATE LIMITED COMPANY": [],
  "G4S CONSULTANCY": [
-  "G4S Secure Solutions (India) Private Limited"
+  "G4S Corporate Services (India) Private Limited"
  ],
  "NOWNAUKRI.COM": [],
  "COMNET": [],
- "LUCENT TECHNOLOGIES": [],
+ "LUCENT TECHNOLOGIES": [
+  "Lucent Technologies India Private Limited"
+ ],
  "KAMATH ASSOCIATES, A FRANCHISE OF RELIANCE MONEY": [],
  "VALYOO TECHNOLOGIES": [
   "Valyoo Technologies Private Limited"
@@ -508,10 +485,12 @@
  "E-BEAM": [],
  "DICE.COM": [],
  "DREAM FOR OVERSEAS CONSULTANCY PRIVATE": [],
- "BRETISH AIRWAYS": [],
+ "BRETISH AIRWAYS": [
+  "British Airways Plc"
+ ],
  "PRAGATI AIRWAYS": [],
  "SHANKH AIRWAYS": [
-  "Shankh Airlines Private Limited"
+  "Shankh Air Private Limited"
  ],
  "FUNLAB TECHNOLOGIES": [],
  "SHINEMPLOYER.COM": [],
@@ -519,7 +498,7 @@
  "RAYFORD IMMIGRATION SERVICES": [],
  "BLUE PLANET VISA CONSULTANCY": [],
  "REYAN INFOTECH PRIVATE LIMITED": [
-  "Reyan Infotech Private Limited"
+  "REYAN INFOTECH PRIVATE LIMITED"
  ],
  "STUPA INFOSOFT PVT LIMITED": [
   "Stupa Infosoft Private Limited"
@@ -548,11 +527,9 @@
   "ABP News Network Private Limited"
  ],
  "SURYA SAMACHAR": [],
- "INDIA NEWS": [
-  "India News Communications Limited"
- ],
+ "INDIA NEWS": [],
  "POSTMAN": [
-  "Postman Technologies Private Limited"
+  "Postman Software Services India Private Limited"
  ],
  "ZYNTROVA CLOUDWAVE TECHNOLOGIES PVT LTD": [],
  "VERIDIAN NEXGEN INFOTECH SOLUTIONS PRIVATE LIMITED": [
@@ -562,15 +539,18 @@
  "STATE BANK OF INDIA": [
   "State Bank of India"
  ],
- "NAVRION SOFTLABS TECHNOLOGIES PVT LTD": [],
+ "NAVRION SOFTLABS TECHNOLOGIES PVT LTD": [
+  "Navrion Softlabs Technologies Private Limited"
+ ],
  "SHUBHLAXMI PLACEMENT CONSULTANCY": [],
  "KAVERITECH ANALYTICS LLP": [
-  "Kaveritech Analytics LLP"
+  "KAVERITECH ANALYTICS LLP"
  ],
  "AMUL": [
   "Gujarat Cooperative Milk Marketing Federation Limited"
  ],
  "CUREFIT HEALTHCARE PVT LTD": [
+  "Cult.fit Healthcare Private Limited",
   "Curefit Healthcare Private Limited"
  ],
  "HIVELOOP TECHNOLOGY PVT LTD": [
@@ -580,7 +560,9 @@
   "Trivantis Corporate Solutions Private Limited"
  ],
  "SAI KRUPA MANPOWER SERVICES, THANE": [],
- "VISTAAR TALENT SOLUTIONS PVT. LTD.": [],
+ "VISTAAR TALENT SOLUTIONS PVT. LTD.": [
+  "Vistaar Talent Solutions Private Limited"
+ ],
  "EKAANSH INFRA CONSULTANTS LLP": [
   "EKAANSH INFRA CONSULTANTS LLP"
  ],
@@ -601,12 +583,13 @@
   "Bajaj Allianz Life Insurance Company Limited"
  ],
  "CIONIXT": [],
- "CIONIXT INDIA PVT LTD": [],
+ "CIONIXT INDIA PVT LTD": [
+  "Cionix Technologies India Private Limited"
+ ],
  "TARANGI INFOMATICS CONSULTANCY SERVICES": [],
  "TARANGI": [],
  "IBM DAKSH BUSINESS PROCESS SERVICES PVT LTD": [
-  "IBM Daksh Business Process Services Private Limited",
-  "IBM India Private Limited"
+  "IBM Daksh Business Process Services Private Limited"
  ],
  "SHREE BALAJI ENTERPRISES": [],
  "ROYAL TRANSPORT COMPANY (PARTNERSHIP FIRM": [],
@@ -618,7 +601,9 @@
  "LAXMI STORES": [],
  "AMBIKA ENTERPRISES": [],
  "NEW INDIA TRADERS": [],
- "PATEL BROTHERS": [],
+ "PATEL BROTHERS": [
+  "Patel Brothers, Inc."
+ ],
  "ANNAPURNA CATERERS": [],
  "SUNRISE COURIER SERVICES": [],
  "MEHTA & SONS": [],
@@ -638,6 +623,7 @@
   "Bundl Technologies Private Limited"
  ],
  "BUNDL TECHNOLOGIES PRIVATE LIMITED, BENGALURU": [
+  "Swiggy Limited",
   "Bundl Technologies Private Limited"
  ],
  "GROFERS INDIA PRIVATE LIMITED": [
@@ -645,18 +631,16 @@
   "Grofers India Private Limited"
  ],
  "ORAVEL STAYS PRIVATE LIMITED": [
-  "Oravel Stays Limited"
+  "ORAVEL STAYS PRIVATE LIMITED"
  ],
  "NEXORA SOLUTIONS PRIVATE LIMITED": [
-  "Nexora Solutions Private Limited"
+  "NEXORA SOLUTIONS PRIVATE LIMITED"
  ],
  "MAHINDRA BRITISH TELECOM LIMITED": [
   "Tech Mahindra Limited",
   "Mahindra British Telecom Limited"
  ],
- "SILICON AUTOMATION SYSTEMS": [
-  "Silicon Automation Systems Limited"
- ],
+ "SILICON AUTOMATION SYSTEMS": [],
  "SATYAM COMPUTER SERVICES LIMITED": [
   "Tech Mahindra Limited",
   "Satyam Computer Services Limited"
@@ -672,7 +656,7 @@
   "Snapdeal Limited"
  ],
  "ZOMATO MEDIA PRIVATE LIMITED": [
-  "Eternal Limited",
+  "Zomato Limited",
   "Zomato Media Private Limited"
  ],
  "WIPRRO LIMITED": [
@@ -688,15 +672,11 @@
   "Link Wireless Services Private Limited"
  ],
  "AR ENTERPRISES": [],
- "PALPAP ICHINICHI SOFTWARE INTERNATIONAL LTD.": [
-  "Palpap Ichinichi Software International Limited"
- ],
+ "PALPAP ICHINICHI SOFTWARE INTERNATIONAL LTD.": [],
  "AKREETA INFRA PRIVATE LIMITED (AIPL)": [
-  "Akreeta Infra Private Limited"
+  "AKREETA INFRA PRIVATE LIMITED"
  ],
- "IRS METRONICS PRIVATE LIMITED": [
-  "IRS Metronics Private Limited"
- ],
+ "IRS METRONICS PRIVATE LIMITED": [],
  "MAFERS FASHION PVT. LTD.": [
   "Mafers Fashion Private Limited"
  ],
@@ -704,14 +684,14 @@
   "Innohub Technology India Private Limited"
  ],
  "CAMELQ SOFTWARE SOLUTION PRIVATE LIMITED": [
-  "CamelQ Software Solutions Private Limited"
+  "CAMELQ SOFTWARE SOLUTION PRIVATE LIMITED"
  ],
  "A.S. MANAGEMENT SERVICES": [],
  "XEVAX PHARMA PRIVATE LIMITED": [
   "Xevax Pharma Private Limited"
  ],
  "STANNUM IT SOLUTIONS PRIVATE LIMITED": [
-  "Stannum IT Solutions Private Limited"
+  "STANNUM IT SOLUTIONS PRIVATE LIMITED"
  ],
  "HAPTIC TECHNOLOGIES PRIVATE LIMITED": [
   "Haptic Technologies Private Limited"
@@ -727,9 +707,11 @@
  "SPK JOB CONSULTANCY": [],
  "OCEAN HR ENTERPRISES": [],
  "MOLEQUE INFOTECH (OPC) PVT LTD": [
-  "Moleque Infotech (OPC) Private Limited"
+  "MOLEQUE INFOTECH (OPC) PRIVATE LIMITED"
  ],
- "ANASDIVI INFOTECH PVT LTD": [],
+ "ANASDIVI INFOTECH PVT LTD": [
+  "Anasdivi Infotech Private Limited"
+ ],
  "M/S RECRUIT SERVICE": [],
  "SEA HIRE MARINE SERVICES COMPANY": [],
  "GLOBAL TRAVELLERS": [],
@@ -771,6 +753,7 @@
   "Tata Sons Private Limited"
  ],
  "ICICI LTD": [
+  "ICICI Limited",
   "ICICI Bank Limited"
  ],
  "STATE BANK OF INDIA (SBI)": [
@@ -786,11 +769,9 @@
   "Indian Space Research Organisation"
  ],
  "BOSTON CONSULTING GROUP IN INDIA": [
-  "The Boston Consulting Group (India) Private Limited"
+  "Boston Consulting Group (India) Private Limited"
  ],
- "EXPERIMENTAL CREAMERY AT ANAND": [
-  "Gujarat Cooperative Milk Marketing Federation Limited"
- ],
+ "EXPERIMENTAL CREAMERY AT ANAND": [],
  "RBI": [
   "Reserve Bank of India"
  ],
@@ -800,7 +781,9 @@
  "INDIA TODAY": [
   "Living Media India Limited"
  ],
- "DEBONAIR": [],
+ "DEBONAIR": [
+  "Debonair Publishing Company Private Limited"
+ ],
  "HINDUSTAN TIMES": [
   "HT Media Limited"
  ],
@@ -824,16 +807,17 @@
   "Board of Control for Cricket in India"
  ],
  "CENTAUR HOTEL": [
-  "Centaur Hotel, New Delhi"
+  "Centaur Hotel, New Delhi (a unit of Hotel Corporation of India Limited)"
  ],
  "ALLAHABAD BANK": [
-  "Indian Bank",
-  "Allahabad Bank"
+  "Indian Bank"
  ],
  "RADISSON BLU HOTEL": [
   "Radisson Hotels (India) Private Limited"
  ],
- "ALL INDIA RADIO, CUTTACK": [],
+ "ALL INDIA RADIO, CUTTACK": [
+  "Prasar Bharati (Broadcasting Corporation of India)"
+ ],
  "ALL INDIA RADIO": [
   "Prasar Bharati (Broadcasting Corporation of India)"
  ],
@@ -853,28 +837,26 @@
   "United News of India"
  ],
  "THE TELEGRAPH": [
-  "ABP Private Limited"
+  "Ananda Publishers Private Limited"
  ],
  "ANI": [
   "Asian News International Limited"
  ],
  "BLOW PLAST LTD": [
-  "Blow Plast Limited"
+  "Blow Plast Limited",
+  "Blow Plast Industries Limited"
  ],
  "HCLTECH": [
   "HCL Technologies Limited"
  ],
  "INDUSTRIAL DEVELOPMENT BANK OF INDIA (IDBI)": [
-  "IDBI Bank Limited",
-  "Industrial Development Bank of India Limited"
+  "IDBI Bank Limited"
  ],
  "BAJAJ GENERAL INSURANCE": [
   "Bajaj General Insurance Limited",
   "Bajaj Allianz General Insurance Company Limited"
  ],
- "RESERVE BANK OF INDIA (RBI)": [
-  "Reserve Bank of India"
- ],
+ "RESERVE BANK OF INDIA (RBI)": [],
  "ANDHRA BANK": [
   "Union Bank of India"
  ],
@@ -903,13 +885,12 @@
  ],
  "LOTUS NEWS CHANNEL": [],
  "DOORDARSHAN": [
-  "Prasar Bharati"
+  "Prasar Bharati (Broadcasting Corporation of India)"
  ],
  "FERTILISERS AND CHEMICALS TRAVANCORE LIMITED (FACT)": [
   "The Fertilisers and Chemicals Travancore Limited"
  ],
  "PHILIPS INDIA LTD.": [
-  "Signify Innovations India Limited",
   "Philips India Limited"
  ],
  "THE HINDUSTAN TIMES TELEVISION GROUP": [],
@@ -923,7 +904,7 @@
   "Central Bank of India"
  ],
  "MCKINSEY INDIA": [
-  "McKinsey & Company, Inc. India"
+  "McKinsey & Company, Inc. India Liaison Office"
  ],
  "AIR INDIA": [
   "Air India Limited"
@@ -937,9 +918,7 @@
  "DELHI METRO RAIL CORPORATION": [
   "Delhi Metro Rail Corporation Limited"
  ],
- "DEFENCE RESEARCH AND DEVELOPMENT ORGANISATION": [
-  "Defence Research and Development Organisation"
- ],
+ "DEFENCE RESEARCH AND DEVELOPMENT ORGANISATION": [],
  "STAR INDIA": [
   "Star India Private Limited"
  ],

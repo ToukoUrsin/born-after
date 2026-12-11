@@ -78,6 +78,7 @@ export interface Flag {
     | "not_found"
     | "born_after"
     | "group_restructure"
+    | "outside_register"
     | "brand"
     | "alias"
     | "status"
