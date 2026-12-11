@@ -51,7 +51,9 @@ const regSource = (h: Company) => `${regRow(h)} ${SOURCE_LINE}`;
  */
 export function isGroupPeer(match: Company, s: Company): boolean {
   if (s.kind !== match.kind) return false;
-  return s.state === match.state || (s.paid ?? 0) >= 1e8;
+  // A tiny company that is long closed (HYUNDAI INDO STONE, struck off, ₹10,000) is a namesake, not a predecessor.
+  const shell = s.status !== "Active" && (s.paid ?? 0) < 1e6;
+  return (s.state === match.state && !shell) || (s.paid ?? 0) >= 1e8;
 }
 
 /** Entities that often continue an older body under a new registration: the register date is not the employer's birth. */
