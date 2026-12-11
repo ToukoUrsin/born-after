@@ -69,11 +69,11 @@ describe("checks", () => {
     expect(r.verdict).toBe("check");
   });
 
-  test("no CIN -> amber with the law", () => {
+  test("no CIN -> a note with the law, not a flag", () => {
     const r = checkLetter({ id: "f", text: letter("Swiggy Limited", "01/01/2016") });
     const f = r.flags.find((x) => x.code === "no_cin")!;
-    expect(f.level).toBe("amber");
-    expect(f.text).toBe("No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.");
+    expect(f.level).toBe("green");
+    expect(f.text).toStartWith("No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters).");
   });
 
   test("CIN of another company -> red", () => {
@@ -122,9 +122,9 @@ describe("checks", () => {
     expect(f.text).toStartWith("Status today: Strike Off — removed from the register");
   });
 
-  test("Think & Learn under CIRP -> amber status", () => {
+  test("Think & Learn under CIRP -> status note (insolvency says nothing about the letter)", () => {
     const r = checkLetter({ id: "k", text: letter("Think & Learn Private Limited", "01/04/2019", { cin: "U80903KA2011PTC061427" }) });
-    expect(codes(r)).toEqual(["amber:status"]);
+    expect(codes(r)).toEqual(["green:status"]);
   });
 
   test("address cluster >= 10 -> amber", () => {
@@ -144,5 +144,33 @@ describe("checks", () => {
     const t0 = performance.now();
     for (let i = 0; i < 20; i++) checkLetter({ id: String(i), text: t });
     expect((performance.now() - t0) / 20).toBeLessThan(5);
+  });
+
+  test("lookalike of a real name -> amber near_name", () => {
+    const r = checkLetter({ id: "n1", fields: { employer: "Sunrise Global Solutions Pvt Ltd", start: "2016-05" } });
+    expect(r.flags.map((f) => f.code)).toContain("near_name");
+    expect(r.verdict).toBe("check");
+  });
+
+  test("start date in the future -> amber", () => {
+    const r = checkLetter({ id: "n2", fields: { employer: "Infosys Limited", start: "2031-01" } });
+    expect(r.flags.map((f) => f.level + ":" + f.code)).toContain("amber:start_future");
+  });
+
+  test("hyphenated single letter finds the joined register name", () => {
+    const r = checkLetter({ id: "n3", fields: { employer: "E-Beam Solutions", start: "2014-10" } });
+    expect(r.match?.name).toStartWith("EBEAM SOLUTIONS");
+  });
+
+  test("large group head office is not an address cluster", () => {
+    const r = checkLetter({ id: "n4", fields: { employer: "Reliance Jio Infocomm Limited", start: "2017-01" } });
+    expect(r.flags.map((f) => f.code)).not.toContain("cluster");
+  });
+
+  test("brand with no entity old enough -> red, worded as no entity of that name existed", () => {
+    const r = checkLetter({ id: "n5", fields: { employer: "Cionix", start: "2014-10" } });
+    const f = r.flags.find((x) => x.code === "born_after")!;
+    expect(f.level).toBe("red");
+    expect(f.text).toStartWith('No registered entity named "Cionix" existed');
   });
 });

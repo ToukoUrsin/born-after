@@ -10,7 +10,7 @@ import { nameScore } from "./similarity.ts";
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "not_found", "alias", "brand",
-  "status", "cluster", "no_cin", "no_start", "no_employer",
+  "near_name", "status", "cluster", "start_future", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -34,6 +34,9 @@ const STATUS_MEANING: [RegExp, string][] = [
   [/inactive|not available/i, "marked inactive for not filing returns with the Registrar"],
   [/vanished/i, "listed by the Registrar as vanished: not traceable at its address"],
 ];
+
+/** Ends that say nothing about whether the company was real: it merged, converted, or went through insolvency. */
+const BENIGN_END = /^amalgamated|converted|under liquidation|liquidated|dissolved|cirp/i;
 
 export function statusMeaning(status: string): string {
   return STATUS_MEANING.find(([re]) => re.test(status))?.[1] ?? "not active";
@@ -149,14 +152,19 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
+  if (start && start.iso > new Date().toISOString().slice(0, 10)) {
+    flags.push({ level: "amber", code: "start_future", text: `The start date ${fmtDate(start)} is in the future.`, source: "Letter text" });
+  }
+
   // 2. CIN present?
   const isLlp = ex.cinKind === "LLPIN" || match?.kind === 1 || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
   // A typed-in employer has no letter to read a CIN from; only a letter that was read can be missing one.
   if (!ex.cin) {
+    // Most real experience letters omit it, so on its own it is a note, not a flag.
     if (ex.via !== "form" && (ex.employer || cinHit)) flags.push(
       isLlp
-        ? { level: "amber", code: "no_cin", text: "No LLPIN on the letter — LLP Act 2008 s.21 requires it on official correspondence.", source: LAW_LLPIN }
-        : { level: "amber", code: "no_cin", text: "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.", source: LAW_CIN },
+        ? { level: "green", code: "no_cin", text: "No LLPIN on the letter (LLP Act 2008 s.21 requires it on official correspondence). Ask for it if anything else looks off.", source: LAW_LLPIN }
+        : { level: "green", code: "no_cin", text: "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.", source: LAW_CIN },
     );
   } else if (!cinHit) {
     flags.push({
@@ -226,21 +234,33 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "not_found",
-      text: "Not on the company or LLP register — proprietorships, partnership firms, and banks or bodies set up by an Act of Parliament are not on it; check GST or Shops & Establishments registration, or the body's own records.",
+      text: "No company or LLP of this name is on the register today. The register lists current names only, so a renamed company (Vodafone Essar is now Vodafone Idea) will not match: ask for the CIN, which stays the same after a rename. Proprietorships and partnership firms are not on it either; check their GST registration.",
       source: candidates.length
         ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
         : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,
     });
   }
 
-  if (match && matchedBy === "alias" && ex.alias) {
+  if (match && matchedBy === "alias" && ex.alias && nsq(ex.alias.asWritten) !== match.nsq) {
+    // A letter that spells out a legal name the register does not carry is worth a question; a trade name is not.
+    const legal = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten);
+    flags.push({
+      level: legal ? "amber" : "green",
+      code: "alias",
+      text: legal
+        ? `"${ex.alias.asWritten}" is not on the register under this name today (it may be a former name); the registered entity is ${match.name}. Ask for the CIN or a payslip from this entity.`
+        : `"${ex.alias.asWritten}" is a trade or former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}.`,
+      source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
+    });
+  }
+
+  // A lookalike of a real firm's name ("Sunrise Global Solutions" vs SUNRISE GLOBAL SOLUTION) is how some fake employers pass a search.
+  if (match && matchedBy === "fuzzy" && ex.employer && nsq(ex.employer) !== match.nsq) {
     flags.push({
       level: "amber",
-      code: "alias",
-      text: /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)
-        ? `"${ex.alias.asWritten}" is not the exact registered name; the registered entity is ${match.name}. Ask for a payslip or Form 16 from this entity.`
-        : `"${ex.alias.asWritten}" is a trade name; the registered entity behind it is ${match.name}. Ask for a payslip or Form 16 from this entity.`,
-      source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
+      code: "near_name",
+      text: `The register has "${match.name}", not exactly "${ex.employer}". Lookalike names of real firms are a known trick: ask for the CIN and check it is this company.`,
+      source: `${regRow(match)} ${SOURCE_LINE}`,
     });
   }
 
@@ -277,7 +297,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
           flags.push({
             level: "red",
             code: "born_after",
-            text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}.`,
+            text: matchedBy === "brand"
+              ? `No registered entity named "${ex.employer}" existed at the start date ${fmtDate(start)}: the earliest of ${sameName.length}, ${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later. If the employer was renamed, its CIN will show it.`
+              : `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}.`,
             source: regSource(match),
           });
         }
@@ -290,7 +312,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     // 7. Status (a brand's closest fit may be an unrelated company: its status goes in the brand flag, not here)
     if (match.status && match.status !== "Active" && matchedBy !== "brand") {
       flags.push({
-        level: "amber",
+        level: BENIGN_END.test(match.status) ? "green" : "amber",
         code: "status",
         text: `Status today: ${match.status} — ${statusMeaning(match.status)}.`,
         source: regSource(match),
@@ -298,7 +320,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     }
 
     // 8. Address cluster
-    if (match.cluster >= 10 && matchedBy !== "brand") {
+    // Large groups register many companies at their head office (Reliance at Navi Mumbai): only small ones are a cluster signal.
+    if (match.cluster >= 10 && matchedBy !== "brand" && (match.paid ?? 0) < 1e8) {
       flags.push({
         level: "amber",
         code: "cluster",

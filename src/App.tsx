@@ -1,5 +1,5 @@
 import type { CheckResult, LetterInput, Stats, Verdict } from "@shared/types";
-import { Plus, X } from "lucide-react";
+import { Download, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { AddLetters } from "@/components/AddLetters";
 import { Footer } from "@/components/Footer";
@@ -9,6 +9,17 @@ import { Button } from "@/components/ui/button";
 import { checkLetters, getStats } from "@/lib/api";
 import { byVerdict, LEVEL_DOT, SHORT_VERDICT, VERDICT } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { downloadCsv } from "@/lib/csv";
+
+const SAVED = "born-after:letters";
+function loadSaved(): Item[] {
+  try {
+    const xs = JSON.parse(localStorage.getItem(SAVED) ?? "[]");
+    return Array.isArray(xs) ? xs : [];
+  } catch {
+    return [];
+  }
+}
 
 interface Item {
   r: CheckResult;
@@ -59,7 +70,13 @@ function Board({ items, onOpen }: { items: Item[]; onOpen: (i: Item) => void }) 
 export default function App() {
   const [sample, setSample] = useState<Item[] | null>(null);
   const [note, setNote] = useState("");
-  const [mine, setMine] = useState<Item[]>([]);
+  // Checked letters stay in this browser only (localStorage), so a reload does not lose the batch.
+  const [mine, setMine] = useState<Item[]>(loadSaved);
+  useEffect(() => {
+    try {
+      localStorage.setItem(SAVED, JSON.stringify(mine.slice(0, 200)));
+    } catch {}
+  }, [mine]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [filter, setFilter] = useState<Verdict | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
@@ -130,7 +147,19 @@ export default function App() {
 
         {mine.length > 0 && (
           <section className="mt-8">
-            <h2 className="text-sm font-semibold">Your letters</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold">Your letters</h2>
+              <div className="flex gap-1">
+                <Button variant="ghost" size="sm" onClick={() => downloadCsv(mine)}>
+                  <Download />
+                  CSV
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => setMine([])} aria-label="Clear your letters">
+                  <Trash2 />
+                  <span className="hidden sm:inline">Clear</span>
+                </Button>
+              </div>
+            </div>
             <div className="mt-2">
               <Board items={show(mine)} onOpen={setOpen} />
             </div>

@@ -114,10 +114,8 @@ function Detail({ r, text }: { r: CheckResult; text: string }) {
 
       <section className="flex flex-col gap-3">
         <h3 className="text-sm font-semibold">What the register says</h3>
-        {r.flags.length === 0 && (
-          <p className="text-sm">
-            No conflict: the company was registered before the job started, is Active, and the letter carries its CIN.
-          </p>
+        {!r.flags.some((f) => f.level !== "green") && (
+          <p className="text-sm">No conflict: the registered entity existed when the job started{r.flags.length ? ". Notes:" : "."}</p>
         )}
         <ul className="flex flex-col gap-4">
           {r.flags.map((f) => (

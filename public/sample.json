@@ -491,9 +491,9 @@
      "source": "MCA register row U46909MH2020PLC351339: ZEPTO LIMITED, registered 2020-12-05, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
-     "level": "amber",
+     "level": "green",
      "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "text": "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.",
      "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
     }
    ],
@@ -754,9 +754,9 @@
      "source": "MCA register row U93090MH2018PTC308253: DREAMPLUG TECHNOLOGIES PRIVATE LIMITED, registered 2018-04-19, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
-     "level": "amber",
+     "level": "green",
      "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "text": "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.",
      "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
     }
    ],
@@ -1079,9 +1079,9 @@
      "source": "MCA register row L74110KA2013PLC096530: SWIGGY LIMITED, registered 2013-12-26, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
-     "level": "amber",
+     "level": "green",
      "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "text": "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.",
      "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
     }
    ],
@@ -1399,9 +1399,9 @@
      "source": "Closest register names: NEXORA SOLUTIONS LLP (ACY-9130); NEXORA AI SOLUTIONS LLP (ACT-5160); NEXORA DISPLAY SOLUTIONS LLP (ADC-2107). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
-     "level": "amber",
+     "level": "green",
      "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "text": "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.",
      "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
     }
    ],
@@ -1519,9 +1519,9 @@
      "source": "Closest register names: BRIGHTSCALE GLOBAL SERVICES PRIVATE LIMITED (U62020AP2026PTC127308); BRIGHTLANE ENTERPRISES PRIVATE LIMITED (U41002BR2024PTC069491); BRIGHTANCHOR SERVICES PRIVATE LIMITED (U82910BR2025PTC078886). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
-     "level": "amber",
+     "level": "green",
      "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "text": "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.",
      "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
     }
    ],
@@ -1910,12 +1910,6 @@
      "code": "cin_year",
      "text": "The CIN on the letter encodes incorporation in 2012, after the start date 12 Apr 2010.",
      "source": "CIN format (MCA): characters 9–12 are the year of incorporation (U72900GJ2012PLC105869)."
-    },
-    {
-     "level": "amber",
-     "code": "cluster",
-     "text": "22 companies registered at this address.",
-     "source": "MCA register: registered office of U72900GJ2007PLC105869, Office -101, Saffron   Nr. Centre Point, Panchwati 5 Rasta,Amba,wadi,Ahmedabad,Ahmedabad,Gujarat,380006-India. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     }
    ],
    "verdict": "verify",
@@ -2028,13 +2022,13 @@
     {
      "level": "amber",
      "code": "not_found",
-     "text": "Not on the company or LLP register — proprietorships, partnership firms, and banks or bodies set up by an Act of Parliament are not on it; check GST or Shops & Establishments registration, or the body's own records.",
+     "text": "No company or LLP of this name is on the register today. The register lists current names only, so a renamed company (Vodafone Essar is now Vodafone Idea) will not match: ask for the CIN, which stays the same after a rename. Proprietorships and partnership firms are not on it either; check their GST registration.",
      "source": "Closest register names: VELTRIX INFOSERVE PRIVATE LIMITED (U82990MH2025PTC448884); VELTRIX TECHNOLOGIES PRIVATE LIMITED (U62090MP2025PTC077934); INFOSERVE SOFTWARE TECHNOLOGIES PRIVATE LIMITED (U72900DL2011PTC219610). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
-     "level": "amber",
+     "level": "green",
      "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "text": "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.",
      "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
     }
    ],
@@ -2712,9 +2706,9 @@
      "source": "MCA register row U51109KA2012PTC066107: FLIPKART INTERNET PRIVATE LIMITED, registered 2012-10-01, Active. Group company: MCA register row U72200KA2008PTC048012: FLIPKART ONLINE SERVICES PRIVATE LIMITED, registered 2008-10-14, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
-     "level": "amber",
+     "level": "green",
      "code": "no_cin",
-     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "text": "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.",
      "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
     }
    ],

@@ -6,7 +6,7 @@ import { CHIP, daysBetween, fmtDate, LEVEL_DOT, SHORT_VERDICT, VERDICT } from "@
 import { cn } from "@/lib/utils";
 
 export function Chips({ r }: { r: CheckResult }) {
-  const chips = r.flags.filter((f) => f.code !== "born_after");
+  const chips = r.flags.filter((f) => f.code !== "born_after" && f.level !== "green");
   return (
     <div className="flex flex-wrap gap-1.5">
       {chips.map((f) => (
@@ -67,7 +67,7 @@ export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: 
                 </span>
                 {born && r.match && r.extracted.start && (
                   <span className="text-red ml-2 font-medium">
-                    started {daysBetween(r.extracted.start.latest, r.match.reg)} days before the company existed
+                    started {daysBetween(r.extracted.start.latest, r.match.reg)} days before {r.matchedBy === "brand" ? "any entity of this name" : "the company"} existed
                   </span>
                 )}
               </div>

@@ -114,6 +114,15 @@ export function rankSameName(rows: Hit[], start?: string): Hit[] {
 
 /** Resolve an employer name to a register entity: exact normalised name, else fuzzy (>= 0.92). */
 export function resolveName(name: string, start?: string, wantLlp?: boolean): Resolution {
+  const r = resolveOnce(name, start, wantLlp);
+  // "E-Beam Solutions" is registered as EBEAM SOLUTIONS INDIA: a hyphenated single letter is one word on the register.
+  const joined = name.replace(/\b([A-Za-z])[-\s](?=[A-Za-z]{2})/g, "$1");
+  if ((r.match && r.via !== "brand") || joined === name) return r;
+  const j = resolveOnce(joined, start, wantLlp);
+  return j.match && (!r.match || j.via !== "brand") ? j : r;
+}
+
+function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolution {
   const n = toNsq(name);
   const toks = [...new Set(normName(name).split(" ").filter(Boolean))];
   if (!n) return { match: null, sameName: [], candidates: [] };

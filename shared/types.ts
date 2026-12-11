@@ -76,7 +76,9 @@ export interface Flag {
     | "alias"
     | "status"
     | "cluster"
-    | "no_start";
+    | "no_start"
+    | "near_name"
+    | "start_future";
   text: string;
   source: string;
 }

@@ -6,28 +6,32 @@ Checks Indian experience letters against the company register and flags a job th
 
 In June 2015 Bengaluru police arrested two men who sold experience letters, payslips and offer letters on the letterheads of "companies that never existed" to about 840 candidates. They ran a small call centre that answered when HR rang to verify ([Deccan Chronicle](https://www.deccanchronicle.com/150610/nation-crime/article/bengaluru-duo-held-issuing-fake-job-experience-certificates-840)). A phone call cannot catch that. The Ministry of Corporate Affairs' register cannot pick up the phone.
 
+It is not rare. In EY's study of over a million pre-employment screenings in India (29 May 2025), 32% of the IT/ITeS candidates it flagged had submitted documents from companies that did not exist, confirmed by site visits ([EY](https://www.ey.com/en_in/newsroom/2025/05/employment-fraud-on-the-rise-ey-study-calls-for-tech-enabled-vigilance-in-hiring-amidst-rising-risks-across-sectors)). Born-After asks the register before anyone visits or calls: in seconds per letter, at no cost, so a recruiter knows which letters need the background check's time first.
+
 Born-After reads a letter (PDF, photo, pasted text or a company name and joining date), finds the employer among 3,884,608 companies and LLPs on the MCA register, and draws the job against the company's life: registration date, status, the CIN printed on the letter. It never says "fraud". It says **Verify by hand**, **Check** or **No conflict**, and shows the register row behind every flag.
 
 ## What it checks
 1. **Born after**: the claimed start is more than 31 days before the employer's registration date. A group company of the same brand registered earlier turns this into "ask which entity ran payroll" (amber), not red. So does an employer older than its current legal form: a government company formed from a statutory body (ONGC, 1993) or a partnership firm converted into an LLP (allowed since 2009).
-2. **CIN**: missing from a letter that was read (Companies Act 2013 s.12(3)(c) requires it on business letters; a name typed into the quick form is not flagged for it); not on the register; belongs to another company; or encodes an incorporation year after the start.
-3. **Not on the register**: red when the letter calls the employer a Private Limited, Limited or LLP; amber otherwise, because proprietorships, partnership firms and bodies set up by an Act (banks such as SBI) are not on the register. Also amber when the name's rare first word belongs to an established group on the register (two or more companies with ₹1 crore paid-up capital in one state), because a group entity can be missing from the export.
-4. **Status today**: struck off, amalgamated, dormant, under liquidation.
-5. **Address cluster**: 10 or more companies registered at the same address.
-6. **Brands and trade names**: "Flipkart" on a CV matches the FLIPKART ... group entities; "Ola" maps to ANI TECHNOLOGIES PRIVATE LIMITED. A language model suggests the registered name; only names the register confirms exactly are used. When no registered name is confirmed, the closest company sharing the brand word is shown as a guess (with its status), never as the employer.
+2. **CIN**: not on the register, belongs to another company, or encodes an incorporation year after the start. A letter without a CIN gets a note, not a flag (Companies Act 2013 s.12(3)(c) requires it, but most real experience letters leave it out).
+3. **Lookalike name**: the closest registered name differs from the letter's ("Sunrise Global Solutions" vs SUNRISE GLOBAL SOLUTION): amber, because borrowing a near-name of a real small firm is how a fake passes a search.
+4. **Not on the register**: red when the letter calls the employer a Private Limited, Limited or LLP; amber otherwise, because the register lists current names only (a renamed company keeps its CIN) and proprietorships, partnership firms and bodies set up by an Act (banks such as SBI) are not on it. Also amber when the name's rare first word belongs to an established group on the register (two or more companies with ₹1 crore paid-up capital in one state), because a group entity can be missing from the export.
+5. **Status today**: struck off, dormant or vanished is amber; merged, converted or in insolvency is a note, because it says nothing about a letter from before.
+6. **Address cluster**: 10 or more companies registered at the same address, unless the company has ₹10 crore or more paid up (group head offices).
+7. **Start date in the future.**
+8. **Brands, trade names and renames**: "Ola" maps to ANI TECHNOLOGIES PRIVATE LIMITED, "Zomato" to ETERNAL LIMITED, "Shriram Transport Finance" to SHRIRAM FINANCE LIMITED. A language model suggests the registered name; only names the register confirms exactly are used, and the mapping is shown as a note. When no registered name is confirmed, the closest company sharing the brand word is shown as a guess (amber), never as the employer; it is red only when no entity of that name existed at the start date at all.
 
-Each flag links to "how to verify by hand": the company on the MCA site, the EPFO establishment search for PF payments in the claimed months, and Form 16 or the PF passbook from the candidate.
+Results can be downloaded as CSV for a BGV tracker, and stay in the browser across reloads until cleared. Each flag links to "how to verify by hand": the company on the MCA site, the EPFO establishment search for PF payments in the claimed months, and Form 16 or the PF passbook from the candidate.
 
 ## Measured
 Labels the register did not make (`eval/`, each row with its source URL and a quote):
 - **37 employers that police, courts or news called fake** (job and certificate rackets in Bengaluru, Hyderabad, Delhi, Noida, Pune, Kochi, Lucknow and others). Sources give no claimed start, so the start is taken as the article date: the letter was in use by then.
-- **121 real tenures from public career histories**, 66 of them hard cases (renamed, merged or restructured employers). 56 describe founders starting their company, whose months before incorporation are flagged by design.
+- **121 real tenures from the Wikipedia biographies of public figures**, 66 of them hard cases (renamed, merged or restructured employers). 56 describe founders starting their company, whose months before incorporation are flagged by design.
 
-**Held out.** 20 of the fakes and 59 of the real tenures (48 of them employees, not founders) were collected after the method was frozen and run once, unchanged:
+**Held out.** 20 of the fakes and 59 of the real tenures (48 of them employees, not founders) were collected after the method was frozen (commit df3746f) and run once: 16 of 20 fakes and 10 of 59 real tenures flagged. Later fixes came from testing other inputs, not these cases; the current version scores:
 
 | Held out | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **16 of 20** (80%, 95% CI 60%–95%) | **10 of 59** (17%, 7%–27%) |
+| Born-After, any register flag | **16 of 20** (80%, 95% CI 60%–95%) | **9 of 59** (15%, 7%–25%) |
 | Plain language model, "is this claim likely false?" | 0 of 20 | 13 of 59 |
 | Plain language model, "should HR verify this by hand?" | 20 of 20 | 27 of 59 |
 
@@ -35,7 +39,7 @@ All cases (the first 17 fakes and 62 tenures were seen while building):
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **76%** (95% CI 62%–89%) | 30% (22%–38%); employees 25% |
+| Born-After, any register flag | **76%** (95% CI 62%–89%) | 26% (18%–34%); employees 23% |
 | Plain language model, "is this claim likely false?" | 0% | 39% |
 | Plain language model, "should HR verify this by hand?" | 100% | 64% |
 
@@ -49,10 +53,11 @@ MCA company and LLP master data from the Ministry of Corporate Affairs' Corporat
 - Synthetic: the 24 sample letters on the first screen. They name real companies with invented employees and invented dates; the companies did nothing wrong.
 
 ## Limits
-- The register holds today's name of each company. A letter from a company that was later renamed (Patni, iGATE) can come up "not on the register" until the old name is checked by hand.
+- The register holds today's name of each company. A renamed company is found only when the language model knows the rename (Zomato → Eternal); otherwise (Bajaj Allianz, Vodafone Essar) it comes up "not on the register" until the CIN is checked.
+- It checks that the employer existed, not that the candidate worked there: a fake letter on a real company's name passes, and still needs the employer's or the PF record's answer.
 - Proprietorships, partnership firms and foreign employers are not on it.
 - Founders' months before incorporation are real work and still flagged: the letter, not the person, is what is checked.
-- Born-After never contacts the employer and keeps nothing. PDFs and photos are read in the browser; the server sees the text. When the rules cannot find the employer or the dates, that text goes to a language model to read them.
+- Born-After never contacts the employer and stores nothing on the server; checked letters stay in the browser until cleared. PDFs and photos are read in the browser; the server sees the text. When the rules cannot find the employer or the dates, that text goes to a language model to read them.
 
 ## Architecture
 - `server.ts`: Bun HTTP server, `/api/check`, `/api/company`, `/api/stats`.

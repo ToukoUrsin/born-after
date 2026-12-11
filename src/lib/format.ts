@@ -66,6 +66,8 @@ export const CHIP: Record<string, string> = {
   no_cin: "No CIN",
   no_start: "No start date",
   no_employer: "No employer",
+  near_name: "Lookalike name",
+  start_future: "Start in future",
 };
 
 export function daysBetween(a: string, b: string): number {

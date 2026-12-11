@@ -9,7 +9,8 @@ const cache: Record<string, string[]> = existsSync(FILE) ? JSON.parse(readFileSy
 
 const PROMPT = `You know Indian companies. Given a brand or trade name an employee wrote on a CV or letter,
 list the legal entity names registered in India (companies or LLPs on the MCA register) that operate or operated it,
-including former registered names. Only names you are confident of; [] if unsure or not an Indian entity.
+including former registered names and, if it was renamed or merged, the current registered name
+(e.g. Zomato Limited is now Eternal Limited). Only names you are confident of; [] if unsure or not an Indian entity.
 Answer JSON only: {"names": [string, ...]} (at most 5).`;
 
 export const aliasKey = (name: string) => name.trim().toUpperCase().replace(/\s+/g, " ");
@@ -18,9 +19,9 @@ export function cachedAliases(name: string): string[] | undefined {
   return cache[aliasKey(name)];
 }
 
-export async function aliases(name: string): Promise<string[]> {
+export async function aliases(name: string, refresh = false): Promise<string[]> {
   const k = aliasKey(name);
-  if (cache[k]) return cache[k];
+  if (cache[k] && !refresh) return cache[k];
   if (!llmEnabled()) return [];
   let out: string[] = [];
   try {
