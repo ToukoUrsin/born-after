@@ -4,7 +4,7 @@ import { checkLetter } from "../server/check.ts";
 import { byId, resolveName } from "../server/register.ts";
 
 const letter = (employer: string, start: string, opts: { cin?: string; end?: string } = {}) =>
-  `${employer.toUpperCase()}\n${opts.cin ? `CIN: ${opts.cin}\n` : ""}\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Mr. Test Person was employed with ${employer} as Engineer from ${start} to ${opts.end ?? "31/03/2024"}.\n\nFor ${employer}\n\nAnita Das\nAuthorised Signatory`;
+  `${employer.toUpperCase()}\n${opts.cin ? `CIN: ${opts.cin}\n` : ""}\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 02 was employed with ${employer} as Engineer from ${start} to ${opts.end ?? "31/03/2024"}.\n\nFor ${employer}\n\nSample Signer Two\nAuthorised Signatory`;
 
 const codes = (r: ReturnType<typeof checkLetter>) => r.flags.map((f) => `${f.level}:${f.code}`);
 

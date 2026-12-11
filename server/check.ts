@@ -7,6 +7,12 @@ import { normName, nsq } from "./normalise.ts";
 import { ACCEPT, byId, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
 import { nameScore } from "./similarity.ts";
 
+/** Most telling first within a level. */
+const CODE_ORDER: Flag["code"][] = [
+  "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "not_found",
+  "status", "cluster", "no_cin", "no_start", "no_employer",
+];
+
 /** Days of slack before "start earlier than registration" is raised. */
 export const GRACE_DAYS = 31;
 
@@ -226,7 +232,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
 
   const order = { red: 0, amber: 1, green: 2 };
-  flags.sort((a, b) => order[a.level] - order[b.level]);
+  const rank = (f: Flag) => CODE_ORDER.indexOf(f.code);
+  flags.sort((a, b) => order[a.level] - order[b.level] || rank(a) - rank(b));
 
   return {
     id,

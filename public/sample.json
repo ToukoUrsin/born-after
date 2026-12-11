@@ -1,0 +1,3775 @@
+{
+ "note": "Sample letters: synthetic people, real companies — the companies did nothing wrong",
+ "generated": "2026-12-11",
+ "seed": 20261211,
+ "counts": {
+  "verify": 9,
+  "check": 7,
+  "clear": 8
+ },
+ "letters": [
+  {
+   "id": "S01",
+   "category": "born_after",
+   "employer": "One 97 Communications Limited",
+   "text": "ONE 97 COMMUNICATIONS LIMITED\nRegistered Office: Delhi, India\nCIN: L72200DL2000PLC108985\n\nDate: 13.04.2003\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 01 was employed with One 97 Communications Limited as Systems Engineer from 01.07.1998 to 31.03.2003.\n\nDuring her tenure we found her sincere and hardworking. We wish her all the best.\n\nFor One 97 Communications Limited\n\nSample Signer One\nHead - HR Operations"
+  },
+  {
+   "id": "S02",
+   "category": "born_after",
+   "employer": "Zepto Limited",
+   "text": "ZEPTO LIMITED\nRegistered Office: Maharashtra, India\n\nEXPERIENCE CERTIFICATE\n\nDated: 12-Jun-2022\n\nThis is to certify that Candidate 02 worked with M/s. Zepto Limited as Accounts Executive from 16-Aug-2018 till 31-May-2022.\n\nShe has been relieved of her duties after completing all formalities.\n\nYours faithfully,\nFor Zepto Limited\n\nSample Signer Two\nManager - Human Resources"
+  },
+  {
+   "id": "S03",
+   "category": "born_after",
+   "employer": "Ola Electric Mobility Limited",
+   "text": "OLA ELECTRIC MOBILITY LIMITED\nRegistered Office: Karnataka, India\nCIN: L74999KA2017PLC099619\n\nSERVICE CERTIFICATE\n\nDate: 8th July 2019\n\nEmployee Name: Candidate 03\nDesignation: Graphic Designer\nDate of Joining: 5th January 2015\nDate of Relieving: 28th June 2019\n\nThe above employee was on the rolls of Ola Electric Mobility Limited. This certificate is issued at the request of the employee.\n\nFor Ola Electric Mobility Limited\n\nSample Signer Three\nHR Business Partner"
+  },
+  {
+   "id": "S04",
+   "category": "born_after",
+   "employer": "Dreamplug Technologies Pvt. Ltd.",
+   "text": "DREAMPLUG TECHNOLOGIES PVT. LTD.\nRegistered Office: Maharashtra, India\n\nDate: 20/10/2020\n\nRELIEVING LETTER\n\nDear Candidate 04,\n\nThis has reference to your resignation. You are relieved from the services of Dreamplug Technologies Pvt. Ltd. with effect from the close of business hours.\nYour period of service: from 29/02/2016 to 15/10/2020, last designation Data Analyst.\n\nWe thank you for your contribution.\n\nFor Dreamplug Technologies Pvt. Ltd.\n\nSample Signer Four\nAuthorised Signatory"
+  },
+  {
+   "id": "S05",
+   "category": "born_after",
+   "employer": "Meesho Limited",
+   "text": "MEESHO LIMITED\nRegistered Office: Karnataka, India\nCIN: L74900KA2015PLC082263\n\nDate: Nov 14, 2026\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 05 was employed with Meesho Limited as Business Analyst from Apr 1, 2013 to date.\n\nDuring their tenure we found them sincere and hardworking. We wish them all the best.\n\nFor Meesho Limited\n\nSample Signer Five\nHead - HR Operations"
+  },
+  {
+   "id": "S06",
+   "category": "born_after",
+   "employer": "Swiggy Limited",
+   "text": "SWIGGY LIMITED\nRegistered Office: Karnataka, India\n\nEXPERIENCE CERTIFICATE\n\nDated: 11.02.2016\n\nThis is to certify that Candidate 06 worked with M/s. Swiggy Limited as Accounts Executive from 14.11.2011 till 29.01.2016.\n\nShe has been relieved of her duties after completing all formalities.\n\nYours faithfully,\nFor Swiggy Limited\n\nSample Signer Six\nHead - HR Operations"
+  },
+  {
+   "id": "S07",
+   "category": "born_after",
+   "employer": "Razorpay Software Limited",
+   "text": "RAZORPAY SOFTWARE LIMITED\nRegistered Office: Karnataka, India\nCIN: U62099KA2013PLC097389\n\nSERVICE CERTIFICATE\n\nDate: 09-Jan-2016\n\nEmployee Name: Candidate 07\nDesignation: Customer Support Executive\nDate of Joining: 20-Jun-2011\nDate of Relieving: 31-Dec-2015\n\nThe above employee was on the rolls of Razorpay Software Limited. This certificate is issued at the request of the employee.\n\nFor Razorpay Software Limited\n\nSample Signer Seven\nHead - HR Operations"
+  },
+  {
+   "id": "S11",
+   "category": "cin_mismatch",
+   "employer": "PhonePe Limited",
+   "text": "PHONEPE LIMITED\nRegistered Office: Karnataka, India\nCIN: U80902MH2012PTC258559\n\nSERVICE CERTIFICATE\n\nDate: 16/04/2020\n\nEmployee Name: Candidate 11\nDesignation: Operations Executive\nDate of Joining: 01/09/2016\nDate of Relieving: 31/03/2020\n\nThe above employee was on the rolls of PhonePe Limited. This certificate is issued at the request of the employee.\n\nFor PhonePe Limited\n\nSample Signer Eleven\nManager - Human Resources"
+  },
+  {
+   "id": "S12",
+   "category": "cin_mismatch",
+   "employer": "Reliance Jio Infocomm Limited",
+   "text": "RELIANCE JIO INFOCOMM LIMITED\nRegistered Office: Gujarat, India\nCIN: U72900GJ2012PLC105869\n\nDate: 14/10/2014\n\nRELIEVING LETTER\n\nDear Candidate 12,\n\nThis has reference to your resignation. You are relieved from the services of Reliance Jio Infocomm Limited with effect from the close of business hours.\nYour period of service: from 12/04/2010 to 30/09/2014, last designation HR Executive.\n\nWe thank you for your contribution.\n\nFor Reliance Jio Infocomm Limited\n\nSample Signer Twelve\nHead - HR Operations"
+  },
+  {
+   "id": "S08",
+   "category": "not_on_register",
+   "employer": "Nexora Quantlytics Solutions Pvt. Ltd.",
+   "text": "NEXORA QUANTLYTICS SOLUTIONS PVT. LTD.\nRegistered Office: India\n\nDate: 12 September 2022\n\nRELIEVING LETTER\n\nDear Candidate 08,\n\nThis has reference to your resignation. You are relieved from the services of Nexora Quantlytics Solutions Pvt. Ltd. with effect from the close of business hours.\nYour period of service: from 11 March 2019 to 31 August 2022, last designation Team Lead.\n\nWe thank you for your contribution.\n\nFor Nexora Quantlytics Solutions Pvt. Ltd.\n\nSample Signer Eight\nHR Business Partner"
+  },
+  {
+   "id": "S09",
+   "category": "not_on_register",
+   "employer": "Brightvane Talentsphere Services Pvt. Ltd.",
+   "text": "BRIGHTVANE TALENTSPHERE SERVICES PVT. LTD.\nRegistered Office: India\n\nDate: 6 March 2021\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 09 was employed with Brightvane Talentsphere Services Pvt. Ltd. as Business Analyst from 3 July 2017 to 26 February 2021.\n\nDuring their tenure we found them sincere and hardworking. We wish them all the best.\n\nFor Brightvane Talentsphere Services Pvt. Ltd.\n\nSample Signer Nine\nAuthorised Signatory"
+  },
+  {
+   "id": "S10",
+   "category": "not_on_register",
+   "employer": "Veltrix Infoserve Technologies",
+   "text": "VELTRIX INFOSERVE TECHNOLOGIES\nRegistered Office: India\n\nEXPERIENCE CERTIFICATE\n\nDated: 06-05-2023\n\nThis is to certify that Candidate 10 worked with M/s. Veltrix Infoserve Technologies as Data Analyst from 06-01-2020 till 30-04-2023.\n\nShe has been relieved of her duties after completing all formalities.\n\nYours faithfully,\nFor Veltrix Infoserve Technologies\n\nSample Signer Ten\nHR Business Partner"
+  },
+  {
+   "id": "S13",
+   "category": "struck_off",
+   "employer": "Durafast Automotive Private Limited",
+   "text": "DURAFAST AUTOMOTIVE PRIVATE LIMITED\nRegistered Office: Andhra Pradesh, India\nCIN: U34102AP2005PTC047854\n\nDate: 19 December 2011\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 13 was employed with Durafast Automotive Private Limited as Data Analyst from 2 June 2008 to 30 November 2011.\n\nDuring her tenure we found her sincere and hardworking. We wish her all the best.\n\nFor Durafast Automotive Private Limited\n\nSample Signer One\nAuthorised Signatory"
+  },
+  {
+   "id": "S14",
+   "category": "struck_off",
+   "employer": "Vaibhav Sky Scapes Limited",
+   "text": "VAIBHAV SKY SCAPES LIMITED\nRegistered Office: Andhra Pradesh, India\nCIN: U45400AP2007PLC053922\n\nEXPERIENCE CERTIFICATE\n\nDated: 8th June 2012\n\nThis is to certify that Candidate 14 worked with M/s. Vaibhav Sky Scapes Limited as Quality Analyst from 19th January 2009 till 31st May 2012.\n\nHe has been relieved of his duties after completing all formalities.\n\nYours faithfully,\nFor Vaibhav Sky Scapes Limited\n\nSample Signer Two\nHead - HR Operations"
+  },
+  {
+   "id": "S15",
+   "category": "address_cluster",
+   "employer": "Kintsugi Technologies Private Limited",
+   "text": "KINTSUGI TECHNOLOGIES PRIVATE LIMITED\nRegistered Office: Andhra Pradesh, India\nCIN: U62011AP2024PTC113629\n\nSERVICE CERTIFICATE\n\nDate: 11-Oct-2025\n\nEmployee Name: Candidate 15\nDesignation: HR Executive\nDate of Joining: 01-Apr-2024\nDate of Relieving: 30-Sep-2025\n\nThe above employee was on the rolls of Kintsugi Technologies Private Limited. This certificate is issued at the request of the employee.\n\nFor Kintsugi Technologies Private Limited\n\nSample Signer Three\nManager - Human Resources"
+  },
+  {
+   "id": "S16",
+   "category": "group_restructure",
+   "employer": "Flipkart Internet Private Limited",
+   "text": "FLIPKART INTERNET PRIVATE LIMITED\nRegistered Office: Karnataka, India\n\nDate: 07/04/2015\n\nRELIEVING LETTER\n\nDear Candidate 16,\n\nThis has reference to your resignation. You are relieved from the services of Flipkart Internet Private Limited with effect from the close of business hours.\nYour period of service: from 01/06/2010 to 31/03/2015, last designation Product Manager.\n\nWe thank you for your contribution.\n\nFor Flipkart Internet Private Limited\n\nSample Signer Four\nManager - Human Resources"
+  },
+  {
+   "id": "S17",
+   "category": "genuine",
+   "employer": "Infosys Limited",
+   "text": "INFOSYS LIMITED\nRegistered Office: Karnataka, India\nCIN: L85110KA1981PLC013115\n\nDate: 12-Dec-2014\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 17 was employed with Infosys Limited as Sales Executive from 12-Jul-2010 to 30-Nov-2014.\n\nDuring her tenure we found her sincere and hardworking. We wish her all the best.\n\nFor Infosys Limited\n\nSample Signer Five\nHR Business Partner"
+  },
+  {
+   "id": "S18",
+   "category": "genuine",
+   "employer": "Tata Consultancy Services Limited",
+   "text": "TATA CONSULTANCY SERVICES LIMITED\nRegistered Office: Maharashtra, India\nCIN: L22210MH1995PLC084781\n\nEXPERIENCE CERTIFICATE\n\nDated: 7th March 2018\n\nThis is to certify that Candidate 18 worked with M/s. Tata Consultancy Services Limited as Data Analyst from 6th August 2012 till 28th February 2018.\n\nThey has been relieved of their duties after completing all formalities.\n\nYours faithfully,\nFor Tata Consultancy Services Limited\n\nSample Signer Six\nHR Business Partner"
+  },
+  {
+   "id": "S19",
+   "category": "genuine",
+   "employer": "Wipro Limited",
+   "text": "WIPRO LIMITED\nRegistered Office: Karnataka, India\nCIN: L32102KA1945PLC020800\n\nSERVICE CERTIFICATE\n\nDate: 07.07.2016\n\nEmployee Name: Candidate 19\nDesignation: Process Associate\nDate of Joining: 20.01.2014\nDate of Relieving: 30.06.2016\n\nThe above employee was on the rolls of Wipro Limited. This certificate is issued at the request of the employee.\n\nFor Wipro Limited\n\nSample Signer Seven\nHR Business Partner"
+  },
+  {
+   "id": "S20",
+   "category": "genuine",
+   "employer": "Sorting Hat Technologies Private Limited",
+   "text": "SORTING HAT TECHNOLOGIES PRIVATE LIMITED\nRegistered Office: Karnataka, India\nCIN: U72200KA2015PTC082063\n\nDate: 05/08/2021\n\nRELIEVING LETTER\n\nDear Candidate 20,\n\nThis has reference to your resignation. You are relieved from the services of Sorting Hat Technologies Private Limited with effect from the close of business hours.\nYour period of service: from 29/02/2016 to 16/07/2021, last designation Process Associate.\n\nWe thank you for your contribution.\n\nFor Sorting Hat Technologies Private Limited\n\nSample Signer Eight\nHead - HR Operations"
+  },
+  {
+   "id": "S21",
+   "category": "genuine",
+   "employer": "Paytm Payments Bank Limited",
+   "text": "PAYTM PAYMENTS BANK LIMITED\nRegistered Office: Delhi, India\nCIN: U65999DL2016PLC304713\n\nDate: Feb 20, 2023\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that Candidate 21 was employed with Paytm Payments Bank Limited as Operations Executive from Apr 2, 2018 to Jan 31, 2023.\n\nDuring her tenure we found her sincere and hardworking. We wish her all the best.\n\nFor Paytm Payments Bank Limited\n\nSample Signer Nine\nAuthorised Signatory"
+  },
+  {
+   "id": "S22",
+   "category": "genuine",
+   "employer": "upGrad Education Private Limited",
+   "text": "UPGRAD EDUCATION PRIVATE LIMITED\nRegistered Office: Maharashtra, India\nCIN: U80902MH2012PTC258559\n\nEXPERIENCE CERTIFICATE\n\nDated: Nov 19, 2026\n\nThis is to certify that Candidate 22 worked with M/s. upGrad Education Private Limited as Senior Analyst from May 16, 2016 till date.\n\nHe has been relieved of his duties after completing all formalities.\n\nYours faithfully,\nFor upGrad Education Private Limited\n\nSample Signer Ten\nHR Business Partner"
+  },
+  {
+   "id": "S23",
+   "category": "genuine",
+   "employer": "FSN E-Commerce Ventures Limited",
+   "text": "FSN E-COMMERCE VENTURES LIMITED\nRegistered Office: Maharashtra, India\nCIN: L52600MH2012PLC230136\n\nSERVICE CERTIFICATE\n\nDate: 16.01.2020\n\nEmployee Name: Candidate 23\nDesignation: Team Lead\nDate of Joining: 01.10.2015\nDate of Relieving: 31.12.2019\n\nThe above employee was on the rolls of FSN E-Commerce Ventures Limited. This certificate is issued at the request of the employee.\n\nFor FSN E-Commerce Ventures Limited\n\nSample Signer Eleven\nHR Business Partner"
+  },
+  {
+   "id": "S24",
+   "category": "genuine",
+   "employer": "ANI Technologies Pvt. Ltd.",
+   "text": "ANI TECHNOLOGIES PVT. LTD.\nRegistered Office: Karnataka, India\nCIN: U72900KA2010PTC086596\n\nDate: 01-Sep-2017\n\nRELIEVING LETTER\n\nDear Candidate 24,\n\nThis has reference to your resignation. You are relieved from the services of ANI Technologies Pvt. Ltd. with effect from the close of business hours.\nYour period of service: from 09-Sep-2013 to 25-Aug-2017, last designation Business Analyst.\n\nWe thank you for your contribution.\n\nFor ANI Technologies Pvt. Ltd.\n\nSample Signer Twelve\nManager - Human Resources"
+  }
+ ],
+ "results": [
+  {
+   "id": "S01",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 29
+     },
+     {
+      "field": "cin",
+      "start": 67,
+      "end": 88
+     },
+     {
+      "field": "employer",
+      "start": 193,
+      "end": 222
+     },
+     {
+      "field": "designation",
+      "start": 226,
+      "end": 242
+     },
+     {
+      "field": "start",
+      "start": 248,
+      "end": 258
+     },
+     {
+      "field": "end",
+      "start": 262,
+      "end": 272
+     },
+     {
+      "field": "employer",
+      "start": 362,
+      "end": 391
+     },
+     {
+      "field": "signatory",
+      "start": 393,
+      "end": 410
+     }
+    ],
+    "via": "rules",
+    "cin": "L72200DL2000PLC108985",
+    "cinKind": "CIN",
+    "employer": "One 97 Communications Limited",
+    "start": {
+     "iso": "1998-07-01",
+     "latest": "1998-07-01",
+     "precision": "day",
+     "text": "01.07.1998"
+    },
+    "end": {
+     "iso": "2003-03-31",
+     "latest": "2003-03-31",
+     "precision": "day",
+     "text": "31.03.2003"
+    },
+    "designation": "Systems Engineer",
+    "signatory": "Sample Signer One"
+   },
+   "cinInfo": {
+    "cin": "L72200DL2000PLC108985",
+    "listed": true,
+    "nic": "72200",
+    "stateCode": "DL",
+    "state": "Delhi",
+    "year": 2000,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "108985"
+   },
+   "match": {
+    "id": "L72200DL2000PLC108985",
+    "kind": 0,
+    "name": "ONE 97 COMMUNICATIONS LIMITED",
+    "reg": "2000-12-22",
+    "status": "Active",
+    "state": "Delhi",
+    "cls": "Business Services",
+    "paid": 642377497,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "red",
+     "code": "born_after",
+     "text": "Incorporated 22 Dec 2000 — 905 days after the letter's start date 1 Jul 1998.",
+     "source": "MCA register row L72200DL2000PLC108985: ONE 97 COMMUNICATIONS LIMITED, registered 2000-12-22, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "red",
+     "code": "cin_year",
+     "text": "The CIN on the letter encodes incorporation in 2000, after the start date 1 Jul 1998.",
+     "source": "CIN format (MCA): characters 9–12 are the year of incorporation (L72200DL2000PLC108985)."
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S02",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 13
+     },
+     {
+      "field": "employer",
+      "start": 151,
+      "end": 164
+     },
+     {
+      "field": "designation",
+      "start": 168,
+      "end": 186
+     },
+     {
+      "field": "start",
+      "start": 192,
+      "end": 203
+     },
+     {
+      "field": "end",
+      "start": 209,
+      "end": 220
+     },
+     {
+      "field": "employer",
+      "start": 316,
+      "end": 329
+     },
+     {
+      "field": "signatory",
+      "start": 331,
+      "end": 348
+     }
+    ],
+    "via": "rules",
+    "employer": "Zepto Limited",
+    "start": {
+     "iso": "2018-08-16",
+     "latest": "2018-08-16",
+     "precision": "day",
+     "text": "16-Aug-2018"
+    },
+    "end": {
+     "iso": "2022-05-31",
+     "latest": "2022-05-31",
+     "precision": "day",
+     "text": "31-May-2022"
+    },
+    "designation": "Accounts Executive",
+    "signatory": "Sample Signer Two"
+   },
+   "cinInfo": null,
+   "match": {
+    "id": "U46909MH2020PLC351339",
+    "kind": 0,
+    "name": "ZEPTO LIMITED",
+    "reg": "2020-12-05",
+    "status": "Active",
+    "state": "Maharashtra",
+    "cls": "Trading",
+    "paid": 63015969430,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U27209GJ2014PTC079572",
+     "kind": 0,
+     "name": "ZEPTO TERMINALS PRIVATE LIMITED",
+     "reg": "2014-05-23",
+     "status": "Strike Off",
+     "state": "Gujarat",
+     "cls": "Manufacturing (Metals and Chemicals, and products thereof)",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74900AP2015PTC096194",
+     "kind": 0,
+     "name": "ZEPTO MEDIHELP PRIVATE LIMITED",
+     "reg": "2015-02-17",
+     "status": "Strike Off",
+     "state": "Andhra Pradesh",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74140GJ2015PTC082425",
+     "kind": 0,
+     "name": "ZEPTO LEARNING CENTERS PRIVATE LIMITED",
+     "reg": "2015-02-27",
+     "status": "Strike Off",
+     "state": "Gujarat",
+     "cls": "Business Services",
+     "paid": 1598000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74999HR2016PTC063895",
+     "kind": 0,
+     "name": "ZEPTO ZETTA SOLUTIONS PRIVATE LIMITED",
+     "reg": "2016-05-01",
+     "status": "Active",
+     "state": "Haryana",
+     "cls": "Business Services",
+     "paid": 4000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72900WB2016PTC215960",
+     "kind": 0,
+     "name": "ZEPTO INFOTECH PRIVATE LIMITED",
+     "reg": "2016-05-27",
+     "status": "Under process of striking off",
+     "state": "West Bengal",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "AAJ-2354",
+     "kind": 1,
+     "name": "ZEPTO MICROWAVE AND CHIP DEVICES ASSEMBLY LLP",
+     "reg": "2017-04-21",
+     "status": "Active",
+     "state": "Haryana",
+     "cls": "Manufacturing (Machinery and Equipments)",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "AAK-0355",
+     "kind": 1,
+     "name": "ZEPTO RETAILS LLP",
+     "reg": "2017-07-18",
+     "status": "Active",
+     "state": "West Bengal",
+     "cls": "Trading",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U33309KA2018PTC111024",
+     "kind": 0,
+     "name": "ZEPTO PHARMACEUTICALS PRIVATE LIMITED",
+     "reg": "2018-03-12",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Manufacturing (Machinery and Equipments)",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74999TZ2018PTC031390",
+     "kind": 0,
+     "name": "ZEPTO LOGIC TECHNOLOGIES PRIVATE LIMITED",
+     "reg": "2018-12-18",
+     "status": "Active",
+     "state": "Tamil Nadu",
+     "cls": "Business Services",
+     "paid": 12792000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "AAN-9013",
+     "kind": 1,
+     "name": "ZEPTO DIGITAL LABS LLP",
+     "reg": "2019-01-02",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U29100MH2021PTC366500",
+     "kind": 0,
+     "name": "ZEPTO RANGE CUSTOMIZED ENGINEERING PRIVATE LIMITED",
+     "reg": "2021-08-28",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Manufacturing (Machinery and Equipments)",
+     "paid": 50000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U73100UP2022PTC157788",
+     "kind": 0,
+     "name": "ZEPTO OPERATION AND SOCIAL RESEARCH PRIVATE LIMITED",
+     "reg": "2022-01-06",
+     "status": "Active",
+     "state": "Uttar Pradesh",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "red",
+     "code": "born_after",
+     "text": "Incorporated 5 Dec 2020 — 842 days after the letter's start date 16 Aug 2018.",
+     "source": "MCA register row U46909MH2020PLC351339: ZEPTO LIMITED, registered 2020-12-05, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S03",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 29
+     },
+     {
+      "field": "cin",
+      "start": 71,
+      "end": 92
+     },
+     {
+      "field": "designation",
+      "start": 177,
+      "end": 193
+     },
+     {
+      "field": "start",
+      "start": 211,
+      "end": 227
+     },
+     {
+      "field": "end",
+      "start": 247,
+      "end": 261
+     },
+     {
+      "field": "employer",
+      "start": 302,
+      "end": 332
+     },
+     {
+      "field": "employer",
+      "start": 397,
+      "end": 426
+     }
+    ],
+    "via": "rules",
+    "cin": "L74999KA2017PLC099619",
+    "cinKind": "CIN",
+    "employer": "Ola Electric Mobility Limited.",
+    "start": {
+     "iso": "2015-01-05",
+     "latest": "2015-01-05",
+     "precision": "day",
+     "text": "5th January 2015"
+    },
+    "end": {
+     "iso": "2019-06-28",
+     "latest": "2019-06-28",
+     "precision": "day",
+     "text": "28th June 2019"
+    },
+    "designation": "Graphic Designer"
+   },
+   "cinInfo": {
+    "cin": "L74999KA2017PLC099619",
+    "listed": true,
+    "nic": "74999",
+    "stateCode": "KA",
+    "state": "Karnataka",
+    "year": 2017,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "099619"
+   },
+   "match": {
+    "id": "L74999KA2017PLC099619",
+    "kind": 0,
+    "name": "OLA ELECTRIC MOBILITY LIMITED",
+    "reg": "2017-02-03",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Business Services",
+    "paid": 48505719120,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U34300KA2021PTC142884",
+     "kind": 0,
+     "name": "OLA ELECTRIC TECHNOLOGIES PRIVATE LIMITED",
+     "reg": "2021-01-06",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Manufacturing (Machinery and Equipments)",
+     "paid": 70923620000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U31200KA2021PTC155790",
+     "kind": 0,
+     "name": "OLA ELECTRIC CHARGING PRIVATE LIMITED",
+     "reg": "2021-12-21",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Manufacturing (Machinery and Equipments)",
+     "paid": 90600000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "red",
+     "code": "born_after",
+     "text": "Incorporated 3 Feb 2017 — 760 days after the letter's start date 5 Jan 2015.",
+     "source": "MCA register row L74999KA2017PLC099619: OLA ELECTRIC MOBILITY LIMITED, registered 2017-02-03, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "red",
+     "code": "cin_year",
+     "text": "The CIN on the letter encodes incorporation in 2017, after the start date 5 Jan 2015.",
+     "source": "CIN format (MCA): characters 9–12 are the year of incorporation (L74999KA2017PLC099619)."
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S04",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 32
+     },
+     {
+      "field": "employer",
+      "start": 206,
+      "end": 238
+     },
+     {
+      "field": "start",
+      "start": 314,
+      "end": 324
+     },
+     {
+      "field": "end",
+      "start": 328,
+      "end": 338
+     },
+     {
+      "field": "employer",
+      "start": 413,
+      "end": 445
+     },
+     {
+      "field": "signatory",
+      "start": 447,
+      "end": 465
+     }
+    ],
+    "via": "rules",
+    "employer": "Dreamplug Technologies Pvt. Ltd.",
+    "start": {
+     "iso": "2016-02-29",
+     "latest": "2016-02-29",
+     "precision": "day",
+     "text": "29/02/2016"
+    },
+    "end": {
+     "iso": "2020-10-15",
+     "latest": "2020-10-15",
+     "precision": "day",
+     "text": "15/10/2020"
+    },
+    "signatory": "Sample Signer Four"
+   },
+   "cinInfo": null,
+   "match": {
+    "id": "U93090MH2018PTC308253",
+    "kind": 0,
+    "name": "DREAMPLUG TECHNOLOGIES PRIVATE LIMITED",
+    "reg": "2018-04-19",
+    "status": "Active",
+    "state": "Maharashtra",
+    "cls": "Community, personal and Social Services",
+    "paid": 24367356010,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U66220MH2020PTC335635",
+     "kind": 0,
+     "name": "DREAMPLUG ADVISORY SOLUTIONS PRIVATE LIMITED",
+     "reg": "2020-01-07",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Finance",
+     "paid": 580000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74110MH2020PTC336084",
+     "kind": 0,
+     "name": "DREAMPLUG SOFTWARE PRIVATE LIMITED",
+     "reg": "2020-01-15",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": 50000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72900MH2021PTC357814",
+     "kind": 0,
+     "name": "DREAMPLUG PAYTECH SOLUTIONS PRIVATE LIMITED",
+     "reg": "2021-03-24",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": 1890010000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U85499DL2025PTC451004",
+     "kind": 0,
+     "name": "DREAMPLUG EDUVENTURES PRIVATE LIMITED",
+     "reg": "2025-07-01",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "red",
+     "code": "born_after",
+     "text": "Incorporated 19 Apr 2018 — 780 days after the letter's start date 29 Feb 2016.",
+     "source": "MCA register row U93090MH2018PTC308253: DREAMPLUG TECHNOLOGIES PRIVATE LIMITED, registered 2018-04-19, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S05",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 14
+     },
+     {
+      "field": "cin",
+      "start": 56,
+      "end": 77
+     },
+     {
+      "field": "employer",
+      "start": 184,
+      "end": 198
+     },
+     {
+      "field": "designation",
+      "start": 202,
+      "end": 218
+     },
+     {
+      "field": "start",
+      "start": 224,
+      "end": 235
+     },
+     {
+      "field": "employer",
+      "start": 337,
+      "end": 351
+     },
+     {
+      "field": "signatory",
+      "start": 353,
+      "end": 371
+     }
+    ],
+    "via": "rules",
+    "cin": "L74900KA2015PLC082263",
+    "cinKind": "CIN",
+    "employer": "Meesho Limited",
+    "start": {
+     "iso": "2013-04-01",
+     "latest": "2013-04-01",
+     "precision": "day",
+     "text": "Apr 1, 2013"
+    },
+    "current": true,
+    "designation": "Business Analyst",
+    "signatory": "Sample Signer Five"
+   },
+   "cinInfo": {
+    "cin": "L74900KA2015PLC082263",
+    "listed": true,
+    "nic": "74900",
+    "stateCode": "KA",
+    "state": "Karnataka",
+    "year": 2015,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "082263"
+   },
+   "match": {
+    "id": "L74900KA2015PLC082263",
+    "kind": 0,
+    "name": "MEESHO LIMITED",
+    "reg": "2015-08-13",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Business Services",
+    "paid": 4631008781,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U64990KA2019PTC123770",
+     "kind": 0,
+     "name": "MEESHO PAYMENTS PRIVATE LIMITED",
+     "reg": "2019-04-25",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 16941251,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U46499KA2024PTC186369",
+     "kind": 0,
+     "name": "MEESHO GROCERY PRIVATE LIMITED",
+     "reg": "2024-03-18",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Trading",
+     "paid": 8858674250,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U62099KA2024PTC186568",
+     "kind": 0,
+     "name": "MEESHO TECHNOLOGIES PRIVATE LIMITED",
+     "reg": "2024-03-22",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 290810014220,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U64920KA2026PTC231923",
+     "kind": 0,
+     "name": "MEESHO FINANCE PRIVATE LIMITED",
+     "reg": "2026-11-25",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 150000000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "red",
+     "code": "born_after",
+     "text": "Incorporated 13 Aug 2015 — 864 days after the letter's start date 1 Apr 2013.",
+     "source": "MCA register row L74900KA2015PLC082263: MEESHO LIMITED, registered 2015-08-13, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "red",
+     "code": "cin_year",
+     "text": "The CIN on the letter encodes incorporation in 2015, after the start date 1 Apr 2013.",
+     "source": "CIN format (MCA): characters 9–12 are the year of incorporation (L74900KA2015PLC082263)."
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S06",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 14
+     },
+     {
+      "field": "employer",
+      "start": 149,
+      "end": 163
+     },
+     {
+      "field": "designation",
+      "start": 167,
+      "end": 185
+     },
+     {
+      "field": "start",
+      "start": 191,
+      "end": 201
+     },
+     {
+      "field": "end",
+      "start": 207,
+      "end": 217
+     },
+     {
+      "field": "employer",
+      "start": 313,
+      "end": 327
+     },
+     {
+      "field": "signatory",
+      "start": 329,
+      "end": 346
+     }
+    ],
+    "via": "rules",
+    "employer": "Swiggy Limited",
+    "start": {
+     "iso": "2011-11-14",
+     "latest": "2011-11-14",
+     "precision": "day",
+     "text": "14.11.2011"
+    },
+    "end": {
+     "iso": "2016-01-29",
+     "latest": "2016-01-29",
+     "precision": "day",
+     "text": "29.01.2016"
+    },
+    "designation": "Accounts Executive",
+    "signatory": "Sample Signer Six"
+   },
+   "cinInfo": null,
+   "match": {
+    "id": "L74110KA2013PLC096530",
+    "kind": 0,
+    "name": "SWIGGY LIMITED",
+    "reg": "2013-12-26",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Business Services",
+    "paid": 2760313555,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U60200KA2014PLC144616",
+     "kind": 0,
+     "name": "SWIGGY NETWORKS LIMITED",
+     "reg": "2014-11-27",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Transport, storage and Communications",
+     "paid": 82388240,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74999KA2016PLC144675",
+     "kind": 0,
+     "name": "SWIGGY RETAIL LIMITED",
+     "reg": "2016-12-23",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 9692550,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U18105DL2018PTC337589",
+     "kind": 0,
+     "name": "SWIGGY JEANS PRIVATE LIMITED",
+     "reg": "2018-08-16",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Manufacturing (Textiles)",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U52339MH2021PTC355739",
+     "kind": 0,
+     "name": "SWIGGY APPLIANCES PRIVATE LIMITED",
+     "reg": "2021-02-23",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Trading",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U93190KA2025PTC196886",
+     "kind": 0,
+     "name": "SWIGGY NEOCAP PRIVATE LIMITED",
+     "reg": "2025-01-15",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Community, personal and Social Services",
+     "paid": 74925000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U47912KA2025PTC208374",
+     "kind": 0,
+     "name": "SWIGGY INSTAMART PRIVATE LIMITED",
+     "reg": "2025-09-12",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Trading",
+     "paid": 108900,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U93190KA2026PTC224147",
+     "kind": 0,
+     "name": "SWIGGY COMMERCE PRIVATE LIMITED",
+     "reg": "2026-07-14",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "red",
+     "code": "born_after",
+     "text": "Incorporated 26 Dec 2013 — 773 days after the letter's start date 14 Nov 2011.",
+     "source": "MCA register row L74110KA2013PLC096530: SWIGGY LIMITED, registered 2013-12-26, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S07",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 25
+     },
+     {
+      "field": "cin",
+      "start": 67,
+      "end": 88
+     },
+     {
+      "field": "designation",
+      "start": 171,
+      "end": 197
+     },
+     {
+      "field": "start",
+      "start": 215,
+      "end": 226
+     },
+     {
+      "field": "end",
+      "start": 246,
+      "end": 257
+     },
+     {
+      "field": "employer",
+      "start": 298,
+      "end": 324
+     },
+     {
+      "field": "employer",
+      "start": 389,
+      "end": 414
+     },
+     {
+      "field": "signatory",
+      "start": 416,
+      "end": 435
+     }
+    ],
+    "via": "rules",
+    "cin": "U62099KA2013PLC097389",
+    "cinKind": "CIN",
+    "employer": "Razorpay Software Limited.",
+    "start": {
+     "iso": "2011-06-20",
+     "latest": "2011-06-20",
+     "precision": "day",
+     "text": "20-Jun-2011"
+    },
+    "end": {
+     "iso": "2015-12-31",
+     "latest": "2015-12-31",
+     "precision": "day",
+     "text": "31-Dec-2015"
+    },
+    "designation": "Customer Support Executive",
+    "signatory": "Sample Signer Seven"
+   },
+   "cinInfo": {
+    "cin": "U62099KA2013PLC097389",
+    "listed": false,
+    "nic": "62099",
+    "stateCode": "KA",
+    "state": "Karnataka",
+    "year": 2013,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "097389"
+   },
+   "match": {
+    "id": "U62099KA2013PLC097389",
+    "kind": 0,
+    "name": "RAZORPAY SOFTWARE LIMITED",
+    "reg": "2013-05-24",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Business Services",
+    "paid": 8675481310,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U67100KA2015FTC082538",
+     "kind": 0,
+     "name": "RAZORPAY TECHNOLOGIES PRIVATE LIMITED",
+     "reg": "2015-08-28",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 888718410,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72300PN2015PTC156373",
+     "kind": 0,
+     "name": "RAZORPAY SERVICES PRIVATE LIMITED",
+     "reg": "2015-09-02",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": 3395090,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U65999KA2018PTC114468",
+     "kind": 0,
+     "name": "RAZORPAY FINANCIAL SERVICES PRIVATE LIMITED",
+     "reg": "2018-07-03",
+     "status": "Under Liquidation",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 29344710,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U67190KA2020PTC133358",
+     "kind": 0,
+     "name": "RAZORPAY FINANCIAL AGGREGATOR PRIVATE LIMITED",
+     "reg": "2020-03-14",
+     "status": "Strike Off",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 109370,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U82990KA2023PTC172200",
+     "kind": 0,
+     "name": "RAZORPAY TECH SOLUTIONS PRIVATE LIMITED",
+     "reg": "2023-04-11",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Community, personal and Social Services",
+     "paid": 5873890,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U62099KA2024PTC188982",
+     "kind": 0,
+     "name": "RAZORPAY PAYMENTS PRIVATE LIMITED",
+     "reg": "2024-05-26",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 19240697400,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U88900KA2026NPL217943",
+     "kind": 0,
+     "name": "RAZORPAY FOUNDATION",
+     "reg": "2026-03-18",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U66190GJ2026PTC177590",
+     "kind": 0,
+     "name": "RAZORPAY IFSC PRIVATE LIMITED",
+     "reg": "2026-05-07",
+     "status": "Active",
+     "state": "Gujarat",
+     "cls": "Finance",
+     "paid": 16000000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "red",
+     "code": "born_after",
+     "text": "Incorporated 24 May 2013 — 704 days after the letter's start date 20 Jun 2011.",
+     "source": "MCA register row U62099KA2013PLC097389: RAZORPAY SOFTWARE LIMITED, registered 2013-05-24, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "red",
+     "code": "cin_year",
+     "text": "The CIN on the letter encodes incorporation in 2013, after the start date 20 Jun 2011.",
+     "source": "CIN format (MCA): characters 9–12 are the year of incorporation (U62099KA2013PLC097389)."
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S11",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 15
+     },
+     {
+      "field": "cin",
+      "start": 57,
+      "end": 78
+     },
+     {
+      "field": "designation",
+      "start": 160,
+      "end": 180
+     },
+     {
+      "field": "start",
+      "start": 198,
+      "end": 208
+     },
+     {
+      "field": "end",
+      "start": 228,
+      "end": 238
+     },
+     {
+      "field": "employer",
+      "start": 279,
+      "end": 295
+     },
+     {
+      "field": "employer",
+      "start": 360,
+      "end": 375
+     },
+     {
+      "field": "signatory",
+      "start": 377,
+      "end": 397
+     }
+    ],
+    "via": "rules",
+    "cin": "U80902MH2012PTC258559",
+    "cinKind": "CIN",
+    "employer": "PhonePe Limited.",
+    "start": {
+     "iso": "2016-09-01",
+     "latest": "2016-09-01",
+     "precision": "day",
+     "text": "01/09/2016"
+    },
+    "end": {
+     "iso": "2020-03-31",
+     "latest": "2020-03-31",
+     "precision": "day",
+     "text": "31/03/2020"
+    },
+    "designation": "Operations Executive",
+    "signatory": "Sample Signer Eleven"
+   },
+   "cinInfo": {
+    "cin": "U80902MH2012PTC258559",
+    "listed": false,
+    "nic": "80902",
+    "stateCode": "MH",
+    "state": "Maharashtra",
+    "year": 2012,
+    "type": "PTC",
+    "typeLabel": "Private company",
+    "number": "258559"
+   },
+   "match": {
+    "id": "U67190KA2012PLC176031",
+    "kind": 0,
+    "name": "PHONEPE LIMITED",
+    "reg": "2012-12-18",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Finance",
+    "paid": 506604456,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": {
+    "id": "U80902MH2012PTC258559",
+    "kind": 0,
+    "name": "UPGRAD EDUCATION PRIVATE LIMITED",
+    "reg": "2012-12-11",
+    "status": "Active",
+    "state": "Maharashtra",
+    "cls": "Community, personal and Social Services",
+    "paid": 9875113034.13,
+    "cluster": 6,
+    "addr": null
+   },
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U72400KA2015PTC084844",
+     "kind": 0,
+     "name": "PHONEPE INTERNET PRIVATE LIMITED",
+     "reg": "2015-12-21",
+     "status": "Strike Off",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 10308000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U63119KA2016PTC174869",
+     "kind": 0,
+     "name": "PHONEPE LENDING SERVICES PRIVATE LIMITED",
+     "reg": "2016-10-20",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 117800,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U65990KA2018PTC118559",
+     "kind": 0,
+     "name": "PHONEPE WEALTH PRIVATE LIMITED",
+     "reg": "2018-11-15",
+     "status": "Dissolved under section 59(8)",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 200594540,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U63119KA2019PTC174321",
+     "kind": 0,
+     "name": "PHONEPE TECHNOLOGY SERVICES PRIVATE LIMITED",
+     "reg": "2019-09-27",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 413000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U66000KA2020PTC132814",
+     "kind": 0,
+     "name": "PHONEPE INSURANCE BROKING SERVICES PRIVATE LIMITED",
+     "reg": "2020-02-19",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Insurance",
+     "paid": 11080000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U65990KA2021PTC146954",
+     "kind": 0,
+     "name": "PHONEPE WEALTH BROKING PRIVATE LIMITED",
+     "reg": "2021-04-27",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 14681500000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U63119KA2021PTC147100",
+     "kind": 0,
+     "name": "PHONEPE LSP PRIVATE LIMITED",
+     "reg": "2021-05-03",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 7799000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U64990KA2021PTC151118",
+     "kind": 0,
+     "name": "PHONEPE FINANCE PRIVATE LIMITED",
+     "reg": "2021-08-27",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 149000000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "red",
+     "code": "cin_other",
+     "text": "The CIN on the letter belongs to UPGRAD EDUCATION PRIVATE LIMITED, not PhonePe Limited..",
+     "source": "MCA register row U80902MH2012PTC258559: UPGRAD EDUCATION PRIVATE LIMITED, registered 2012-12-11, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026) A renamed company keeps its CIN: check its name history on the MCA site."
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S12",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 29
+     },
+     {
+      "field": "cin",
+      "start": 69,
+      "end": 90
+     },
+     {
+      "field": "employer",
+      "start": 226,
+      "end": 255
+     },
+     {
+      "field": "start",
+      "start": 331,
+      "end": 341
+     },
+     {
+      "field": "end",
+      "start": 345,
+      "end": 355
+     },
+     {
+      "field": "employer",
+      "start": 430,
+      "end": 459
+     },
+     {
+      "field": "signatory",
+      "start": 461,
+      "end": 481
+     }
+    ],
+    "via": "rules",
+    "cin": "U72900GJ2012PLC105869",
+    "cinKind": "CIN",
+    "employer": "Reliance Jio Infocomm Limited",
+    "start": {
+     "iso": "2010-04-12",
+     "latest": "2010-04-12",
+     "precision": "day",
+     "text": "12/04/2010"
+    },
+    "end": {
+     "iso": "2014-09-30",
+     "latest": "2014-09-30",
+     "precision": "day",
+     "text": "30/09/2014"
+    },
+    "signatory": "Sample Signer Twelve"
+   },
+   "cinInfo": {
+    "cin": "U72900GJ2012PLC105869",
+    "listed": false,
+    "nic": "72900",
+    "stateCode": "GJ",
+    "state": "Gujarat",
+    "year": 2012,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "105869"
+   },
+   "match": {
+    "id": "U72900GJ2007PLC105869",
+    "kind": 0,
+    "name": "RELIANCE JIO INFOCOMM LIMITED",
+    "reg": "2007-02-15",
+    "status": "Active",
+    "state": "Gujarat",
+    "cls": "Business Services",
+    "paid": 1531250000000,
+    "cluster": 22,
+    "addr": "Office -101, Saffron   Nr. Centre Point, Panchwati 5 Rasta,Amba,wadi,Ahmedabad,Ahmedabad,Gujarat,380006-India",
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "red",
+     "code": "cin_unknown",
+     "text": "CIN U72900GJ2012PLC105869 is not on the register.",
+     "source": "No row with this CIN among 3,884,608 entities. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "red",
+     "code": "cin_year",
+     "text": "The CIN on the letter encodes incorporation in 2012, after the start date 12 Apr 2010.",
+     "source": "CIN format (MCA): characters 9–12 are the year of incorporation (U72900GJ2012PLC105869)."
+    },
+    {
+     "level": "amber",
+     "code": "cluster",
+     "text": "22 companies registered at this address.",
+     "source": "MCA register: registered office of U72900GJ2007PLC105869, Office -101, Saffron   Nr. Centre Point, Panchwati 5 Rasta,Amba,wadi,Ahmedabad,Ahmedabad,Gujarat,380006-India. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    }
+   ],
+   "verdict": "verify",
+   "ms": 0
+  },
+  {
+   "id": "S08",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 38
+     },
+     {
+      "field": "employer",
+      "start": 206,
+      "end": 244
+     },
+     {
+      "field": "start",
+      "start": 320,
+      "end": 333
+     },
+     {
+      "field": "end",
+      "start": 337,
+      "end": 351
+     },
+     {
+      "field": "employer",
+      "start": 423,
+      "end": 461
+     },
+     {
+      "field": "signatory",
+      "start": 463,
+      "end": 482
+     }
+    ],
+    "via": "rules",
+    "employer": "Nexora Quantlytics Solutions Pvt. Ltd.",
+    "start": {
+     "iso": "2019-03-11",
+     "latest": "2019-03-11",
+     "precision": "day",
+     "text": "11 March 2019"
+    },
+    "end": {
+     "iso": "2022-08-31",
+     "latest": "2022-08-31",
+     "precision": "day",
+     "text": "31 August 2022"
+    },
+    "signatory": "Sample Signer Eight"
+   },
+   "cinInfo": null,
+   "match": null,
+   "cinCompany": null,
+   "candidates": [
+    {
+     "id": "ACY-9130",
+     "kind": 1,
+     "name": "NEXORA SOLUTIONS LLP",
+     "reg": "2026-06-02",
+     "status": "Active",
+     "state": "Gujarat",
+     "cls": "Community, personal and Social Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.828
+    },
+    {
+     "id": "ACT-5160",
+     "kind": 1,
+     "name": "NEXORA AI SOLUTIONS LLP",
+     "reg": "2025-12-15",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.772
+    },
+    {
+     "id": "ADC-2107",
+     "kind": 1,
+     "name": "NEXORA DISPLAY SOLUTIONS LLP",
+     "reg": "2026-09-15",
+     "status": "Active",
+     "state": "Gujarat",
+     "cls": "Trading",
+     "paid": null,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.769
+    }
+   ],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "amber",
+     "code": "not_found",
+     "text": "Not on the company or LLP register — proprietorships and partnership firms are not on it; check GST or Shops & Establishments registration.",
+     "source": "Closest register names: NEXORA SOLUTIONS LLP (ACY-9130); NEXORA AI SOLUTIONS LLP (ACT-5160); NEXORA DISPLAY SOLUTIONS LLP (ADC-2107). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "check",
+   "ms": 0
+  },
+  {
+   "id": "S09",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 42
+     },
+     {
+      "field": "employer",
+      "start": 174,
+      "end": 216
+     },
+     {
+      "field": "designation",
+      "start": 220,
+      "end": 236
+     },
+     {
+      "field": "start",
+      "start": 242,
+      "end": 253
+     },
+     {
+      "field": "end",
+      "start": 257,
+      "end": 273
+     },
+     {
+      "field": "employer",
+      "start": 367,
+      "end": 409
+     },
+     {
+      "field": "signatory",
+      "start": 411,
+      "end": 429
+     }
+    ],
+    "via": "rules",
+    "employer": "Brightvane Talentsphere Services Pvt. Ltd.",
+    "start": {
+     "iso": "2017-07-03",
+     "latest": "2017-07-03",
+     "precision": "day",
+     "text": "3 July 2017"
+    },
+    "end": {
+     "iso": "2021-02-26",
+     "latest": "2021-02-26",
+     "precision": "day",
+     "text": "26 February 2021"
+    },
+    "designation": "Business Analyst",
+    "signatory": "Sample Signer Nine"
+   },
+   "cinInfo": null,
+   "match": null,
+   "cinCompany": null,
+   "candidates": [
+    {
+     "id": "U62020AP2026PTC127308",
+     "kind": 0,
+     "name": "BRIGHTSCALE GLOBAL SERVICES PRIVATE LIMITED",
+     "reg": "2026-07-29",
+     "status": "Active",
+     "state": "Andhra Pradesh",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.728
+    },
+    {
+     "id": "U41002BR2024PTC069491",
+     "kind": 0,
+     "name": "BRIGHTLANE ENTERPRISES PRIVATE LIMITED",
+     "reg": "2024-05-22",
+     "status": "Active",
+     "state": "Bihar",
+     "cls": "Construction",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.631
+    },
+    {
+     "id": "U82910BR2025PTC078886",
+     "kind": 0,
+     "name": "BRIGHTANCHOR SERVICES PRIVATE LIMITED",
+     "reg": "2025-09-11",
+     "status": "Active",
+     "state": "Bihar",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.617
+    }
+   ],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "amber",
+     "code": "not_found",
+     "text": "Not on the company or LLP register — proprietorships and partnership firms are not on it; check GST or Shops & Establishments registration.",
+     "source": "Closest register names: BRIGHTSCALE GLOBAL SERVICES PRIVATE LIMITED (U62020AP2026PTC127308); BRIGHTLANE ENTERPRISES PRIVATE LIMITED (U41002BR2024PTC069491); BRIGHTANCHOR SERVICES PRIVATE LIMITED (U82910BR2025PTC078886). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "check",
+   "ms": 0
+  },
+  {
+   "id": "S10",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 30
+     },
+     {
+      "field": "employer",
+      "start": 154,
+      "end": 184
+     },
+     {
+      "field": "designation",
+      "start": 188,
+      "end": 200
+     },
+     {
+      "field": "start",
+      "start": 206,
+      "end": 216
+     },
+     {
+      "field": "end",
+      "start": 222,
+      "end": 232
+     },
+     {
+      "field": "employer",
+      "start": 328,
+      "end": 358
+     },
+     {
+      "field": "signatory",
+      "start": 360,
+      "end": 377
+     }
+    ],
+    "via": "rules",
+    "employer": "Veltrix Infoserve Technologies",
+    "start": {
+     "iso": "2020-01-06",
+     "latest": "2020-01-06",
+     "precision": "day",
+     "text": "06-01-2020"
+    },
+    "end": {
+     "iso": "2023-04-30",
+     "latest": "2023-04-30",
+     "precision": "day",
+     "text": "30-04-2023"
+    },
+    "designation": "Data Analyst",
+    "signatory": "Sample Signer Ten"
+   },
+   "cinInfo": null,
+   "match": null,
+   "cinCompany": null,
+   "candidates": [
+    {
+     "id": "U82990MH2025PTC448884",
+     "kind": 0,
+     "name": "VELTRIX INFOSERVE PRIVATE LIMITED",
+     "reg": "2025-05-21",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.857
+    },
+    {
+     "id": "U62090MP2025PTC077934",
+     "kind": 0,
+     "name": "VELTRIX TECHNOLOGIES PRIVATE LIMITED",
+     "reg": "2025-07-25",
+     "status": "Active",
+     "state": "Madhya Pradesh",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.836
+    },
+    {
+     "id": "U72900DL2011PTC219610",
+     "kind": 0,
+     "name": "INFOSERVE SOFTWARE TECHNOLOGIES PRIVATE LIMITED",
+     "reg": "2011-05-23",
+     "status": "Strike Off",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 500000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.711
+    }
+   ],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "amber",
+     "code": "not_found",
+     "text": "Not on the company or LLP register — proprietorships and partnership firms are not on it; check GST or Shops & Establishments registration.",
+     "source": "Closest register names: VELTRIX INFOSERVE PRIVATE LIMITED (U82990MH2025PTC448884); VELTRIX TECHNOLOGIES PRIVATE LIMITED (U62090MP2025PTC077934); INFOSERVE SOFTWARE TECHNOLOGIES PRIVATE LIMITED (U72900DL2011PTC219610). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "check",
+   "ms": 0
+  },
+  {
+   "id": "S13",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 35
+     },
+     {
+      "field": "cin",
+      "start": 82,
+      "end": 103
+     },
+     {
+      "field": "employer",
+      "start": 214,
+      "end": 249
+     },
+     {
+      "field": "designation",
+      "start": 253,
+      "end": 265
+     },
+     {
+      "field": "start",
+      "start": 271,
+      "end": 282
+     },
+     {
+      "field": "end",
+      "start": 286,
+      "end": 302
+     },
+     {
+      "field": "employer",
+      "start": 392,
+      "end": 427
+     },
+     {
+      "field": "signatory",
+      "start": 429,
+      "end": 446
+     }
+    ],
+    "via": "rules",
+    "cin": "U34102AP2005PTC047854",
+    "cinKind": "CIN",
+    "employer": "Durafast Automotive Private Limited",
+    "start": {
+     "iso": "2008-06-02",
+     "latest": "2008-06-02",
+     "precision": "day",
+     "text": "2 June 2008"
+    },
+    "end": {
+     "iso": "2011-11-30",
+     "latest": "2011-11-30",
+     "precision": "day",
+     "text": "30 November 2011"
+    },
+    "designation": "Data Analyst",
+    "signatory": "Sample Signer One"
+   },
+   "cinInfo": {
+    "cin": "U34102AP2005PTC047854",
+    "listed": false,
+    "nic": "34102",
+    "stateCode": "AP",
+    "state": "Andhra Pradesh",
+    "year": 2005,
+    "type": "PTC",
+    "typeLabel": "Private company",
+    "number": "047854"
+   },
+   "match": {
+    "id": "U34102AP2005PTC047854",
+    "kind": 0,
+    "name": "DURAFAST AUTOMOTIVE PRIVATE LIMITED",
+    "reg": "2005-10-21",
+    "status": "Strike Off",
+    "state": "Andhra Pradesh",
+    "cls": "Manufacturing (Machinery and Equipments)",
+    "paid": 87220980,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U45202PB1975PTC003608",
+     "kind": 0,
+     "name": "DURAFAST PVT LTD",
+     "reg": "1975-12-22",
+     "status": "Strike Off",
+     "state": "Punjab",
+     "cls": "Construction",
+     "paid": 16000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "amber",
+     "code": "status",
+     "text": "Status today: Strike Off — removed from the register by the Registrar (Companies Act 2013 s.248); it no longer exists.",
+     "source": "MCA register row U34102AP2005PTC047854: DURAFAST AUTOMOTIVE PRIVATE LIMITED, registered 2005-10-21, Strike Off. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    }
+   ],
+   "verdict": "check",
+   "ms": 0
+  },
+  {
+   "id": "S14",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 26
+     },
+     {
+      "field": "cin",
+      "start": 73,
+      "end": 94
+     },
+     {
+      "field": "employer",
+      "start": 196,
+      "end": 222
+     },
+     {
+      "field": "designation",
+      "start": 226,
+      "end": 241
+     },
+     {
+      "field": "start",
+      "start": 247,
+      "end": 264
+     },
+     {
+      "field": "end",
+      "start": 270,
+      "end": 283
+     },
+     {
+      "field": "employer",
+      "start": 378,
+      "end": 404
+     },
+     {
+      "field": "signatory",
+      "start": 406,
+      "end": 423
+     }
+    ],
+    "via": "rules",
+    "cin": "U45400AP2007PLC053922",
+    "cinKind": "CIN",
+    "employer": "Vaibhav Sky Scapes Limited",
+    "start": {
+     "iso": "2009-01-19",
+     "latest": "2009-01-19",
+     "precision": "day",
+     "text": "19th January 2009"
+    },
+    "end": {
+     "iso": "2012-05-31",
+     "latest": "2012-05-31",
+     "precision": "day",
+     "text": "31st May 2012"
+    },
+    "designation": "Quality Analyst",
+    "signatory": "Sample Signer Two"
+   },
+   "cinInfo": {
+    "cin": "U45400AP2007PLC053922",
+    "listed": false,
+    "nic": "45400",
+    "stateCode": "AP",
+    "state": "Andhra Pradesh",
+    "year": 2007,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "053922"
+   },
+   "match": {
+    "id": "U45400AP2007PLC053922",
+    "kind": 0,
+    "name": "VAIBHAV SKY SCAPES LIMITED",
+    "reg": "2007-05-10",
+    "status": "Strike Off",
+    "state": "Andhra Pradesh",
+    "cls": "Construction",
+    "paid": 83000000,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [],
+   "flags": [
+    {
+     "level": "amber",
+     "code": "status",
+     "text": "Status today: Strike Off — removed from the register by the Registrar (Companies Act 2013 s.248); it no longer exists.",
+     "source": "MCA register row U45400AP2007PLC053922: VAIBHAV SKY SCAPES LIMITED, registered 2007-05-10, Strike Off. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    }
+   ],
+   "verdict": "check",
+   "ms": 0
+  },
+  {
+   "id": "S15",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 37
+     },
+     {
+      "field": "cin",
+      "start": 84,
+      "end": 105
+     },
+     {
+      "field": "designation",
+      "start": 188,
+      "end": 200
+     },
+     {
+      "field": "start",
+      "start": 218,
+      "end": 229
+     },
+     {
+      "field": "end",
+      "start": 249,
+      "end": 260
+     },
+     {
+      "field": "employer",
+      "start": 301,
+      "end": 339
+     },
+     {
+      "field": "employer",
+      "start": 404,
+      "end": 441
+     }
+    ],
+    "via": "rules",
+    "cin": "U62011AP2024PTC113629",
+    "cinKind": "CIN",
+    "employer": "Kintsugi Technologies Private Limited.",
+    "start": {
+     "iso": "2024-04-01",
+     "latest": "2024-04-01",
+     "precision": "day",
+     "text": "01-Apr-2024"
+    },
+    "end": {
+     "iso": "2025-09-30",
+     "latest": "2025-09-30",
+     "precision": "day",
+     "text": "30-Sep-2025"
+    },
+    "designation": "HR Executive"
+   },
+   "cinInfo": {
+    "cin": "U62011AP2024PTC113629",
+    "listed": false,
+    "nic": "62011",
+    "stateCode": "AP",
+    "state": "Andhra Pradesh",
+    "year": 2024,
+    "type": "PTC",
+    "typeLabel": "Private company",
+    "number": "113629"
+   },
+   "match": {
+    "id": "U62011AP2024PTC113629",
+    "kind": 0,
+    "name": "KINTSUGI TECHNOLOGIES PRIVATE LIMITED",
+    "reg": "2024-01-22",
+    "status": "Active",
+    "state": "Andhra Pradesh",
+    "cls": "Business Services",
+    "paid": 20000,
+    "cluster": 17,
+    "addr": "GSR & KKR Educational Soc,iety, Vatticherukuru (M),Guntur,Guntur,Andhra Pradesh,522017-India",
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U72900PN2017PTC171758",
+     "kind": 0,
+     "name": "KINTSUGI DIGITAL SOLUTIONS PRIVATE LIMITED",
+     "reg": "2017-08-01",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72900DL2018PTC336543",
+     "kind": 0,
+     "name": "KINTSUGI INNOVATION LABS PRIVATE LIMITED",
+     "reg": "2018-07-13",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U21004HR2020PTC084507",
+     "kind": 0,
+     "name": "KINTSUGI WHIDE PRIVATE LIMITED",
+     "reg": "2020-01-01",
+     "status": "Active",
+     "state": "Haryana",
+     "cls": "Manufacturing (Metals and Chemicals, and products thereof)",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74140KA2020OPC133778",
+     "kind": 0,
+     "name": "KINTSUGI CONSULTING (OPC) PRIVATE LIMITED",
+     "reg": "2020-04-16",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 20000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U28999DL2020PTC367583",
+     "kind": 0,
+     "name": "KINTSUGI MANUFACTURING PRIVATE LIMITED",
+     "reg": "2020-08-06",
+     "status": "Strike Off",
+     "state": "Delhi",
+     "cls": "Manufacturing (Metals and Chemicals, and products thereof)",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U80902MP2022PTC062855",
+     "kind": 0,
+     "name": "KINTSUGI BUSINESS LABS PRIVATE LIMITED",
+     "reg": "2022-09-26",
+     "status": "Active",
+     "state": "Madhya Pradesh",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U73200GJ2023PTC142856",
+     "kind": 0,
+     "name": "KINTSUGI MEDIA PRIVATE LIMITED",
+     "reg": "2023-07-11",
+     "status": "Active",
+     "state": "Gujarat",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "ACD-0461",
+     "kind": 1,
+     "name": "KINTSUGI FOODS LLP",
+     "reg": "2023-09-15",
+     "status": "Strike Off",
+     "state": "Uttar Pradesh",
+     "cls": "Transport, storage and Communications",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U33190HR2024PTC121091",
+     "kind": 0,
+     "name": "KINTSUGI INDUSTRIAL SERVICES INDIA PRIVATE LIMITED",
+     "reg": "2024-04-27",
+     "status": "Strike Off",
+     "state": "Haryana",
+     "cls": "Manufacturing (Machinery and Equipments)",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U47912HR2024PTC121352",
+     "kind": 0,
+     "name": "KINTSUGI WELLNESS & BEAUTY COLLECTIVE PRIVATE LIMITED",
+     "reg": "2024-05-07",
+     "status": "Active",
+     "state": "Haryana",
+     "cls": "Trading",
+     "paid": 10000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "ACI-6376",
+     "kind": 1,
+     "name": "KINTSUGI VILLAGE LLP",
+     "reg": "2024-07-29",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "ACJ-2182",
+     "kind": 1,
+     "name": "KINTSUGI WORKSPACE LLP",
+     "reg": "2024-08-30",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Real Estate and Renting",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "amber",
+     "code": "cluster",
+     "text": "17 companies registered at this address.",
+     "source": "MCA register: registered office of U62011AP2024PTC113629, GSR & KKR Educational Soc,iety, Vatticherukuru (M),Guntur,Guntur,Andhra Pradesh,522017-India. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    }
+   ],
+   "verdict": "check",
+   "ms": 0
+  },
+  {
+   "id": "S16",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 33
+     },
+     {
+      "field": "employer",
+      "start": 205,
+      "end": 238
+     },
+     {
+      "field": "start",
+      "start": 314,
+      "end": 324
+     },
+     {
+      "field": "end",
+      "start": 328,
+      "end": 338
+     },
+     {
+      "field": "employer",
+      "start": 416,
+      "end": 449
+     },
+     {
+      "field": "signatory",
+      "start": 451,
+      "end": 469
+     }
+    ],
+    "via": "rules",
+    "employer": "Flipkart Internet Private Limited",
+    "start": {
+     "iso": "2010-06-01",
+     "latest": "2010-06-01",
+     "precision": "day",
+     "text": "01/06/2010"
+    },
+    "end": {
+     "iso": "2015-03-31",
+     "latest": "2015-03-31",
+     "precision": "day",
+     "text": "31/03/2015"
+    },
+    "signatory": "Sample Signer Four"
+   },
+   "cinInfo": null,
+   "match": {
+    "id": "U51109KA2012PTC066107",
+    "kind": 0,
+    "name": "FLIPKART INTERNET PRIVATE LIMITED",
+    "reg": "2012-10-01",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Trading",
+    "paid": 4574930083,
+    "cluster": 9,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U72200KA2008PTC048012",
+     "kind": 0,
+     "name": "FLIPKART ONLINE SERVICES PRIVATE LIMITED",
+     "reg": "2008-10-14",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 527027400,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72900DL2010PTC210181",
+     "kind": 0,
+     "name": "FLIPKART DIGITAL MEDIA PRIVATE LIMITED",
+     "reg": "2010-11-03",
+     "status": "Amalgamated",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 64701150,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74999WB2011PTC165465",
+     "kind": 0,
+     "name": "FLIPKART HEALTH PRIVATE LIMITED",
+     "reg": "2011-07-27",
+     "status": "Active",
+     "state": "West Bengal",
+     "cls": "Business Services",
+     "paid": 8477170,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U51909KA2011PTC060489",
+     "kind": 0,
+     "name": "FLIPKART INDIA PRIVATE LIMITED",
+     "reg": "2011-09-19",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Trading",
+     "paid": 14621818,
+     "cluster": 9,
+     "addr": null
+    },
+    {
+     "id": "U74900KA2011PTC061609",
+     "kind": 0,
+     "name": "FLIPKART LOGISTICS PRIVATE LIMITED",
+     "reg": "2011-12-13",
+     "status": "Amalgamated",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 413435,
+     "cluster": 9,
+     "addr": null
+    },
+    {
+     "id": "U72900KA2013PTC068427",
+     "kind": 0,
+     "name": "FLIPKART DIGITAL SERVICES PRIVATE LIMITED",
+     "reg": "2013-04-04",
+     "status": "Strike Off",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74110KA2015FTC111824",
+     "kind": 0,
+     "name": "FLIPKART ADVANZ PRIVATE LIMITED",
+     "reg": "2015-06-20",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 2291428570,
+     "cluster": 9,
+     "addr": null
+    },
+    {
+     "id": "U52100KA2019FTC128476",
+     "kind": 0,
+     "name": "FLIPKART FARMERMART PRIVATE LIMITED",
+     "reg": "2019-10-04",
+     "status": "Dissolved under section 59(8)",
+     "state": "Karnataka",
+     "cls": "Trading",
+     "paid": 3600000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U85300KA2021NPL149875",
+     "kind": 0,
+     "name": "FLIPKART FOUNDATION",
+     "reg": "2021-07-23",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Community, personal and Social Services",
+     "paid": 1000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U65990KA2021FTC151031",
+     "kind": 0,
+     "name": "FLIPKART FINANCE PRIVATE LIMITED",
+     "reg": "2021-08-25",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 272261050,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U66220KA2025PTC210537",
+     "kind": 0,
+     "name": "FLIPKART INSURANCE SOLUTIONS PRIVATE LIMITED",
+     "reg": "2025-11-06",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Finance",
+     "paid": 20000000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [
+    {
+     "level": "amber",
+     "code": "group_restructure",
+     "text": "A group company of the same name existed since 2008 — the employer may have restructured; ask which entity issued payroll.",
+     "source": "MCA register row U51109KA2012PTC066107: FLIPKART INTERNET PRIVATE LIMITED, registered 2012-10-01, Active. Group company: MCA register row U72200KA2008PTC048012: FLIPKART ONLINE SERVICES PRIVATE LIMITED, registered 2008-10-14, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+    },
+    {
+     "level": "amber",
+     "code": "no_cin",
+     "text": "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.",
+     "source": "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters"
+    }
+   ],
+   "verdict": "check",
+   "ms": 0
+  },
+  {
+   "id": "S17",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 15
+     },
+     {
+      "field": "cin",
+      "start": 57,
+      "end": 78
+     },
+     {
+      "field": "employer",
+      "start": 184,
+      "end": 199
+     },
+     {
+      "field": "designation",
+      "start": 203,
+      "end": 218
+     },
+     {
+      "field": "start",
+      "start": 224,
+      "end": 235
+     },
+     {
+      "field": "end",
+      "start": 239,
+      "end": 250
+     },
+     {
+      "field": "employer",
+      "start": 340,
+      "end": 355
+     },
+     {
+      "field": "signatory",
+      "start": 357,
+      "end": 375
+     }
+    ],
+    "via": "rules",
+    "cin": "L85110KA1981PLC013115",
+    "cinKind": "CIN",
+    "employer": "Infosys Limited",
+    "start": {
+     "iso": "2010-07-12",
+     "latest": "2010-07-12",
+     "precision": "day",
+     "text": "12-Jul-2010"
+    },
+    "end": {
+     "iso": "2014-11-30",
+     "latest": "2014-11-30",
+     "precision": "day",
+     "text": "30-Nov-2014"
+    },
+    "designation": "Sales Executive",
+    "signatory": "Sample Signer Five"
+   },
+   "cinInfo": {
+    "cin": "L85110KA1981PLC013115",
+    "listed": true,
+    "nic": "85110",
+    "stateCode": "KA",
+    "state": "Karnataka",
+    "year": 1981,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "013115"
+   },
+   "match": {
+    "id": "L85110KA1981PLC013115",
+    "kind": 0,
+    "name": "INFOSYS LIMITED",
+    "reg": "1981-07-02",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Community, personal and Social Services",
+    "paid": 20291460780,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U74140PN1981PTC024733",
+     "kind": 0,
+     "name": "INFOSYS CONSULTANTS PVT LTD",
+     "reg": "1981-07-02",
+     "status": "Strike Off",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": 0,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U99999MH1981PTC024733",
+     "kind": 0,
+     "name": "INFOSYS CONSULTANTS PVT LTD",
+     "reg": "1981-07-02",
+     "status": "Under process of striking off",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 0,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74999DL1989PTC037382",
+     "kind": 0,
+     "name": "INFOSYS COMPUTERS PRIVATE LIMITED",
+     "reg": "1989-08-14",
+     "status": "Strike Off",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 3000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U80902BR1995PTC006700",
+     "kind": 0,
+     "name": "INFOSYS POINT PRIVATE LIMITED",
+     "reg": "1995-09-07",
+     "status": "Under process of striking off",
+     "state": "Bihar",
+     "cls": "Community, personal and Social Services",
+     "paid": 3000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U30007MP1996PLC011376",
+     "kind": 0,
+     "name": "INFOSYS AUTOMATION SYSTEMS LIMITED",
+     "reg": "1996-10-31",
+     "status": "Active",
+     "state": "Madhya Pradesh",
+     "cls": "Manufacturing (Machinery and Equipments)",
+     "paid": 238000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72200KA2002PLC030310",
+     "kind": 0,
+     "name": "INFOSYS BPM LIMITED",
+     "reg": "2002-04-03",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 338280000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72200KA2009PLC050684",
+     "kind": 0,
+     "name": "INFOSYS CONSULTING INDIA LIMITED",
+     "reg": "2009-08-19",
+     "status": "Inactive for e-filing",
+     "state": "Karnataka",
+     "cls": "Business Services",
+     "paid": 10000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U85300KA2021NPL151191",
+     "kind": 0,
+     "name": "INFOSYS GREEN FORUM",
+     "reg": "2021-08-31",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Community, personal and Social Services",
+     "paid": 10000000,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  },
+  {
+   "id": "S18",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 33
+     },
+     {
+      "field": "cin",
+      "start": 77,
+      "end": 98
+     },
+     {
+      "field": "employer",
+      "start": 201,
+      "end": 234
+     },
+     {
+      "field": "designation",
+      "start": 238,
+      "end": 250
+     },
+     {
+      "field": "start",
+      "start": 256,
+      "end": 271
+     },
+     {
+      "field": "end",
+      "start": 277,
+      "end": 295
+     },
+     {
+      "field": "employer",
+      "start": 394,
+      "end": 427
+     },
+     {
+      "field": "signatory",
+      "start": 429,
+      "end": 446
+     }
+    ],
+    "via": "rules",
+    "cin": "L22210MH1995PLC084781",
+    "cinKind": "CIN",
+    "employer": "Tata Consultancy Services Limited",
+    "start": {
+     "iso": "2012-08-06",
+     "latest": "2012-08-06",
+     "precision": "day",
+     "text": "6th August 2012"
+    },
+    "end": {
+     "iso": "2018-02-28",
+     "latest": "2018-02-28",
+     "precision": "day",
+     "text": "28th February 2018"
+    },
+    "designation": "Data Analyst",
+    "signatory": "Sample Signer Six"
+   },
+   "cinInfo": {
+    "cin": "L22210MH1995PLC084781",
+    "listed": true,
+    "nic": "22210",
+    "stateCode": "MH",
+    "state": "Maharashtra",
+    "year": 1995,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "084781"
+   },
+   "match": {
+    "id": "L22210MH1995PLC084781",
+    "kind": 0,
+    "name": "TATA CONSULTANCY SERVICES LIMITED",
+    "reg": "1995-01-19",
+    "status": "Active",
+    "state": "Maharashtra",
+    "cls": "Manufacturing (Paper and Paper products, Publishing, printingand reproduction of recorded media)",
+    "paid": 3618087518,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  },
+  {
+   "id": "S19",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 13
+     },
+     {
+      "field": "cin",
+      "start": 55,
+      "end": 76
+     },
+     {
+      "field": "designation",
+      "start": 158,
+      "end": 175
+     },
+     {
+      "field": "start",
+      "start": 193,
+      "end": 203
+     },
+     {
+      "field": "end",
+      "start": 223,
+      "end": 233
+     },
+     {
+      "field": "employer",
+      "start": 274,
+      "end": 288
+     },
+     {
+      "field": "employer",
+      "start": 353,
+      "end": 366
+     },
+     {
+      "field": "signatory",
+      "start": 368,
+      "end": 387
+     }
+    ],
+    "via": "rules",
+    "cin": "L32102KA1945PLC020800",
+    "cinKind": "CIN",
+    "employer": "Wipro Limited.",
+    "start": {
+     "iso": "2014-01-20",
+     "latest": "2014-01-20",
+     "precision": "day",
+     "text": "20.01.2014"
+    },
+    "end": {
+     "iso": "2016-06-30",
+     "latest": "2016-06-30",
+     "precision": "day",
+     "text": "30.06.2016"
+    },
+    "designation": "Process Associate",
+    "signatory": "Sample Signer Seven"
+   },
+   "cinInfo": {
+    "cin": "L32102KA1945PLC020800",
+    "listed": true,
+    "nic": "32102",
+    "stateCode": "KA",
+    "state": "Karnataka",
+    "year": 1945,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "020800"
+   },
+   "match": {
+    "id": "L32102KA1945PLC020800",
+    "kind": 0,
+    "name": "WIPRO LIMITED",
+    "reg": "1945-12-29",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Manufacturing (Machinery and Equipments)",
+    "paid": 19811505230,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U99999MH1945PTC004713",
+     "kind": 0,
+     "name": "WIPRO LTD",
+     "reg": "1945-12-29",
+     "status": "Inactive for e-filing",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 0,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  },
+  {
+   "id": "S20",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 40
+     },
+     {
+      "field": "cin",
+      "start": 82,
+      "end": 103
+     },
+     {
+      "field": "employer",
+      "start": 239,
+      "end": 279
+     },
+     {
+      "field": "start",
+      "start": 355,
+      "end": 365
+     },
+     {
+      "field": "end",
+      "start": 369,
+      "end": 379
+     },
+     {
+      "field": "employer",
+      "start": 459,
+      "end": 499
+     },
+     {
+      "field": "signatory",
+      "start": 501,
+      "end": 520
+     }
+    ],
+    "via": "rules",
+    "cin": "U72200KA2015PTC082063",
+    "cinKind": "CIN",
+    "employer": "Sorting Hat Technologies Private Limited",
+    "start": {
+     "iso": "2016-02-29",
+     "latest": "2016-02-29",
+     "precision": "day",
+     "text": "29/02/2016"
+    },
+    "end": {
+     "iso": "2021-07-16",
+     "latest": "2021-07-16",
+     "precision": "day",
+     "text": "16/07/2021"
+    },
+    "signatory": "Sample Signer Eight"
+   },
+   "cinInfo": {
+    "cin": "U72200KA2015PTC082063",
+    "listed": false,
+    "nic": "72200",
+    "stateCode": "KA",
+    "state": "Karnataka",
+    "year": 2015,
+    "type": "PTC",
+    "typeLabel": "Private company",
+    "number": "082063"
+   },
+   "match": {
+    "id": "U72200KA2015PTC082063",
+    "kind": 0,
+    "name": "SORTING HAT TECHNOLOGIES PRIVATE LIMITED",
+    "reg": "2015-08-06",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Business Services",
+    "paid": 270612912,
+    "cluster": 7,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U93090RJ2017PTC059354",
+     "kind": 0,
+     "name": "SORTING HAT MEDIA NETWORKS PRIVATE LIMITED",
+     "reg": "2017-10-25",
+     "status": "Strike Off",
+     "state": "Rajasthan",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74999HR2020PTC084978",
+     "kind": 0,
+     "name": "SORTING TAX ADVISORY SERVICES PRIVATE LIMITED",
+     "reg": "2020-01-27",
+     "status": "Active",
+     "state": "Haryana",
+     "cls": "Business Services",
+     "paid": 10000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U74999MH2021PTC359703",
+     "kind": 0,
+     "name": "SORTING HUB PRIVATE LIMITED",
+     "reg": "2021-04-29",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U37100PN2021PTC207285",
+     "kind": 0,
+     "name": "SORTING SWANS ECOSOCIAL PRIVATE LIMITED",
+     "reg": "2021-12-30",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Manufacturing (Others)",
+     "paid": 500000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U85500KA2022PTC161167",
+     "kind": 0,
+     "name": "SORTING HAT SOLUTIONS PRIVATE LIMITED",
+     "reg": "2022-05-12",
+     "status": "Active",
+     "state": "Karnataka",
+     "cls": "Community, personal and Social Services",
+     "paid": 5859990,
+     "cluster": 7,
+     "addr": null
+    },
+    {
+     "id": "ABC-6982",
+     "kind": 1,
+     "name": "SORTING NETWORK SYSTEMS LLP",
+     "reg": "2022-10-10",
+     "status": "Active",
+     "state": "Uttar Pradesh",
+     "cls": "Business Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U85499DL2023PTC413962",
+     "kind": 0,
+     "name": "SORTING CODE HELP TECHNOLOGIES PRIVATE LIMITED",
+     "reg": "2023-05-11",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "ACZ-3113",
+     "kind": 1,
+     "name": "THE SORTING COLLECTIVE LLP",
+     "reg": "2026-06-19",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  },
+  {
+   "id": "S21",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 27
+     },
+     {
+      "field": "cin",
+      "start": 65,
+      "end": 86
+     },
+     {
+      "field": "employer",
+      "start": 193,
+      "end": 220
+     },
+     {
+      "field": "designation",
+      "start": 224,
+      "end": 244
+     },
+     {
+      "field": "start",
+      "start": 250,
+      "end": 261
+     },
+     {
+      "field": "end",
+      "start": 265,
+      "end": 277
+     },
+     {
+      "field": "employer",
+      "start": 367,
+      "end": 394
+     },
+     {
+      "field": "signatory",
+      "start": 396,
+      "end": 414
+     }
+    ],
+    "via": "rules",
+    "cin": "U65999DL2016PLC304713",
+    "cinKind": "CIN",
+    "employer": "Paytm Payments Bank Limited",
+    "start": {
+     "iso": "2018-04-02",
+     "latest": "2018-04-02",
+     "precision": "day",
+     "text": "Apr 2, 2018"
+    },
+    "end": {
+     "iso": "2023-01-31",
+     "latest": "2023-01-31",
+     "precision": "day",
+     "text": "Jan 31, 2023"
+    },
+    "designation": "Operations Executive",
+    "signatory": "Sample Signer Nine"
+   },
+   "cinInfo": {
+    "cin": "U65999DL2016PLC304713",
+    "listed": false,
+    "nic": "65999",
+    "stateCode": "DL",
+    "state": "Delhi",
+    "year": 2016,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "304713"
+   },
+   "match": {
+    "id": "U65999DL2016PLC304713",
+    "kind": 0,
+    "name": "PAYTM PAYMENTS BANK LIMITED",
+    "reg": "2016-08-22",
+    "status": "Active",
+    "state": "Delhi",
+    "cls": "Finance",
+    "paid": 4000000000,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U64200DL2009PTC196036",
+     "kind": 0,
+     "name": "PAYTM MOBILE SOLUTIONS PRIVATE LIMITED",
+     "reg": "2009-11-16",
+     "status": "Amalgamated",
+     "state": "Delhi",
+     "cls": "Transport, storage and Communications",
+     "paid": 150100000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "U72200DL2015PTC285987",
+     "kind": 0,
+     "name": "PAYTM INSURETECH PRIVATE LIMITED",
+     "reg": "2015-10-05",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 78920330,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U74110DL2016PTC409595",
+     "kind": 0,
+     "name": "PAYTM SERVICES PRIVATE LIMITED",
+     "reg": "2016-06-28",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 1580000000,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U65999DL2017PLC315115",
+     "kind": 0,
+     "name": "PAYTM FINANCIAL SERVICES LIMITED",
+     "reg": "2017-03-27",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Finance",
+     "paid": 111785400,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U62090DL2017PLC321165",
+     "kind": 0,
+     "name": "PAYTM CLOUD TECHNOLOGIES LIMITED",
+     "reg": "2017-07-25",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 2419526850,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U72900DL2017PLC323936",
+     "kind": 0,
+     "name": "PAYTM MONEY LIMITED",
+     "reg": "2017-09-20",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 6588700000,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U62099DL2018PLC329710",
+     "kind": 0,
+     "name": "PAYTM INTELLIGENCE LIMITED",
+     "reg": "2018-02-21",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Business Services",
+     "paid": 20000000,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U67200DL2018PLC329711",
+     "kind": 0,
+     "name": "PAYTM ASSURE TECH LIMITED",
+     "reg": "2018-02-21",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Finance",
+     "paid": 1000000,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U66000DL2019PTC355671",
+     "kind": 0,
+     "name": "PAYTM INSURANCE BROKING PRIVATE LIMITED",
+     "reg": "2019-09-28",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Insurance",
+     "paid": 750000000,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U65990DL2020PLC371251",
+     "kind": 0,
+     "name": "PAYTM PAYMENTS SERVICES LIMITED",
+     "reg": "2020-10-10",
+     "status": "Active",
+     "state": "Delhi",
+     "cls": "Finance",
+     "paid": 6055555550,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  },
+  {
+   "id": "S22",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 32
+     },
+     {
+      "field": "cin",
+      "start": 76,
+      "end": 97
+     },
+     {
+      "field": "employer",
+      "start": 198,
+      "end": 230
+     },
+     {
+      "field": "designation",
+      "start": 234,
+      "end": 248
+     },
+     {
+      "field": "start",
+      "start": 254,
+      "end": 266
+     },
+     {
+      "field": "employer",
+      "start": 371,
+      "end": 403
+     },
+     {
+      "field": "signatory",
+      "start": 405,
+      "end": 422
+     }
+    ],
+    "via": "rules",
+    "cin": "U80902MH2012PTC258559",
+    "cinKind": "CIN",
+    "employer": "upGrad Education Private Limited",
+    "start": {
+     "iso": "2016-05-16",
+     "latest": "2016-05-16",
+     "precision": "day",
+     "text": "May 16, 2016"
+    },
+    "current": true,
+    "designation": "Senior Analyst",
+    "signatory": "Sample Signer Ten"
+   },
+   "cinInfo": {
+    "cin": "U80902MH2012PTC258559",
+    "listed": false,
+    "nic": "80902",
+    "stateCode": "MH",
+    "state": "Maharashtra",
+    "year": 2012,
+    "type": "PTC",
+    "typeLabel": "Private company",
+    "number": "258559"
+   },
+   "match": {
+    "id": "U80902MH2012PTC258559",
+    "kind": 0,
+    "name": "UPGRAD EDUCATION PRIVATE LIMITED",
+    "reg": "2012-12-11",
+    "status": "Active",
+    "state": "Maharashtra",
+    "cls": "Community, personal and Social Services",
+    "paid": 9875113034.13,
+    "cluster": 6,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [
+    {
+     "id": "U80301MH2011PTC405156",
+     "kind": 0,
+     "name": "UPGRAD LEARNINGS PRIVATE LIMITED",
+     "reg": "2011-01-17",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 574821,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U85500MH2019FTC424952",
+     "kind": 0,
+     "name": "UPGRAD LEARNING SOLUTIONS PRIVATE LIMITED",
+     "reg": "2019-02-28",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 100000,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U80301MH2020PTC339850",
+     "kind": 0,
+     "name": "UPGRAD COLLEGE OF TECHNOLOGY AND MANAGEMENT PRIVATE LIMITED",
+     "reg": "2020-05-20",
+     "status": "Amalgamated",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 161700000,
+     "cluster": 7,
+     "addr": null
+    },
+    {
+     "id": "U80904MH2022NPL380971",
+     "kind": 0,
+     "name": "UPGRAD FOUNDATION",
+     "reg": "2022-04-20",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 1000000,
+     "cluster": 6,
+     "addr": null
+    },
+    {
+     "id": "U85499MH2026PTC470069",
+     "kind": 0,
+     "name": "UPGRAD FUTURE SCHOOLS CONSORTIUM PRIVATE LIMITED",
+     "reg": "2026-04-02",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Community, personal and Social Services",
+     "paid": 1000000,
+     "cluster": 1,
+     "addr": null
+    },
+    {
+     "id": "ACX-7465",
+     "kind": 1,
+     "name": "UPGRAD IT SOLUTIONS LLP",
+     "reg": "2026-04-27",
+     "status": "Active",
+     "state": "Telangana",
+     "cls": "Trading",
+     "paid": null,
+     "cluster": 1,
+     "addr": null
+    }
+   ],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  },
+  {
+   "id": "S23",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 31
+     },
+     {
+      "field": "cin",
+      "start": 75,
+      "end": 96
+     },
+     {
+      "field": "designation",
+      "start": 178,
+      "end": 187
+     },
+     {
+      "field": "start",
+      "start": 205,
+      "end": 215
+     },
+     {
+      "field": "end",
+      "start": 235,
+      "end": 245
+     },
+     {
+      "field": "employer",
+      "start": 286,
+      "end": 318
+     },
+     {
+      "field": "employer",
+      "start": 383,
+      "end": 414
+     },
+     {
+      "field": "signatory",
+      "start": 416,
+      "end": 436
+     }
+    ],
+    "via": "rules",
+    "cin": "L52600MH2012PLC230136",
+    "cinKind": "CIN",
+    "employer": "FSN E-Commerce Ventures Limited.",
+    "start": {
+     "iso": "2015-10-01",
+     "latest": "2015-10-01",
+     "precision": "day",
+     "text": "01.10.2015"
+    },
+    "end": {
+     "iso": "2019-12-31",
+     "latest": "2019-12-31",
+     "precision": "day",
+     "text": "31.12.2019"
+    },
+    "designation": "Team Lead",
+    "signatory": "Sample Signer Eleven"
+   },
+   "cinInfo": {
+    "cin": "L52600MH2012PLC230136",
+    "listed": true,
+    "nic": "52600",
+    "stateCode": "MH",
+    "state": "Maharashtra",
+    "year": 2012,
+    "type": "PLC",
+    "typeLabel": "Public limited company",
+    "number": "230136"
+   },
+   "match": {
+    "id": "L52600MH2012PLC230136",
+    "kind": 0,
+    "name": "FSN E-COMMERCE VENTURES LIMITED",
+    "reg": "2012-04-24",
+    "status": "Active",
+    "state": "Maharashtra",
+    "cls": "Trading",
+    "paid": 2865347823,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  },
+  {
+   "id": "S24",
+   "extracted": {
+    "spans": [
+     {
+      "field": "employer",
+      "start": 0,
+      "end": 26
+     },
+     {
+      "field": "cin",
+      "start": 68,
+      "end": 89
+     },
+     {
+      "field": "employer",
+      "start": 226,
+      "end": 252
+     },
+     {
+      "field": "start",
+      "start": 328,
+      "end": 339
+     },
+     {
+      "field": "end",
+      "start": 343,
+      "end": 354
+     },
+     {
+      "field": "employer",
+      "start": 433,
+      "end": 459
+     },
+     {
+      "field": "signatory",
+      "start": 461,
+      "end": 481
+     }
+    ],
+    "via": "rules",
+    "cin": "U72900KA2010PTC086596",
+    "cinKind": "CIN",
+    "employer": "ANI Technologies Pvt. Ltd.",
+    "start": {
+     "iso": "2013-09-09",
+     "latest": "2013-09-09",
+     "precision": "day",
+     "text": "09-Sep-2013"
+    },
+    "end": {
+     "iso": "2017-08-25",
+     "latest": "2017-08-25",
+     "precision": "day",
+     "text": "25-Aug-2017"
+    },
+    "signatory": "Sample Signer Twelve"
+   },
+   "cinInfo": {
+    "cin": "U72900KA2010PTC086596",
+    "listed": false,
+    "nic": "72900",
+    "stateCode": "KA",
+    "state": "Karnataka",
+    "year": 2010,
+    "type": "PTC",
+    "typeLabel": "Private company",
+    "number": "086596"
+   },
+   "match": {
+    "id": "U72900KA2010PTC086596",
+    "kind": 0,
+    "name": "ANI TECHNOLOGIES PRIVATE LIMITED",
+    "reg": "2010-12-03",
+    "status": "Active",
+    "state": "Karnataka",
+    "cls": "Business Services",
+    "paid": 58393027940,
+    "cluster": 1,
+    "addr": null,
+    "score": 1
+   },
+   "cinCompany": null,
+   "candidates": [],
+   "siblings": [],
+   "flags": [],
+   "verdict": "clear",
+   "ms": 0
+  }
+ ]
+}
