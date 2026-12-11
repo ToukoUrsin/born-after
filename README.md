@@ -53,14 +53,14 @@ Three held-out fakes come from one Noida racket that ran fake airline-job websit
 
 Why: this set is mostly job-seeker scams (fake placement agencies, call centres, immigration firms) and loan frauds rather than experience-letter mills, and 23 of the 40 names are real entries on the register: shell companies the rackets actually incorporated (Akreeta Infra, Xevax Pharma, CamelQ Software, Moleque Infotech) or unrelated firms with the same name. A register can only say such a company exists; the date can still catch it when a letter claims a start before incorporation, but the test used the report date, the latest start a letter could claim. 35 of the 100 careers are at employers that are not companies (SBI and other banks set up by an Act, RBI, ISRO, All India Radio, Indian Railways, BCCI, a foreign bank's branch, marked before the run); the register cannot list them, so 32 of them got "not on the register" (amber). Both runs are reported; neither was re-run.
 
-All cases (the first 17 fakes and 62 tenures were seen while building):
+All 77 fakes and 221 tenures, current method (the first 17 fakes and 62 tenures were seen while building; the held-out ones were seen after their run):
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **73%** (95% CI 57%–86%) | 26% (18%–34%); employees 23% |
-| Born-After, red only | 14% (5%–24%) | 13% (7%–20%); employees 11% |
-| Plain language model, "is this claim likely false?" | 0% | 39% |
-| Plain language model, "should HR verify this by hand?" | 100% | 64% |
+| Born-After, any register flag | **57%** (95% CI 47%–68%) | 35% (29%–42%); employees 38% |
+| Born-After, red only | 12% (5%–20%) | 10% (6%–14%); employees 7% |
+| Plain language model, "is this claim likely false?" | 0% | 28% |
+| Plain language model, "should HR verify this by hand?" | 99% | 51% |
 
 Red alone is not a detector: most fakes give no legal form, so "not on the register" stays amber, and red fires mostly on founders' months before incorporation (flagged by design) and on employers older than their current entity. Use red to order the hand checks, and amber as "ask for the CIN".
 
