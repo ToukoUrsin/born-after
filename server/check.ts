@@ -54,6 +54,16 @@ export function isGroupPeer(match: Company, s: Company): boolean {
   return s.state === match.state || (s.paid ?? 0) >= 1e8;
 }
 
+/** Entities that often continue an older body under a new registration: the register date is not the employer's birth. */
+function conversionNote(m: Hit, by: CheckResult["matchedBy"]): string | null {
+  const own = m.kind === 0 ? m.id.slice(12, 15) : "";
+  if (own === "GOI" || own === "SGC")
+    return "It is a government company: many were formed from an older statutory body or department (ONGC in 1993, BSNL in 2000) — ask for the earlier body's records.";
+  if (m.kind === 1 && by !== "brand")
+    return "Partnership firms could convert into LLPs from 2009 (LLP Act 2008, s.55), so the firm may be older — ask for its firm registration.";
+  return null;
+}
+
 const verdictOf = (flags: Flag[]): Verdict =>
   flags.some((f) => f.level === "red") ? "verify" : flags.some((f) => f.level === "amber") ? "check" : "clear";
 
@@ -130,7 +140,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const isLlp = ex.cinKind === "LLPIN" || match?.kind === 1 || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
   // A typed-in employer has no letter to read a CIN from; only a letter that was read can be missing one.
   if (!ex.cin) {
-    if (ex.via !== "form") flags.push(
+    if (ex.via !== "form" && (ex.employer || cinHit)) flags.push(
       isLlp
         ? { level: "amber", code: "no_cin", text: "No LLPIN on the letter — LLP Act 2008 s.21 requires it on official correspondence.", source: LAW_LLPIN }
         : { level: "amber", code: "no_cin", text: "No CIN on the letter — Companies Act 2013 s.12(3)(c) requires it on business letters.", source: LAW_CIN },
@@ -154,8 +164,11 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   // Group companies (used by the restructure guard)
   const group = match ? groupOf(match) : { brand: "", siblings: [] as Hit[] };
   const others = [...group.siblings, ...sameName.filter((h) => h.rid !== match?.rid && !group.siblings.some((s) => s.rid === h.rid))];
+  // A group is named by what the candidate wrote: when a language model mapped a trade name ("Jupiter") to a legal
+  // entity ("AMICA FINANCIAL ..."), older companies sharing the legal name's first word are not its group.
+  const groupApplies = !(matchedBy === "alias" && ex.alias && group.brand && !normName(ex.alias.asWritten).includes(group.brand));
   const olderSibling =
-    start && match
+    start && match && groupApplies
       ? others
           .filter((s) => s.reg && s.reg <= start.latest && isGroupPeer(match!, s))
           .sort((a, b) => a.reg.localeCompare(b.reg))[0]
@@ -192,7 +205,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "not_found",
-      text: "Not on the company or LLP register — proprietorships and partnership firms are not on it; check GST or Shops & Establishments registration.",
+      text: "Not on the company or LLP register — proprietorships, partnership firms, and banks or bodies set up by an Act of Parliament are not on it; check GST or Shops & Establishments registration, or the body's own records.",
       source: candidates.length
         ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
         : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,
@@ -231,6 +244,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
             code: "group_restructure",
             text: guardText(olderSibling),
             source: `${regRow(match)} Group company: ${regRow(olderSibling)} ${SOURCE_LINE}`,
+          });
+        } else if (conversionNote(match, matchedBy)) {
+          flags.push({
+            level: "amber",
+            code: "born_after",
+            text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. ${conversionNote(match, matchedBy)}`,
+            source: regSource(match),
           });
         } else {
           flags.push({

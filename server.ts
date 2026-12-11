@@ -30,7 +30,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
 const conflict = (r: CheckResult) => r.flags.some((f) => f.code === "born_after" || f.code === "group_restructure");
 const LEGAL_FORM = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i;
 const needsAlias = (r: CheckResult, written: string) =>
-  r.matchedBy === null || r.matchedBy === "brand" || (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && conflict(r));
+  r.matchedBy === null || r.matchedBy === "brand" || (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && (conflict(r) || (!!r.match && r.match.status !== "Active")));
 
 /** Try registered names a language model suggests for a trade name; keep only what the register confirms. */
 async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<CheckResult> {
@@ -44,7 +44,10 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
   // A conflicting match is only replaced by an entity that existed earlier; otherwise the confirmed legal entity wins
   // over a company that merely shares the brand word.
   if (conflict(res) && res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
-  return checkExtracted(id, { ...ex, employer: best.name, alias: { asWritten: ex.employer!, suggested: names } });
+  const next = await checkExtracted(id, { ...ex, employer: best.name, alias: { asWritten: ex.employer!, suggested: names } });
+  // An exact match that is merely no longer active is only swapped for a live alias that does not raise a new conflict.
+  if (res.matchedBy === "exact" && !conflict(res) && conflict(next)) return res;
+  return next;
 }
 
 async function api(req: Request, url: URL): Promise<Response> {
