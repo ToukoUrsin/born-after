@@ -176,7 +176,16 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
 
   // 5b. Not on the register
-  if (ex.employer && !match) {
+  if (ex.employer && !match && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer)) {
+    flags.push({
+      level: "red",
+      code: "not_found",
+      text: "Calls itself a registered company or LLP, but no such name is on the register.",
+      source: candidates.length
+        ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
+        : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,
+    });
+  } else if (ex.employer && !match) {
     flags.push({
       level: "amber",
       code: "not_found",

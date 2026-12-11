@@ -1,0 +1,98 @@
+{
+  "generated": "2026-12-11",
+  "register": {
+    "entities": 3884608,
+    "companies": 3278826,
+    "llps": 605782,
+    "source": "MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+  },
+  "cases": {
+    "fake_employers": 17,
+    "genuine_tenures": 62,
+    "genuine_employees": 17,
+    "genuine_founders": 45,
+    "genuine_hard": 30
+  },
+  "born_after_any_flag": {
+    "caught_fake": {
+      "value": 0.706,
+      "ci95": [
+        0.471,
+        0.882
+      ],
+      "n": 17
+    },
+    "false_alarm": {
+      "value": 0.435,
+      "ci95": [
+        0.306,
+        0.565
+      ],
+      "n": 62
+    },
+    "false_alarm_employees": 0.529,
+    "false_alarm_founders": 0.4
+  },
+  "born_after_red_only": {
+    "caught_fake": {
+      "value": 0.176,
+      "ci95": [
+        0,
+        0.353
+      ],
+      "n": 17
+    },
+    "false_alarm": {
+      "value": 0.29,
+      "ci95": [
+        0.194,
+        0.403
+      ],
+      "n": 62
+    },
+    "false_alarm_employees": 0.353,
+    "false_alarm_founders": 0.267
+  },
+  "plain_llm_strict": {
+    "caught_fake": {
+      "value": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "n": 17
+    },
+    "false_alarm": {
+      "value": 0.548,
+      "ci95": [
+        0.419,
+        0.661
+      ],
+      "n": 62
+    },
+    "false_alarm_employees": 0.294,
+    "false_alarm_founders": 0.644
+  },
+  "plain_llm_cautious": {
+    "caught_fake": {
+      "value": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "n": 17
+    },
+    "false_alarm": {
+      "value": 0.806,
+      "ci95": [
+        0.694,
+        0.903
+      ],
+      "n": 62
+    },
+    "false_alarm_employees": 0.588,
+    "false_alarm_founders": 0.889
+  },
+  "baseline_model": "gpt-6-luna",
+  "note": "Labels come from police, court and news reports (fakes) and public bios (genuine), not from the register. 'Founders' are bios that describe starting the company; their pre-incorporation months are flagged by design."
+}

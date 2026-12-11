@@ -30,5 +30,6 @@ COPY --from=web /app/dist ./dist
 COPY shared ./shared
 COPY server ./server
 COPY server.ts ./
+COPY data-cache ./data-cache
 EXPOSE 8080
 CMD ["bun", "server.ts"]
