@@ -19,6 +19,8 @@ const read = (prefix: string) =>
     .flatMap((f) => readFileSync(path.join(DIR, f), "utf8").trim().split("\n").filter(Boolean).map((l) => ({ ...JSON.parse(l), _file: f })));
 // Collected after the method was frozen (11 Dec 2026 03:44 UTC) and run once without changes: the held-out set.
 const HELD_OUT = new Set(["fake_employers_more.jsonl", "genuine_employees.jsonl"]);
+// A second held-out set, collected by separate agents after the method was frozen at tag freeze-2 (11 Dec 2026) and run once.
+const HELD_OUT_2 = new Set(["fake_employers_ho2.jsonl", "genuine_ho2.jsonl"]);
 
 const seen = new Set<string>();
 const uniq = <T extends { employer: string; start?: string }>(xs: T[]) =>
@@ -27,7 +29,7 @@ const uniq = <T extends { employer: string; start?: string }>(xs: T[]) =>
     return !seen.has(k) && !!seen.add(k);
   });
 // A fake-employer source gives no claimed start: the letter was in use by the article date, so its employment began no later.
-const pos = uniq(read("fake_employers").map((f) => ({ label: 1, employer: f.employer, start: f.claimed_start ?? f.date_published, url: f.url, held_out: HELD_OUT.has(f._file) })));
+const pos = uniq(read("fake_employers").map((f) => ({ label: 1, employer: f.employer, start: f.claimed_start ?? f.date_published, url: f.url, held_out: HELD_OUT.has(f._file), held_out_2: HELD_OUT_2.has(f._file) })));
 const neg = uniq(
   read("genuine_").map((g) => ({
     label: 0,
@@ -35,8 +37,11 @@ const neg = uniq(
     start: g.start,
     url: g.url,
     held_out: HELD_OUT.has(g._file),
+    held_out_2: HELD_OUT_2.has(g._file),
+    not_a_company: !!g.not_a_company,
     hard: !!g.hard_case,
-    founder: /found|started|launched|set up|establish|began|incorporat/i.test(g.quote ?? ""),
+    // The second set was collected as salaried employees only ("employee": true).
+    founder: !g.employee && /found|started|launched|set up|establish|began|incorporat/i.test(g.quote ?? ""),
   })),
 );
 
@@ -95,6 +100,11 @@ for (const c of [...pos, ...neg]) {
 writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 writeFileSync(path.join(DIR, "rows.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
 
+// The second held-out set's first run is saved once and never rewritten: later changes cannot move its numbers.
+const HO2_FILE = path.join(DIR, "held_out_2_first_run.jsonl");
+if (!existsSync(HO2_FILE)) writeFileSync(HO2_FILE, rows.filter((r) => r.held_out_2).map((r) => JSON.stringify(r)).join("\n") + "\n");
+const FIRST_RUN_2 = readFileSync(HO2_FILE, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+
 const P0 = rows.filter((r) => r.label === 1);
 const N0 = rows.filter((r) => r.label === 0);
 const P = P0, N = N0;
@@ -148,6 +158,8 @@ const numbers = {
   plain_llm_cautious: withCi("llm_cautious"),
   // The headline held-out numbers are the first run, saved before any later change to the method.
   held_out: heldOut(FIRST_RUN, "Collected after the method was frozen at commit df3746f (11 Dec 2026) and run once; these rows are that run, saved in eval/held_out_first_run.jsonl."),
+  held_out_2: heldOut(FIRST_RUN_2, "Second held-out set: 40 fake employers and 100 salaried careers collected by separate agents after the method was frozen at tag freeze-2 (11 Dec 2026), run once; rows in eval/held_out_2_first_run.jsonl."),
+  held_out_2_companies_only: heldOut(FIRST_RUN_2.filter((r) => !r.not_a_company), "The same run without the 35 careers at employers that are not companies (SBI and other banks set up by an Act, RBI, ISRO, All India Radio, Indian Railways, BCCI, a foreign bank's branch): the company register cannot list them, marked before the run."),
   held_out_current_method: heldOut(rows.filter((r) => r.held_out), "The same held-out cases checked by the current method, after later fixes (renamed employers, aliases, namesakes). Not a fresh test: the fixes were made after seeing these cases."),
   baseline_model: process.env.OPENAI_MODEL ?? "gpt-6-luna",
   note: "Labels come from police, court and news reports (fakes) and public bios (genuine), not from the register. 'Founders' are bios that describe starting the company; their pre-incorporation months are flagged by design.",

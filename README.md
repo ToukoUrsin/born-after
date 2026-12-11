@@ -41,6 +41,18 @@ The language model rows are OpenAI's gpt-6-luna asked about each employer and st
 
 Three held-out fakes come from one Noida racket that ran fake airline-job websites under the names Bretish, Pragati and Shankh Airways; SHANKH AVIATION PRIVATE LIMITED is a real 2023 company, so that row is a borrowed name rather than an invented one. Most held-out catches are amber (14 of 16): the fakes gave no legal form, so "not on the register" stays a request for the CIN rather than a red. Fixes made after that run (renamed companies) clear one more real tenure, Times Now, and later ones turn red to amber for large companies older than their legal entity (TCS), so the current version flags 16 of 20 fakes (2 red) and 9 of 59 real tenures (2 red; `held_out_current_method` in `numbers.json`); that is not a fresh test, so the table keeps the first run.
 
+**Second held-out run.** Separate agents then collected 40 more fake employers from police and news reports and 100 more salaried careers, after the method was frozen at tag `freeze-2`; the method was run once on them (rows in `eval/held_out_2_first_run.jsonl`). It did much worse:
+
+| Held out 2, first run | Fake employers flagged | Real careers flagged (false alarms) |
+|---|---|---|
+| Born-After, any register flag | **17 of 40** (43%, 95% CI 28%–58%) | 47 of 100; **15 of 65** at companies |
+| Born-After, red only | 4 of 40 | 5 of 100 |
+| Register lookup without the date | 17 of 40 | 40 of 100; 9 of 65 at companies |
+| Plain language model, "is this claim likely false?" | 0 of 40 | 15 of 100 |
+| Plain language model, "should HR verify this by hand?" | 39 of 40 | 36 of 100; 27 of 65 at companies |
+
+Why: this set is mostly job-seeker scams (fake placement agencies, call centres, immigration firms) and loan frauds rather than experience-letter mills, and 23 of the 40 names are real entries on the register: shell companies the rackets actually incorporated (Akreeta Infra, Xevax Pharma, CamelQ Software, Moleque Infotech) or unrelated firms with the same name. A register can only say such a company exists; the date can still catch it when a letter claims a start before incorporation, but the test used the report date, the latest start a letter could claim. 35 of the 100 careers are at employers that are not companies (SBI and other banks set up by an Act, RBI, ISRO, All India Radio, Indian Railways, BCCI, a foreign bank's branch, marked before the run); the register cannot list them, so 32 of them got "not on the register" (amber). Both runs are reported; neither was re-run.
+
 All cases (the first 17 fakes and 62 tenures were seen while building):
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |

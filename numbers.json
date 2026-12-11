@@ -7,50 +7,50 @@
     "source": "MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
   },
   "cases": {
-    "fake_employers": 37,
-    "genuine_tenures": 121,
-    "genuine_employees": 65,
+    "fake_employers": 77,
+    "genuine_tenures": 221,
+    "genuine_employees": 165,
     "genuine_founders": 56,
-    "genuine_hard": 66
+    "genuine_hard": 72
   },
   "born_after_any_flag": {
     "caught_fake": {
-      "value": 0.73,
+      "value": 0.571,
       "ci95": [
-        0.568,
-        0.865
+        0.468,
+        0.675
       ],
-      "n": 37
+      "n": 77
     },
     "false_alarm": {
-      "value": 0.256,
+      "value": 0.353,
       "ci95": [
-        0.182,
-        0.339
+        0.294,
+        0.416
       ],
-      "n": 121
+      "n": 221
     },
-    "false_alarm_employees": 0.231,
+    "false_alarm_employees": 0.376,
     "false_alarm_founders": 0.286
   },
   "born_after_red_only": {
     "caught_fake": {
-      "value": 0.135,
+      "value": 0.117,
       "ci95": [
-        0.054,
-        0.243
+        0.052,
+        0.195
       ],
-      "n": 37
+      "n": 77
     },
     "false_alarm": {
-      "value": 0.132,
+      "value": 0.095,
       "ci95": [
-        0.074,
-        0.198
+        0.059,
+        0.136
       ],
-      "n": 121
+      "n": 221
     },
-    "false_alarm_employees": 0.108,
+    "false_alarm_employees": 0.073,
     "false_alarm_founders": 0.161
   },
   "plain_llm_strict": {
@@ -60,37 +60,37 @@
         0,
         0
       ],
-      "n": 37
+      "n": 77
     },
     "false_alarm": {
-      "value": 0.388,
+      "value": 0.281,
       "ci95": [
-        0.306,
-        0.471
+        0.222,
+        0.339
       ],
-      "n": 121
+      "n": 221
     },
-    "false_alarm_employees": 0.231,
+    "false_alarm_employees": 0.182,
     "false_alarm_founders": 0.571
   },
   "plain_llm_cautious": {
     "caught_fake": {
-      "value": 1,
+      "value": 0.987,
       "ci95": [
-        1,
+        0.961,
         1
       ],
-      "n": 37
+      "n": 77
     },
     "false_alarm": {
-      "value": 0.636,
+      "value": 0.511,
       "ci95": [
-        0.554,
-        0.719
+        0.448,
+        0.579
       ],
-      "n": 121
+      "n": 221
     },
-    "false_alarm_employees": 0.477,
+    "false_alarm_employees": 0.406,
     "false_alarm_founders": 0.821
   },
   "held_out": {
@@ -214,6 +214,252 @@
       "fakes_flagged": 20,
       "real_flagged": 27,
       "real_employees_flagged": 21
+    }
+  },
+  "held_out_2": {
+    "note": "Second held-out set: 40 fake employers and 100 salaried careers collected by separate agents after the method was frozen at tag freeze-2 (11 Dec 2026), run once; rows in eval/held_out_2_first_run.jsonl.",
+    "cases": {
+      "fake_employers": 40,
+      "genuine_tenures": 100,
+      "genuine_employees": 100
+    },
+    "born_after_any_flag": {
+      "caught_fake": {
+        "value": 0.425,
+        "ci95": [
+          0.275,
+          0.575
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.47,
+        "ci95": [
+          0.38,
+          0.57
+        ],
+        "n": 100
+      },
+      "false_alarm_employees": 0.47,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 17,
+      "real_flagged": 47,
+      "real_employees_flagged": 47
+    },
+    "born_after_red_only": {
+      "caught_fake": {
+        "value": 0.1,
+        "ci95": [
+          0.025,
+          0.2
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.05,
+        "ci95": [
+          0.01,
+          0.09
+        ],
+        "n": 100
+      },
+      "false_alarm_employees": 0.05,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 4,
+      "real_flagged": 5,
+      "real_employees_flagged": 5
+    },
+    "register_lookup_without_date": {
+      "caught_fake": {
+        "value": 0.425,
+        "ci95": [
+          0.275,
+          0.575
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.4,
+        "ci95": [
+          0.31,
+          0.5
+        ],
+        "n": 100
+      },
+      "false_alarm_employees": 0.4,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 17,
+      "real_flagged": 40,
+      "real_employees_flagged": 40
+    },
+    "plain_llm_strict": {
+      "caught_fake": {
+        "value": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.15,
+        "ci95": [
+          0.08,
+          0.22
+        ],
+        "n": 100
+      },
+      "false_alarm_employees": 0.15,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 0,
+      "real_flagged": 15,
+      "real_employees_flagged": 15
+    },
+    "plain_llm_cautious": {
+      "caught_fake": {
+        "value": 0.975,
+        "ci95": [
+          0.925,
+          1
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.36,
+        "ci95": [
+          0.26,
+          0.45
+        ],
+        "n": 100
+      },
+      "false_alarm_employees": 0.36,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 39,
+      "real_flagged": 36,
+      "real_employees_flagged": 36
+    }
+  },
+  "held_out_2_companies_only": {
+    "note": "The same run without the 35 careers at employers that are not companies (SBI and other banks set up by an Act, RBI, ISRO, All India Radio, Indian Railways, BCCI, a foreign bank's branch): the company register cannot list them, marked before the run.",
+    "cases": {
+      "fake_employers": 40,
+      "genuine_tenures": 65,
+      "genuine_employees": 65
+    },
+    "born_after_any_flag": {
+      "caught_fake": {
+        "value": 0.425,
+        "ci95": [
+          0.275,
+          0.575
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.231,
+        "ci95": [
+          0.138,
+          0.338
+        ],
+        "n": 65
+      },
+      "false_alarm_employees": 0.231,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 17,
+      "real_flagged": 15,
+      "real_employees_flagged": 15
+    },
+    "born_after_red_only": {
+      "caught_fake": {
+        "value": 0.1,
+        "ci95": [
+          0.025,
+          0.2
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.077,
+        "ci95": [
+          0.015,
+          0.138
+        ],
+        "n": 65
+      },
+      "false_alarm_employees": 0.077,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 4,
+      "real_flagged": 5,
+      "real_employees_flagged": 5
+    },
+    "register_lookup_without_date": {
+      "caught_fake": {
+        "value": 0.425,
+        "ci95": [
+          0.275,
+          0.575
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.138,
+        "ci95": [
+          0.062,
+          0.231
+        ],
+        "n": 65
+      },
+      "false_alarm_employees": 0.138,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 17,
+      "real_flagged": 9,
+      "real_employees_flagged": 9
+    },
+    "plain_llm_strict": {
+      "caught_fake": {
+        "value": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.169,
+        "ci95": [
+          0.077,
+          0.262
+        ],
+        "n": 65
+      },
+      "false_alarm_employees": 0.169,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 0,
+      "real_flagged": 11,
+      "real_employees_flagged": 11
+    },
+    "plain_llm_cautious": {
+      "caught_fake": {
+        "value": 0.975,
+        "ci95": [
+          0.925,
+          1
+        ],
+        "n": 40
+      },
+      "false_alarm": {
+        "value": 0.415,
+        "ci95": [
+          0.292,
+          0.538
+        ],
+        "n": 65
+      },
+      "false_alarm_employees": 0.415,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 39,
+      "real_flagged": 27,
+      "real_employees_flagged": 27
     }
   },
   "held_out_current_method": {
