@@ -242,7 +242,14 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
   // 5b. Not on the register
   const kin = ex.employer && !match ? familyOf(ex.employer) : [];
-  if (kin.length >= 2) {
+  if (ex.employer && !match && ex.firm) {
+    flags.push({
+      level: "amber",
+      code: "not_found",
+      text: `The letter is from a ${ex.firm} firm, and those are not on the company register. Check the firm's GST or Shops and Establishments registration instead.`,
+      source: `Letter text. ${SOURCE_LINE}`,
+    });
+  } else if (kin.length >= 2) {
     flags.push({
       level: "amber",
       code: "not_found",
@@ -320,8 +327,23 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
   // A proprietorship or partnership firm is not on the company register: a company of the same name is another business.
   const noForm = !!ex.employer && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer);
-  const byName = matchedBy === "exact" || matchedBy === "fuzzy";
+  const byName = matchedBy === "exact" || matchedBy === "fuzzy" || matchedBy === "brand";
   const firmNamesake = !!match && noForm && byName && !!ex.firm;
+  // "Sai Enterprises" with no legal form, CIN or firm type: several registered entities carry the name, so the register
+  // cannot say which one (if any) issued the letter.
+  // A plain trade name ("Sharma Enterprises") is shared by many proprietorships, which are not on the register.
+  const tradeName = !!ex.employer && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|& (CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY)\s*$/i.test(ex.employer);
+  const genericNamesake = !!match && !firmNamesake && noForm && (matchedBy === "exact" || matchedBy === "fuzzy") && !ex.cin && (sameName.length >= 2 || tradeName);
+  if (match && genericNamesake) {
+    flags.push({
+      level: "amber",
+      code: "namesake",
+      text: sameName.length >= 2
+        ? `${sameName.length} registered entities are called ${match.name.replace(/\s+(PRIVATE\s+)?LIMITED\.?$|\s+LLP\.?$/i, "")}, and the letter gives no legal form or CIN, so the register cannot tell which one this is, or whether it is a proprietorship. Ask for the CIN or GST number.`
+        : `Names like "${ex.employer}" are common among proprietorships and partnership firms, which are not on the company register. The register's ${match.name} (${match.state || "state not recorded"}, registered ${fmtDate(match.reg) || "date not recorded"}) may be a different business, and the letter gives no legal form or CIN: ask for the CIN or GST number.`,
+      source: `Register rows: ${sameName.slice(0, 4).map((c) => `${c.name} (${c.id}, ${c.state || "state not recorded"}, ${c.reg || "no date"})`).join("; ")}. ${SOURCE_LINE}`,
+    });
+  }
   if (match && firmNamesake) {
     flags.push({
       level: "amber",
@@ -344,7 +366,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
           text: `The register's ${match.name} was incorporated ${fmtDate(match.reg)}, ${gap} days after the start date ${fmtDate(start)}, but it is in ${match.state} and the letter's address is in ${ex.place}. It may be a different business with the same name: ask for the CIN or GST number.`,
           source: regSource(match),
         });
-      } else if (gap > GRACE_DAYS) {
+      } else if (gap > GRACE_DAYS && !genericNamesake) {
         if (olderSibling) {
           flags.push({
             level: "amber",

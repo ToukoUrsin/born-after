@@ -119,7 +119,10 @@ export default function App() {
       const l = letters.find((x) => x.id === r.id)!;
       return { r, text: l.text ?? "", name: l.fields?.employer ?? l.name };
     });
-    setMine((m) => [...items, ...m].sort((a, b) => byVerdict(a.r, b.r)));
+    // Checking the same letter again replaces its earlier row instead of adding a duplicate.
+    const key = (i: Item) => `${i.text.trim()}\u0000${i.name ?? ""}`;
+    const fresh = new Set(items.map(key));
+    setMine((m) => [...items, ...m.filter((i) => !fresh.has(key(i)))].sort((a, b) => byVerdict(a.r, b.r)));
     setAdding(false);
     setFilter(null);
     if (items.length === 1) openItem(items[0]);

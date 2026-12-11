@@ -25,6 +25,8 @@ function clean(name: string): string {
   return name
     .replace(/^\s*m\s*\/\s*s\.?\s*/i, "")
     .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
+    .replace(/\s*\((?:a\s+)?(?:sole\s+)?(?:proprietor|partnership|registered\s+firm)[^)]*\)?\s*$/i, "")
+    .replace(/\s*\([^)]*$/, "")
     .replace(/(?<!\b(?:pvt|ltd|co|inc|corp))\.+$/i, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -58,7 +60,7 @@ function employerCandidates(text: string): Cand[] {
 
   // "employed with X", "working with X", "an employee of X", "associated with X"
   const phrase = new RegExp(
-    String.raw`\b(?:(?:was|is|has\s+been|been)\s+)?(?:employed|working|worked|associated|engaged|serving|served)\s+(?:with|in|at|by)\s+(?:us\s+at\s+)?${MS}|\b(?:employee|employment|services?)\s+(?:of|with)\s+${MS}|\bon\s+the\s+rolls\s+of\s+${MS}`,
+    String.raw`\b(?:(?:was|is|has\s+been|been)\s+)?(?:employed|working|worked|associated|engaged|serving|served)(?:\s+as\s+(?:an?\s+)?[A-Za-z][\w./&-]*(?:\s+[A-Za-z][\w./&-]*){0,3}?)?\s+(?:with|in|at|by)\s+(?:us\s+at\s+)?${MS}|\b(?:employee|employment|services?)\s+(?:of|with)\s+${MS}|\bon\s+the\s+rolls\s+of\s+${MS}`,
     "gi",
   );
   for (const m of text.matchAll(phrase)) {

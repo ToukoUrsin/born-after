@@ -200,4 +200,21 @@ describe("frontline and renamed employers", () => {
     expect(codes(r)).toContain("amber:namesake");
     expect(r.verdict).toBe("check");
   });
+  test("'worked as <role> at' a proprietorship found by brand: namesake, not red", () => {
+    const text = "TO WHOM IT MAY CONCERN\nThis is to certify that Anita Verma worked as telecaller at Shree Balaji Enterprises, Lucknow from 01/06/2017 to 31/03/2019.\nFor Shree Balaji Enterprises\n(Proprietor: R. K. Gupta)";
+    const r = checkLetter({ id: "x", text });
+    expect(r.extracted.employer).toBe("Shree Balaji Enterprises");
+    expect(codes(r)).toContain("amber:namesake");
+    expect(codes(r)).not.toContain("red:born_after");
+  });
+  test("a plain trade name with no legal form or CIN is not cleared silently", () => {
+    const r = checkLetter({ id: "x", text: "This is to certify that Ms. Priya worked at Sharma Enterprises from April 2016 to March 2019 as office assistant." });
+    expect(r.verdict).toBe("check");
+    expect(codes(r)).toContain("amber:namesake");
+  });
+  test("a partnership firm missing from the register says to check its GST registration", () => {
+    const r = checkLetter({ id: "x", text: "This is to certify that Mr. Imran worked as driver with Royal Transport Company (partnership firm) from 2010 to 2014." });
+    expect(r.extracted.employer).toBe("Royal Transport Company");
+    expect(r.flags.find((f) => f.code === "not_found")!.text).toContain("GST");
+  });
 });

@@ -47,9 +47,11 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
     .filter((r) => r.match && r.via === "exact")
     .map((r) => r.match!);
   if (!found.length) return res;
-  const best = rankBrand(found, ex.start?.latest)[0];
   // A brand entity that existed at the start date beats suggested group companies that were all formed later.
   const fits = (h?: { reg?: string } | null) => !!h?.reg && !!ex.start && h.reg <= ex.start.latest;
+  // The model lists the brand's main employer first ("HCL" -> HCL Technologies, not HCL Infosystems): take the first
+  // suggestion that existed at the start date, else the register's best fit.
+  const best = found.find((h) => fits(h)) ?? rankBrand(found, ex.start?.latest)[0];
   if (res.matchedBy === "brand" && !conflict(res) && fits(res.match) && !fits(best)) return res;
   // A conflicting match is only replaced by an entity that existed earlier; otherwise the confirmed legal entity wins
   // over a company that merely shares the brand word.

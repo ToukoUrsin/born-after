@@ -120,6 +120,20 @@ function withCi(k: K, P = P0, N = N0) {
     false_alarm_founders: r3(rate(N.filter((r) => r.founder), k)),
   };
 }
+const FIRST_RUN = readFileSync(path.join(DIR, "held_out_first_run.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+function heldOut(xs: any[], note: string) {
+  const hp = xs.filter((r) => r.label === 1), hn = xs.filter((r) => r.label === 0);
+  const cnt = (ys: any[], k: K) => ys.filter((r) => r[k]).length;
+  const m = (k: K) => ({ ...withCi(k, hp, hn), fakes_flagged: cnt(hp, k), real_flagged: cnt(hn, k), real_employees_flagged: cnt(hn.filter((r) => !r.founder), k) });
+  return {
+    note,
+    cases: { fake_employers: hp.length, genuine_tenures: hn.length, genuine_employees: hn.filter((r) => !r.founder).length },
+    born_after_any_flag: m("ours"),
+    born_after_red_only: m("red"),
+    plain_llm_strict: m("llm_strict"),
+    plain_llm_cautious: m("llm_cautious"),
+  };
+}
 const st = await stats();
 const numbers = {
   generated: new Date().toISOString().slice(0, 10),
@@ -129,18 +143,9 @@ const numbers = {
   born_after_red_only: withCi("red"),
   plain_llm_strict: withCi("llm_strict"),
   plain_llm_cautious: withCi("llm_cautious"),
-  held_out: (() => {
-    const hp = P0.filter((r) => r.held_out), hn = N0.filter((r) => r.held_out);
-    const cnt = (xs: any[], k: K) => xs.filter((r) => r[k]).length;
-    const m = (k: K) => ({ ...withCi(k, hp, hn), fakes_flagged: cnt(hp, k), real_flagged: cnt(hn, k), real_employees_flagged: cnt(hn.filter((r) => !r.founder), k) });
-    return {
-      note: "Collected after the method was frozen and run once without changes.",
-      cases: { fake_employers: hp.length, genuine_tenures: hn.length, genuine_employees: hn.filter((r) => !r.founder).length },
-      born_after_any_flag: m("ours"),
-      plain_llm_strict: m("llm_strict"),
-      plain_llm_cautious: m("llm_cautious"),
-    };
-  })(),
+  // The headline held-out numbers are the first run, saved before any later change to the method.
+  held_out: heldOut(FIRST_RUN, "Collected after the method was frozen at commit df3746f (11 Dec 2026) and run once; these rows are that run, saved in eval/held_out_first_run.jsonl."),
+  held_out_current_method: heldOut(rows.filter((r) => r.held_out), "The same held-out cases checked by the current method, after later fixes (renamed employers, aliases, namesakes). Not a fresh test: the fixes were made after seeing these cases."),
   baseline_model: process.env.OPENAI_MODEL ?? "gpt-6-luna",
   note: "Labels come from police, court and news reports (fakes) and public bios (genuine), not from the register. 'Founders' are bios that describe starting the company; their pre-incorporation months are flagged by design.",
 };

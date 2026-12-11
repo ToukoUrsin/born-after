@@ -27,13 +27,16 @@ Labels the register did not make (`eval/`, each row with its source URL and a qu
 - **37 employers that police, courts or news called fake** (job and certificate rackets in Bengaluru, Hyderabad, Delhi, Noida, Pune, Kochi, Lucknow and others). Sources give no claimed start, so the start is taken as the article date: the letter was in use by then. The film's examples come from one of them: in a 2014 Bengaluru case, "the certificates were issued in the name of Cionix, E-Beam, Tarangi Infomatic Consultancy Service, etc" ([Times of India, 1 Oct 2014](https://timesofindia.indiatimes.com/city/bengaluru/fake-certificate-racket-busted-26-held/articleshow/43918767.cms)). The only Cionix on today's register is an unrelated LLP registered in 2026: the check says no entity of that name existed in 2014, not that the LLP issued the letters.
 - **121 real tenures from the Wikipedia biographies of public figures**, 66 of them hard cases (renamed, merged or restructured employers). 56 describe founders starting their company, whose months before incorporation are flagged by design.
 
-**Held out.** 20 of the fakes and 59 of the real tenures (48 of them employees, not founders) were collected after the method was frozen (commit df3746f) and run once: 16 of 20 fakes and 10 of 59 real tenures flagged. Later fixes came from testing other inputs, not these cases; the current version scores:
+**Held out.** 20 of the fakes and 59 of the real tenures (48 of them employees, not founders) were collected after the method was frozen (commit df3746f) and run once. These are the numbers from that one run (rows in `eval/held_out_first_run.jsonl`); "flagged" means sent for a check, red or amber:
 
-| Held out | Fake employers flagged | Real tenures flagged (false alarms) |
+| Held out, first run | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **16 of 20** (80%, 95% CI 60%–95%) | **9 of 59** (15%, 7%–25%) |
+| Born-After, any register flag | **16 of 20** (80%, 95% CI 60%–95%) | **10 of 59** (17%, 7%–27%) |
+| Born-After, red only | 2 of 20 | 6 of 59 |
 | Plain language model, "is this claim likely false?" | 0 of 20 | 13 of 59 |
 | Plain language model, "should HR verify this by hand?" | 20 of 20 | 27 of 59 |
+
+Most held-out catches are amber (14 of 16): the fakes gave no legal form, so "not on the register" stays a request for the CIN rather than a red. Fixes made after that run (renamed companies) clear one more real tenure, Times Now, so the current version flags 9 of 59; that is not a fresh test, so the table keeps the first run.
 
 All cases (the first 17 fakes and 62 tenures were seen while building):
 
@@ -57,7 +60,7 @@ MCA company and LLP master data from the Ministry of Corporate Affairs' Corporat
 - The export is not complete: some live companies are missing from it (ICICI Prudential Life Insurance is one). Such a letter gets the amber above, not a clear.
 - A letter naming two employers is checked for one of them. Split it or use the quick check for the second.
 - It checks that the employer existed, not that the candidate worked there: a fake letter on a real company's name passes, and still needs the employer's or the PF record's answer.
-- Proprietorships, partnership firms and foreign employers are not on it. A letter that says it comes from a proprietorship, or gives no legal form and an address in another state than the same-name company on the register, gets an amber "same name, other firm?" instead of a born-after flag.
+- Proprietorships, partnership firms and foreign employers are not on it. A letter that says it comes from a proprietorship, or gives no legal form and an address in another state than the same-name company on the register, gets an amber "same name, other firm?" instead of a born-after flag. So does a plain trade name with no legal form or CIN ("Sharma Enterprises", "Sai Enterprises"), which many proprietorships share.
 - Founders' months before incorporation are real work and still flagged: the letter, not the person, is what is checked.
 - Born-After never contacts the employer and stores nothing on the server; the list of checked letters stays in the browser until cleared. PDFs and photos are turned into text in the browser, and that text is sent to the server to be checked. When the rules cannot find the employer or the dates, the text also goes to a third-party language model (an OpenAI-compatible API), and a trade name goes to it to suggest the registered name. Each check that uses the model costs a model call.
 

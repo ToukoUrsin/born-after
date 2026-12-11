@@ -216,7 +216,8 @@
      "text": "31.03.2003"
     },
     "designation": "Systems Engineer",
-    "signatory": "Sample Signer One"
+    "signatory": "Sample Signer One",
+    "place": "Delhi"
    },
    "cinInfo": {
     "cin": "L72200DL2000PLC108985",
@@ -318,7 +319,8 @@
      "text": "31-May-2022"
     },
     "designation": "Accounts Executive",
-    "signatory": "Sample Signer Two"
+    "signatory": "Sample Signer Two",
+    "place": "Maharashtra"
    },
    "cinInfo": null,
    "match": {
@@ -556,7 +558,8 @@
      "precision": "day",
      "text": "28th June 2019"
     },
-    "designation": "Graphic Designer"
+    "designation": "Graphic Designer",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "L74999KA2017PLC099619",
@@ -677,7 +680,8 @@
      "precision": "day",
      "text": "15/10/2020"
     },
-    "signatory": "Sample Signer Four"
+    "signatory": "Sample Signer Four",
+    "place": "Maharashtra"
    },
    "cinInfo": null,
    "match": {
@@ -815,7 +819,8 @@
     },
     "current": true,
     "designation": "Business Analyst",
-    "signatory": "Sample Signer Five"
+    "signatory": "Sample Signer Five",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "L74900KA2015PLC082263",
@@ -966,7 +971,8 @@
      "text": "29.01.2016"
     },
     "designation": "Accounts Executive",
-    "signatory": "Sample Signer Six"
+    "signatory": "Sample Signer Six",
+    "place": "Karnataka"
    },
    "cinInfo": null,
    "match": {
@@ -1150,7 +1156,8 @@
      "text": "31-Dec-2015"
     },
     "designation": "Customer Support Executive",
-    "signatory": "Sample Signer Seven"
+    "signatory": "Sample Signer Seven",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "U62099KA2013PLC097389",
@@ -1590,7 +1597,8 @@
      "text": "31/03/2020"
     },
     "designation": "Operations Executive",
-    "signatory": "Sample Signer Eleven"
+    "signatory": "Sample Signer Eleven",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "U80902MH2012PTC258559",
@@ -1795,7 +1803,8 @@
      "precision": "day",
      "text": "30/09/2014"
     },
-    "signatory": "Sample Signer Twelve"
+    "signatory": "Sample Signer Twelve",
+    "place": "Gujarat"
    },
    "cinInfo": {
     "cin": "U72900GJ2012PLC105869",
@@ -2022,7 +2031,7 @@
     {
      "level": "amber",
      "code": "not_found",
-     "text": "No company or LLP of this name is on the register today. The register lists current names only, so a renamed company (Vodafone Essar is now Vodafone Idea) will not match: ask for the CIN, which stays the same after a rename. Proprietorships and partnership firms are not on it either; check their GST registration.",
+     "text": "No company or LLP of this name is on the register today. The register lists current names only, so a renamed company may not match under its old name: ask for the CIN, which stays the same after a rename. Proprietorships and partnership firms are not on it either; check their GST registration.",
      "source": "Closest register names: VELTRIX INFOSERVE PRIVATE LIMITED (U82990MH2025PTC448884); VELTRIX TECHNOLOGIES PRIVATE LIMITED (U62090MP2025PTC077934); INFOSERVE SOFTWARE TECHNOLOGIES PRIVATE LIMITED (U72900DL2011PTC219610). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
@@ -2097,7 +2106,8 @@
      "text": "30 November 2011"
     },
     "designation": "Data Analyst",
-    "signatory": "Sample Signer One"
+    "signatory": "Sample Signer One",
+    "place": "Andhra Pradesh"
    },
    "cinInfo": {
     "cin": "U34102AP2005PTC047854",
@@ -2213,7 +2223,8 @@
      "text": "31st May 2012"
     },
     "designation": "Quality Analyst",
-    "signatory": "Sample Signer Two"
+    "signatory": "Sample Signer Two",
+    "place": "Andhra Pradesh"
    },
    "cinInfo": {
     "cin": "U45400AP2007PLC053922",
@@ -2310,7 +2321,8 @@
      "precision": "day",
      "text": "30-Sep-2025"
     },
-    "designation": "HR Executive"
+    "designation": "HR Executive",
+    "place": "Andhra Pradesh"
    },
    "cinInfo": {
     "cin": "U62011AP2024PTC113629",
@@ -2545,7 +2557,8 @@
      "precision": "day",
      "text": "31/03/2015"
     },
-    "signatory": "Sample Signer Four"
+    "signatory": "Sample Signer Four",
+    "place": "Karnataka"
    },
    "cinInfo": null,
    "match": {
@@ -2777,7 +2790,8 @@
      "text": "30-Nov-2014"
     },
     "designation": "Sales Executive",
-    "signatory": "Sample Signer Five"
+    "signatory": "Sample Signer Five",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "L85110KA1981PLC013115",
@@ -2970,7 +2984,8 @@
      "text": "28th February 2018"
     },
     "designation": "Data Analyst",
-    "signatory": "Sample Signer Six"
+    "signatory": "Sample Signer Six",
+    "place": "Maharashtra"
    },
    "cinInfo": {
     "cin": "L22210MH1995PLC084781",
@@ -3066,7 +3081,8 @@
      "text": "30.06.2016"
     },
     "designation": "Process Associate",
-    "signatory": "Sample Signer Seven"
+    "signatory": "Sample Signer Seven",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "L32102KA1945PLC020800",
@@ -3169,7 +3185,8 @@
      "precision": "day",
      "text": "16/07/2021"
     },
-    "signatory": "Sample Signer Eight"
+    "signatory": "Sample Signer Eight",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "U72200KA2015PTC082063",
@@ -3362,7 +3379,8 @@
      "text": "Jan 31, 2023"
     },
     "designation": "Operations Executive",
-    "signatory": "Sample Signer Nine"
+    "signatory": "Sample Signer Nine",
+    "place": "Delhi"
    },
    "cinInfo": {
     "cin": "U65999DL2016PLC304713",
@@ -3569,7 +3587,8 @@
     },
     "current": true,
     "designation": "Senior Analyst",
-    "signatory": "Sample Signer Ten"
+    "signatory": "Sample Signer Ten",
+    "place": "Maharashtra"
    },
    "cinInfo": {
     "cin": "U80902MH2012PTC258559",
@@ -3738,7 +3757,8 @@
      "text": "31.12.2019"
     },
     "designation": "Team Lead",
-    "signatory": "Sample Signer Eleven"
+    "signatory": "Sample Signer Eleven",
+    "place": "Maharashtra"
    },
    "cinInfo": {
     "cin": "L52600MH2012PLC230136",
@@ -3828,7 +3848,8 @@
      "precision": "day",
      "text": "25-Aug-2017"
     },
-    "signatory": "Sample Signer Twelve"
+    "signatory": "Sample Signer Twelve",
+    "place": "Karnataka"
    },
    "cinInfo": {
     "cin": "U72900KA2010PTC086596",
