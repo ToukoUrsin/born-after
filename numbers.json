@@ -7,50 +7,50 @@
     "source": "MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
   },
   "cases": {
-    "fake_employers": 113,
-    "genuine_tenures": 314,
-    "genuine_employees": 258,
+    "fake_employers": 145,
+    "genuine_tenures": 378,
+    "genuine_employees": 322,
     "genuine_founders": 56,
     "genuine_hard": 74
   },
   "born_after_any_flag": {
     "caught_fake": {
-      "value": 0.619,
+      "value": 0.607,
       "ci95": [
-        0.531,
-        0.708
+        0.524,
+        0.683
       ],
-      "n": 113
+      "n": 145
     },
     "false_alarm": {
-      "value": 0.239,
+      "value": 0.238,
       "ci95": [
-        0.194,
-        0.29
+        0.196,
+        0.283
       ],
-      "n": 314
+      "n": 378
     },
-    "false_alarm_employees": 0.221,
+    "false_alarm_employees": 0.224,
     "false_alarm_founders": 0.321
   },
   "born_after_red_only": {
     "caught_fake": {
-      "value": 0.088,
+      "value": 0.124,
       "ci95": [
-        0.035,
-        0.142
+        0.076,
+        0.179
       ],
-      "n": 113
+      "n": 145
     },
     "false_alarm": {
-      "value": 0.054,
+      "value": 0.066,
       "ci95": [
-        0.029,
-        0.08
+        0.042,
+        0.093
       ],
-      "n": 314
+      "n": 378
     },
-    "false_alarm_employees": 0.023,
+    "false_alarm_employees": 0.043,
     "false_alarm_founders": 0.196
   },
   "plain_llm_strict": {
@@ -60,37 +60,37 @@
         0,
         0
       ],
-      "n": 113
+      "n": 145
     },
     "false_alarm": {
-      "value": 0.204,
+      "value": 0.172,
       "ci95": [
-        0.162,
-        0.252
+        0.135,
+        0.212
       ],
-      "n": 314
+      "n": 378
     },
-    "false_alarm_employees": 0.124,
+    "false_alarm_employees": 0.102,
     "false_alarm_founders": 0.571
   },
   "plain_llm_cautious": {
     "caught_fake": {
-      "value": 0.92,
+      "value": 0.903,
       "ci95": [
-        0.867,
-        0.965
+        0.848,
+        0.952
       ],
-      "n": 113
+      "n": 145
     },
     "false_alarm": {
-      "value": 0.427,
+      "value": 0.489,
       "ci95": [
-        0.373,
-        0.481
+        0.439,
+        0.542
       ],
-      "n": 314
+      "n": 378
     },
-    "false_alarm_employees": 0.341,
+    "false_alarm_employees": 0.432,
     "false_alarm_founders": 0.821
   },
   "held_out": {
@@ -829,6 +829,252 @@
       "fakes_flagged": 28,
       "real_flagged": 6,
       "real_employees_flagged": 6
+    }
+  },
+  "held_out_4": {
+    "note": "Fourth held-out set: fake employers named on fake experience documents, and employments at Indian companies established in court and tribunal judgments, collected by separate agents after the method was frozen at tag freeze-4 (11 Dec 2026), run once; rows in eval/held_out_4_first_run.jsonl.",
+    "cases": {
+      "fake_employers": 32,
+      "genuine_tenures": 64,
+      "genuine_employees": 64
+    },
+    "born_after_any_flag": {
+      "caught_fake": {
+        "value": 0.563,
+        "ci95": [
+          0.375,
+          0.719
+        ],
+        "n": 32
+      },
+      "false_alarm": {
+        "value": 0.234,
+        "ci95": [
+          0.125,
+          0.344
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.234,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 18,
+      "real_flagged": 15,
+      "real_employees_flagged": 15
+    },
+    "born_after_red_only": {
+      "caught_fake": {
+        "value": 0.25,
+        "ci95": [
+          0.094,
+          0.406
+        ],
+        "n": 32
+      },
+      "false_alarm": {
+        "value": 0.125,
+        "ci95": [
+          0.047,
+          0.219
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.125,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 8,
+      "real_flagged": 8,
+      "real_employees_flagged": 8
+    },
+    "register_lookup_without_date": {
+      "caught_fake": {
+        "value": 0.438,
+        "ci95": [
+          0.281,
+          0.594
+        ],
+        "n": 32
+      },
+      "false_alarm": {
+        "value": 0.141,
+        "ci95": [
+          0.063,
+          0.234
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.141,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 14,
+      "real_flagged": 9,
+      "real_employees_flagged": 9
+    },
+    "plain_llm_strict": {
+      "caught_fake": {
+        "value": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n": 32
+      },
+      "false_alarm": {
+        "value": 0.016,
+        "ci95": [
+          0,
+          0.047
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.016,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 0,
+      "real_flagged": 1,
+      "real_employees_flagged": 1
+    },
+    "plain_llm_cautious": {
+      "caught_fake": {
+        "value": 0.844,
+        "ci95": [
+          0.719,
+          0.969
+        ],
+        "n": 32
+      },
+      "false_alarm": {
+        "value": 0.797,
+        "ci95": [
+          0.703,
+          0.891
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.797,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 27,
+      "real_flagged": 51,
+      "real_employees_flagged": 51
+    }
+  },
+  "held_out_4_issuers_only": {
+    "note": "The same run with only the fake-document names that were set up or used to issue false papers; real employers whose letters were forged are left out. Split marked by the collecting agent before the run.",
+    "cases": {
+      "fake_employers": 22,
+      "genuine_tenures": 64,
+      "genuine_employees": 64
+    },
+    "born_after_any_flag": {
+      "caught_fake": {
+        "value": 0.591,
+        "ci95": [
+          0.364,
+          0.773
+        ],
+        "n": 22
+      },
+      "false_alarm": {
+        "value": 0.234,
+        "ci95": [
+          0.125,
+          0.344
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.234,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 13,
+      "real_flagged": 15,
+      "real_employees_flagged": 15
+    },
+    "born_after_red_only": {
+      "caught_fake": {
+        "value": 0.318,
+        "ci95": [
+          0.136,
+          0.5
+        ],
+        "n": 22
+      },
+      "false_alarm": {
+        "value": 0.125,
+        "ci95": [
+          0.047,
+          0.219
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.125,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 7,
+      "real_flagged": 8,
+      "real_employees_flagged": 8
+    },
+    "register_lookup_without_date": {
+      "caught_fake": {
+        "value": 0.5,
+        "ci95": [
+          0.273,
+          0.682
+        ],
+        "n": 22
+      },
+      "false_alarm": {
+        "value": 0.141,
+        "ci95": [
+          0.063,
+          0.234
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.141,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 11,
+      "real_flagged": 9,
+      "real_employees_flagged": 9
+    },
+    "plain_llm_strict": {
+      "caught_fake": {
+        "value": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n": 22
+      },
+      "false_alarm": {
+        "value": 0.016,
+        "ci95": [
+          0,
+          0.047
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.016,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 0,
+      "real_flagged": 1,
+      "real_employees_flagged": 1
+    },
+    "plain_llm_cautious": {
+      "caught_fake": {
+        "value": 1,
+        "ci95": [
+          1,
+          1
+        ],
+        "n": 22
+      },
+      "false_alarm": {
+        "value": 0.797,
+        "ci95": [
+          0.688,
+          0.891
+        ],
+        "n": 64
+      },
+      "false_alarm_employees": 0.797,
+      "false_alarm_founders": 0,
+      "fakes_flagged": 22,
+      "real_flagged": 51,
+      "real_employees_flagged": 51
     }
   },
   "held_out_current_method": {

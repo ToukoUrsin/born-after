@@ -64,7 +64,19 @@ Why: this set is mostly job-seeker scams (fake placement agencies, call centres,
 | Register lookup without the date | 12 of 36 | 22 of 93 |
 | Plain language model, "should HR verify this by hand?" | 28 of 36 | 21 of 93; 6 of 51 at companies |
 
-**All three blind runs together** (first runs only, 96 fake employers, 252 real careers, 175 of them at companies): Born-After flagged 45 of 96 fakes (47%) with false alarms on 33 of 175 careers at companies (19%) and 80 of 252 overall. The plain model told to be careful flagged 87 of 96 fakes, with false alarms on 60 of 175 at companies. The start date added little in these runs: a register lookup without it flagged 44 of 96. So Born-After is not a fraud detector. It is a fast first pass that shows the register row behind each answer, catches employers that were never registered, and tells HR which letters to verify first, through the company's registered office rather than the number printed on the letter.
+**Fourth held-out run.** Collected by separate agents after tag `freeze-4` and run once (`eval/held_out_4_first_run.jsonl`). The 32 fake-document employers are 22 firms set up or used to issue false papers (20 of them from a 2014 Bengaluru police list of firms selling fake experience certificates) and 10 real employers whose letters were forged; the split was marked before the run. The 64 real employments are ones a court or tribunal found to be real (labour cases, accident-compensation claims), at ordinary small and mid-size Indian companies rather than famous ones.
+
+| Held out 4, first run | Fake-document employers flagged | Real employments flagged (false alarms) |
+|---|---|---|
+| Born-After, any register flag | 18 of 32; **13 of 22** issuers | **15 of 64** |
+| Born-After, red only | 8 of 32; 7 of 22 issuers | 8 of 64 |
+| Register lookup without the date | 14 of 32 | 9 of 64 |
+| Plain language model, "is this claim likely false?" | 0 of 32 | 1 of 64 |
+| Plain language model, "should HR verify this by hand?" | 27 of 32; 22 of 22 issuers | **51 of 64** |
+
+On employees a court later confirmed, the careful model asked HR to check 51 of 64 by hand; Born-After asked for 15. All 8 of Born-After's reds on real employments are "not on the register", and at least four are near-misses of its name matcher rather than missing companies (ATLAS LOGISTIC for ATLAS LOGISTICS PRIVATE LIMITED, DISCOVERY JOURNEY for DISCOVERY JOURNEYS, TREAD STONE for TREADSTONE, TRIG DETECTIVE for TRIG DETECTIVES); Novartis India Limited is missing from the register export used. The new "just born" check fired on 2 fakes and 4 real employers.
+
+**All four blind runs together** (first runs only, 128 fake employers, 316 real careers, 239 of them at companies): Born-After flagged 63 of 128 fakes (49%), and 95 of 316 real careers (30%), 48 of 239 at companies (20%). The plain model told to be careful flagged 114 of 128 fakes (89%), and 135 of 316 real careers (43%), 111 of 239 at companies (46%). The start date added little: a register lookup without it flagged 58 of 128 fakes. So Born-After is not a fraud detector. It is a fast first pass that shows the register row behind each answer, catches employers that were never registered, and tells HR which letters to verify first, through the company's registered office rather than the number printed on the letter.
 
 All 113 fakes and 314 tenures, current method (the first 17 fakes and 62 tenures were seen while building; the held-out ones were seen after their run):
 
