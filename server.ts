@@ -30,7 +30,12 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
 const conflict = (r: CheckResult) => r.flags.some((f) => f.code === "born_after" || f.code === "group_restructure");
 const LEGAL_FORM = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i;
 const needsAlias = (r: CheckResult, written: string) =>
-  r.matchedBy === null || r.matchedBy === "brand" || (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && (conflict(r) || (!!r.match && r.match.status !== "Active")));
+  r.matchedBy === null || r.matchedBy === "brand" ||
+  // A register row without a registration date is an old-name shell, not an employer the date can be checked against.
+  ((r.matchedBy === "exact" || r.matchedBy === "fuzzy") && !!r.match && !r.match.reg) ||
+  // A near-miss spelling of a short trade name ("Practo" ~ "PRACTONICS") is not evidence of the employer.
+  (r.matchedBy === "fuzzy" && !LEGAL_FORM.test(written)) ||
+  (r.matchedBy === "exact" && !LEGAL_FORM.test(written) && (conflict(r) || (!!r.match && r.match.status !== "Active")));
 
 /** Try registered names a language model suggests for a trade name; keep only what the register confirms. */
 async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<CheckResult> {

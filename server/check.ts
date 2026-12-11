@@ -4,7 +4,7 @@ import { decodeCin } from "./cin.ts";
 import { daysBetween, fmtDate, parseDate } from "./dates.ts";
 import { extract } from "./extract.ts";
 import { normName, nsq } from "./normalise.ts";
-import { ACCEPT, byId, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
+import { ACCEPT, byId, fts, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
 import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
@@ -55,6 +55,17 @@ export function isGroupPeer(match: Company, s: Company): boolean {
 }
 
 /** Entities that often continue an older body under a new registration: the register date is not the employer's birth. */
+/** Entities whose name starts with the same rare first word (at most 6 on the whole register). */
+function familyOf(employer: string): Hit[] {
+  const first = normName(employer).split(" ")[0] ?? "";
+  if (first.length < 6) return [];
+  const rows = fts([first], 7).filter((r) => r.tokens[0] === first);
+  if (rows.length > 6) return [];
+  // Only a real group counts: at least two entities with paid-up capital of ₹1 crore or more, in one state.
+  const big = rows.filter((r) => (r.paid ?? 0) >= 1e7);
+  return big.length >= 2 && new Set(big.map((r) => r.state)).size === 1 ? big : [];
+}
+
 function conversionNote(m: Hit, by: CheckResult["matchedBy"]): string | null {
   const own = m.kind === 0 ? m.id.slice(12, 15) : "";
   if (own === "GOI" || own === "SGC")
@@ -192,7 +203,15 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
 
   // 5b. Not on the register
-  if (ex.employer && !match && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer)) {
+  const kin = ex.employer && !match ? familyOf(ex.employer) : [];
+  if (kin.length >= 2) {
+    flags.push({
+      level: "amber",
+      code: "not_found",
+      text: `No entity of this exact name is on the register, but ${kin.length} registered entities start with the rare word "${kin[0].tokens[0]}" — it may be a group company missing from the export or renamed. Ask for the CIN.`,
+      source: `Register names: ${kin.slice(0, 4).map((c) => `${c.name} (${c.id}, ${c.reg || "no date"})`).join("; ")}. ${SOURCE_LINE}`,
+    });
+  } else if (ex.employer && !match && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer)) {
     flags.push({
       level: "red",
       code: "not_found",

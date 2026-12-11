@@ -78,8 +78,11 @@ function employerCandidates(text: string): Cand[] {
     if (t && seen < 4) {
       seen++;
       const upper = t === t.toUpperCase() && /[A-Z]{3}/.test(t);
-      if (!HEADINGS.test(t) && t.length <= 90 && !/\d{3,}/.test(t) && (hasSuffix(t) || (upper && seen === 1))) {
-        push(t, pos + line.indexOf(t), 1);
+      // "S.R. Batliboi & Co. LLP (member firm of EY)", "ONGC Ltd (ONGC), Dehradun": the name ends at its legal form.
+      const legal = t.match(/^(.{2,80}?\b(?:Private\s+Limited|Pvt\.?\s*Ltd\.?|Limited|Ltd\.?|LLP))(?=[\s,(]|$)/i);
+      const head = legal && !hasSuffix(t) ? legal[1] : t;
+      if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || (upper && seen === 1))) {
+        push(head, pos + line.indexOf(t), 1);
       }
     }
     pos += line.length + 1;

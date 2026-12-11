@@ -118,7 +118,15 @@ export function resolveName(name: string, start?: string, wantLlp?: boolean): Re
   const toks = [...new Set(normName(name).split(" ").filter(Boolean))];
   if (!n) return { match: null, sameName: [], candidates: [] };
 
-  const exact = byNsq(n);
+  let exact = byNsq(n);
+  // Common abbreviations on letters vs the register's long forms ("Corp." / CORPORATION, LLP / LIMITED LIABILITY PARTNERSHIP).
+  if (!exact.length) {
+    const long = name
+      .replace(/\bCorp\b\.?/gi, "Corporation").replace(/\bMfg\b\.?/gi, "Manufacturing")
+      .replace(/\bInds?\b\.?/gi, "Industries").replace(/\bIntl\b\.?/gi, "International");
+    if (long !== name) exact = byNsq(toNsq(long));
+    if (!exact.length && /\bLLP\b/i.test(name)) exact = byNsq(toNsq(name.replace(/\bLLP\b/i, "Limited Liability Partnership")));
+  }
   if (exact.length) {
     let rows = exact;
     if (wantLlp !== undefined) {
@@ -221,6 +229,8 @@ const LEGAL = new Set(["LIMITED", "LTD", "PRIVATE", "PVT", "LLP", "COMPANY", "CO
 /** Group companies: other entities whose names begin with the same distinctive brand. */
 export function groupOf(h: Hit): { brand: string; siblings: Hit[] } {
   let brand = brandOf(h.tokens);
+  // A dotted brand ("CULT.FIT", "PAYTM.COM") is one name: its group shares both parts.
+  if (/^[A-Z0-9]{2,}\.[A-Z]{2,}\b/i.test(h.name) && h.tokens.length > 1) brand = h.tokens.slice(0, 2);
   if (!brand.length || brand.join("").length < 4) return { brand: "", siblings: [] };
   const rowsOf = (b: string[]) => fts(b, 600).filter((r) => r.tokens.slice(0, b.length).join(" ") === b.join(" "));
   let rows = rowsOf(brand);
