@@ -1,6 +1,6 @@
 import type { CheckResult, LetterInput, Stats, Verdict } from "@shared/types";
 import { Download, Plus, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AddLetters } from "@/components/AddLetters";
 import { Footer } from "@/components/Footer";
 import { LetterDetail } from "@/components/LetterDetail";
@@ -110,7 +110,6 @@ export default function App() {
     getStats().then(setStats);
   }, []);
 
-  const all = useMemo(() => [...mine, ...(sample ?? [])], [mine, sample]);
   const show = (xs: Item[]) => (filter ? xs.filter((i) => i.r.verdict === filter) : xs);
 
   const submit = async (letters: (LetterInput & { name?: string })[]) => {
@@ -147,6 +146,7 @@ export default function App() {
             className="shrink-0"
             onClick={() => setAdding((a) => !a)}
             aria-expanded={adding}
+            aria-label={adding ? "Close" : "Add letters"}
           >
             {adding ? <X /> : <Plus />}
             <span className="hidden sm:inline">{adding ? "Close" : "Add letters"}</span>
@@ -160,7 +160,7 @@ export default function App() {
         )}
 
         <div className="mt-8">
-          <Counters items={all} filter={filter} setFilter={setFilter} />
+          <Counters items={mine.length ? mine : (sample ?? [])} filter={filter} setFilter={setFilter} />
         </div>
 
         {mine.length > 0 && (

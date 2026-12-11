@@ -47,8 +47,10 @@ async function olderBusiness(res: CheckResult): Promise<CheckResult> {
   const m = res.match;
   const start = res.extracted.start?.latest;
   // Large (₹100 crore paid up) or listed (CIN starting with L) companies only: their history is public.
-  if (i < 0 || !m || ((m.paid ?? 0) < 1e9 && !/^L/.test(m.id)) || !start || !llmEnabled()) return res;
-  const f = await llmFounded(m.name);
+  // A brand ("Flipkart") is dated as the business the letter names, whatever its first company's size.
+  const brand = res.matchedBy === "brand" && !!res.extracted.employer;
+  if (i < 0 || !m || ((m.paid ?? 0) < 1e9 && !/^L/.test(m.id) && !brand) || !start || !llmEnabled()) return res;
+  const f = await llmFounded(brand ? res.extracted.employer! : m.name);
   // Strictly earlier: "began 1994 as a newly incorporated bank" for a January 1994 start is no reason to soften the red.
   if (!f || f.year >= Number(start.slice(0, 4))) return res;
   const flags = res.flags.slice();

@@ -162,11 +162,12 @@ function Quick({ busy, onCheck }: { busy: boolean; onCheck: (employer: string, s
           onChange={(e) => setName(e.target.value)}
           onFocus={() => setFocus(true)}
           onBlur={() => setTimeout(() => setFocus(false), 150)}
+          onKeyDown={(e) => e.key === "Escape" && setFocus(false)}
           placeholder="As written on the letter"
           autoComplete="off"
         />
         {focus && hits.length > 0 && (
-          <ul className="bg-popover absolute top-full z-10 mt-1 w-full overflow-hidden rounded-lg border shadow-md">
+          <ul className="bg-popover z-10 mt-1 w-full overflow-hidden rounded-lg border shadow-md sm:absolute sm:top-full">
             {hits.slice(0, 6).map((h) => (
               <li key={h.id}>
                 <button

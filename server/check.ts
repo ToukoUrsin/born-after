@@ -10,12 +10,21 @@ import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
-  "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "not_found", "alias", "brand",
+  "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
   "near_name", "namesake", "status", "cluster", "start_future", "outside_register", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
 export const GRACE_DAYS = 31;
+
+/** "Just born": a company younger than this at the start date (five years). */
+export const JUST_BORN_DAYS = 1826;
+
+function rupees(n: number): string {
+  if (n >= 1e7) return `₹${(n / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 1 })} crore`;
+  if (n >= 1e5) return `₹${(n / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} lakh`;
+  return `₹${n.toLocaleString("en-IN")}`;
+}
 
 const LAW_CIN = "Companies Act 2013, s.12(3)(c): name, registered office and CIN on all business letters";
 const LAW_LLPIN = "LLP Act 2008, s.21: name, registered office and LLPIN on official correspondence";
@@ -160,6 +169,32 @@ export function bigKin(employer: string): Hit | null {
   );
   ok.sort((a, b) => shared(b) - shared(a) || (b.paid ?? 0) - (a.paid ?? 0));
   return ok[0] ?? null;
+}
+
+/** Edit distance between two strings (short company names only). */
+function lev(a: string, b: string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length]!;
+}
+
+/** The letter's name is a misspelling ("Servises", "Limted") or a cut-short form ("Hinduja Glo") of the registered name. */
+export function misspelt(written: string, reg: string): boolean {
+  const all = (s: string) => normName(s).split(" ").filter((t) => t && t !== "P");
+  const core = (s: string) => all(s).filter((t) => !/^(PRIVATE|PVT|LIMITED|LTD|LLP)$/.test(t));
+  // A misspelt legal form ("Limted", "Pvt Limitd") survives normName, which drops only the right spellings.
+  const legalSlip = (t: string) => t.length >= 5 && ["LIMITED", "PRIVATE"].some((w) => lev(t, w) <= 2);
+  const [a0, b] = [core(written), core(reg)];
+  const a = a0.filter((t) => !legalSlip(t));
+  if (a.length < a0.length && a.join("") === b.join("")) return true;
+  if (a.join("") === b.join("")) return false;
+  if (lev(all(written).join(""), all(reg).join("")) <= 2 || lev(a.join(""), b.join("")) <= 2) return true;
+  const i = a.length - 1;
+  return i >= 1 && a.slice(0, i).every((t, k) => b[k] === t) && !!b[i] && b[i] !== a[i] && b[i]!.startsWith(a[i]!);
 }
 
 export const verdictOf = (flags: Flag[]): Verdict =>
@@ -377,7 +412,16 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     const legal = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten);
     const cur = ex.alias.curated;
     const when = fmtDate(match.reg) || "date not recorded";
-    flags.push({
+    // "Tata Consultancy Servises", "Wipro Limted", "Hinduja Glo": the model reads past a misspelt or cut-short name,
+    // but a real employer's letterhead spells its own name right.
+    if (!cur && !ex.alias.reused && misspelt(ex.alias.asWritten, match.name)) {
+      flags.push({
+        level: "amber",
+        code: "near_name",
+        text: `"${ex.alias.asWritten}" is not how the register spells ${match.name} (registered ${when}). A misspelt or cut-short name of a real firm is a known trick: ask for the CIN and check it is this company.`,
+        source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
+      });
+    } else flags.push({
       level: cur ? (cur.kind === "brand" && legal ? "amber" : "green") : legal ? "amber" : "green",
       code: "alias",
       text: cur
@@ -420,7 +464,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "brand",
-      text: `${/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer ?? "") ? `No company of exactly the name "${ex.employer}" is on the register.` : `"${ex.employer}" is a brand, not a registered name.`} ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it; closest fit ${match.name}${match.status && match.status !== "Active" ? ` (${match.status})` : ""}${fits ? ", registered before the start date" : ""} — ask which entity ran payroll.`,
+      text: `${/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer ?? "") ? `No company of exactly the name "${ex.employer}" is on the register.` : `"${ex.employer}" is a brand, not a registered name.`} ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it. The oldest${fits ? " that existed by the start date" : ""} is ${match.name} (${[match.cls, match.state, match.status && match.status !== "Active" ? match.status : ""].filter(Boolean).join(", ")}); it may be an unrelated business — ask which entity ran payroll.`,
       source: `${regRow(match)} ${SOURCE_LINE}`,
     });
   }
@@ -503,6 +547,22 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     }
     if (!start) {
       flags.push({ level: "amber", code: "no_start", text: "No start date found on the letter.", source: "Letter text" });
+    }
+
+    // 6b. Just born: under five years old at the start date, with under ₹1 crore paid up. Fake-letter rackets register
+    // small new companies (₹1 lakh, the usual minimum) to issue letters; real startups look the same, so it is amber.
+    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && match.paid != null && match.paid < 1e7) {
+      const age = -daysBetween(start.latest, match.reg);
+      if (age >= -GRACE_DAYS && age < JUST_BORN_DAYS) {
+        const months = Math.max(0, Math.floor(age / 30.44));
+        const old = months < 1 ? "under a month" : months < 24 ? `${months} month${months === 1 ? "" : "s"}` : `${Math.floor(months / 12)} years ${months % 12} month${months % 12 === 1 ? "" : "s"}`;
+        flags.push({
+          level: "amber",
+          code: "just_born",
+          text: `${match.name} was ${old} old when the job started (incorporated ${fmtDate(match.reg)}) and has ${rupees(match.paid)} paid-up capital. Fake-letter rackets often use small new companies; so do real startups. Ask for payslips with PF deductions or the UAN service history.`,
+          source: regSource(match),
+        });
+      }
     }
 
     // 7. Status (a brand's closest fit may be an unrelated company: its status goes in the brand flag, not here)

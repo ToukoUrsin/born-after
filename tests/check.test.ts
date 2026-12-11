@@ -1,6 +1,6 @@
 // Register-backed checks on real MCA rows (needs data/mca.db).
 import { describe, expect, test } from "bun:test";
-import { checkLetter } from "../server/check.ts";
+import { misspelt, checkLetter } from "../server/check.ts";
 import { byId, resolveName } from "../server/register.ts";
 
 const letter = (employer: string, start: string, opts: { cin?: string; end?: string } = {}) =>
@@ -255,5 +255,19 @@ describe("legal form and common prefixes", () => {
   test("'Sri' does not tie an invented company to an unrelated large one", () => {
     const r = checkLetter({ id: "x", text: "Sri Lakshmi Facility Services Private Limited\nThis is to certify that Candidate 04 worked with Sri Lakshmi Facility Services Private Limited from 1 June 2016 to 31 May 2019 as Supervisor." });
     expect(r.flags.find((f) => f.code === "not_found")?.level).toBe("red");
+  });
+});
+
+describe("misspelt names of real firms", () => {
+  test("typos and cut-short names", () => {
+    expect(misspelt("Tata Consultancy Servises", "TATA CONSULTANCY SERVICES LIMITED")).toBe(true);
+    expect(misspelt("Wipro Limted", "WIPRO LIMITED")).toBe(true);
+    expect(misspelt("Hinduja Glo", "HINDUJA GLOBAL SOLUTIONS LIMITED")).toBe(true);
+  });
+  test("trade names and legal-form variants are not misspellings", () => {
+    expect(misspelt("Wipro Ltd", "WIPRO LIMITED")).toBe(false);
+    expect(misspelt("TCS", "TATA CONSULTANCY SERVICES LIMITED")).toBe(false);
+    expect(misspelt("HCL", "HCL TECHNOLOGIES LIMITED")).toBe(false);
+    expect(misspelt("Infosys", "INFOSYS LIMITED")).toBe(false);
   });
 });

@@ -56,6 +56,7 @@ export function inr(n: number | null | undefined): string {
 /** Short chip label for each flag code. */
 export const CHIP: Record<string, string> = {
   born_after: "Born after start",
+  just_born: "New small company",
   cin_other: "CIN of another company",
   cin_unknown: "CIN not on register",
   cin_year: "CIN year after start",

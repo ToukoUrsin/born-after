@@ -77,6 +77,7 @@ export interface Flag {
     | "cin_other"
     | "not_found"
     | "born_after"
+    | "just_born"
     | "group_restructure"
     | "outside_register"
     | "brand"
