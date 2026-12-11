@@ -53,6 +53,40 @@ export async function llmExtract(text: string): Promise<Partial<Extracted> | nul
   return out;
 }
 
+const latinCache = new Map<string, string | null>();
+/** An employer name written in Devanagari ("श्री साईं लॉजिस्टिक्स प्राइवेट लिमिटेड"), spelled in Latin letters the way the register writes it. */
+export async function llmLatin(name: string): Promise<string | null> {
+  if (!llmEnabled()) return null;
+  if (latinCache.has(name)) return latinCache.get(name)!;
+  let out: string | null = null;
+  try {
+    const res = await fetch(`${process.env.OPENAI_BASE_URL!.replace(/\/$/, "")}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+      body: JSON.stringify({
+        model: MODEL,
+        temperature: 0,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: 'An Indian company name is written in Devanagari. Write it in English letters as the Ministry of Corporate Affairs register would (e.g. "SHRI SAI LOGISTICS PRIVATE LIMITED"). Answer JSON only: {"name": string}' },
+          { role: "user", content: name.slice(0, 300) },
+        ],
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) {
+      const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+      const raw = body.choices?.[0]?.message?.content ?? "";
+      const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+      if (typeof j.name === "string" && /^[A-Za-z0-9 .,&'()-]{3,}$/.test(j.name.trim())) out = j.name.trim();
+    }
+  } catch {
+    out = null;
+  }
+  latinCache.set(name, out);
+  return out;
+}
+
 /** Fill only the gaps the rules left. */
 export function mergeLlm(ex: Extracted, llm: Partial<Extracted> | null): Extracted {
   if (!llm) return ex;

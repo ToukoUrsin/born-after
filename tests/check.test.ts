@@ -212,6 +212,20 @@ describe("frontline and renamed employers", () => {
     expect(r.verdict).toBe("check");
     expect(codes(r)).toContain("amber:namesake");
   });
+  test("one letter off a big company's name is flagged as a lookalike", () => {
+    const r = checkLetter({ id: "x", text: "This is to certify that Mr. Ajit was employed with Infosis Technologies Limited from 2018 to 2020 as software engineer." });
+    expect(codes(r)).toContain("amber:near_name");
+    expect(r.flags.find((f) => f.code === "near_name")!.text).toContain("INFOSYS LIMITED");
+  });
+  test("a '<brand> Technologies Limited' missing from the export, with older same-word entities, is amber", () => {
+    const r = checkLetter({ id: "x", text: "This is to certify that Ms. Kavya worked at Allsec Technologies Limited, Chennai as Customer Support Executive from 1 June 2014 to 30 May 2017." });
+    expect(codes(r)).toContain("amber:not_found");
+    expect(codes(r)).not.toContain("red:not_found");
+  });
+  test("'in our showroom' is not read as the employer", () => {
+    const r = checkLetter({ id: "x", text: "SHARMA ELECTRONICS\n(Prop. Ramesh Sharma)\nThis is to certify that Mr. Vikas worked as Sales Executive in our showroom from 2015 to 2018.\nFor Sharma Electronics" });
+    expect(r.extracted.employer).toBe("Sharma Electronics");
+  });
   test("a partnership firm missing from the register says to check its GST registration", () => {
     const r = checkLetter({ id: "x", text: "This is to certify that Mr. Imran worked as driver with Royal Transport Company (partnership firm) from 2010 to 2014." });
     expect(r.extracted.employer).toBe("Royal Transport Company");

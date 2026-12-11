@@ -52,6 +52,8 @@ function employerCandidates(text: string): Cand[] {
   const push = (raw: string, at: number, weight: number) => {
     const name = clean(raw);
     if (name.length < 3 || /^(us|our|the\s+company|this\s+company|the\s+organi[sz]ation)$/i.test(name)) return;
+    // "worked as Sales Executive in our showroom": a place in the firm, not its name.
+    if (/^(our|this|the|your|his|her|their|its)\s+(\w+\s+)?(showroom|shop|store|office|branch|outlet|factory|plant|warehouse|godown|unit|department|division|team|firm|establishment|premises|site)s?$/i.test(name)) return;
     if (!/[a-z]{2}/i.test(name)) return;
     const offset = raw.indexOf(name.slice(0, 3));
     const s = at + Math.max(0, offset);

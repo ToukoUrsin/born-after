@@ -4,7 +4,7 @@ import { decodeCin } from "./cin.ts";
 import { daysBetween, fmtDate, parseDate } from "./dates.ts";
 import { extract } from "./extract.ts";
 import { normName, nsq } from "./normalise.ts";
-import { ACCEPT, byId, fts, ftsBig, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
+import { ACCEPT, bigFirstWords, byId, fts, ftsBig, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
 import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
@@ -61,6 +61,40 @@ export function isGroupPeer(match: Company, s: Company): boolean {
 
 /** Entities that often continue an older body under a new registration: the register date is not the employer's birth. */
 /** Entities whose name starts with the same rare first word (at most 6 on the whole register). */
+/** True when a and b differ by one letter: one substitution, insertion, deletion or swap of neighbours. */
+export function oneOff(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  if (a.length === b.length) {
+    const d = [...a].map((c, i) => (c === b[i] ? -1 : i)).filter((i) => i >= 0);
+    return d.length === 1 || (d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]);
+  }
+  const [s, l] = a.length < b.length ? [a, b] : [b, a];
+  for (let i = 0; i < l.length; i++) if (l.slice(0, i) + l.slice(i + 1) === s) return true;
+  return false;
+}
+
+/** A large live company whose first word is one letter off the letter's ("Infosis" / INFOSYS). */
+function lookalikeOf(employer: string): Hit | null {
+  const [first = "", ...rest] = normName(employer).split(" ");
+  if (first.length < 6 || GENERIC.has(first)) return null;
+  const big = bigFirstWords();
+  if (big.has(first)) return null;
+  // The rest of the name must fit the big company too ("Infosis Technologies" / INFOSYS), so "Sharma Electronics" is not SHARDA CROPCHEM.
+  const own = rest.filter((t) => !GENERIC.has(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t));
+  for (const [w, h] of big) if (oneOff(first, w) && own.every((t) => h.tokens.includes(t))) return h;
+  return null;
+}
+
+/** An entity on the register that shares the letter's distinctive first word and already existed at the start date. */
+function olderKin(employer: string, start?: string): Hit | null {
+  const [first = "", ...rest] = normName(employer).split(" ");
+  if (first.length < 5 || GENERIC.has(first)) return null;
+  // Only "<brand> Technologies Limited"-style names: any other distinctive word must itself be on the register.
+  if (rest.some((t) => !GENERIC.has(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t))) return null;
+  const rows = ftsBig([first], 0, 60).filter((r) => r.tokens[0] === first && !!r.reg && (!start || r.reg <= start));
+  return rows.sort((a, b) => (b.paid ?? 0) - (a.paid ?? 0))[0] ?? null;
+}
+
 function familyOf(employer: string): Hit[] {
   const first = normName(employer).split(" ")[0] ?? "";
   if (first.length < 6) return [];
@@ -242,6 +276,17 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
   // 5b. Not on the register
   const kin = ex.employer && !match ? familyOf(ex.employer) : [];
+  const look = ex.employer && !match && !ex.firm ? lookalikeOf(ex.employer) : null;
+  if (look) {
+    flags.push({
+      level: "amber",
+      code: "near_name",
+      text: `"${ex.employer}" is one letter off ${look.name}, a large registered company. Lookalike names of real firms are a known trick: ask for the CIN and check it is this company.`,
+      source: `${regRow(look)} ${SOURCE_LINE}`,
+    });
+  }
+  const legalForm = !!ex.employer && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer);
+  const older = ex.employer && !match && legalForm && !look ? olderKin(ex.employer, start?.latest) : null;
   if (ex.employer && !match && ex.firm) {
     flags.push({
       level: "amber",
@@ -263,6 +308,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       code: "not_found",
       text: `No company of this exact name is on the register, but ${k.name} (registered ${fmtDate(k.reg) || "date not recorded"}) shares its main words. Large employers are often renamed and the register shows current names only: ask for the CIN, which stays the same after a rename.`,
       source: `${regRow(k)} ${SOURCE_LINE}`,
+    });
+  } else if (ex.employer && !match && older) {
+    flags.push({
+      level: "amber",
+      code: "not_found",
+      text: `No company of this exact name is on the register, but ${older.name} (registered ${fmtDate(older.reg) || "date not recorded"}) shares its first word and existed by the start date. Companies that merged into another or were renamed leave the register under their old name: ask for the CIN.`,
+      source: `${regRow(older)} ${SOURCE_LINE}`,
     });
   } else if (ex.employer && !match && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer)) {
     flags.push({
