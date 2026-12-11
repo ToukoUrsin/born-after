@@ -4,7 +4,7 @@ import { decodeCin } from "./cin.ts";
 import { daysBetween, fmtDate, parseDate } from "./dates.ts";
 import { extract } from "./extract.ts";
 import { normName, nsq } from "./normalise.ts";
-import { ACCEPT, bigFirstWords, byId, fts, ftsBig, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
+import { ACCEPT, bigFirstIds, byId, fts, ftsBig, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
 import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
@@ -77,11 +77,15 @@ export function oneOff(a: string, b: string): boolean {
 function lookalikeOf(employer: string): Hit | null {
   const [first = "", ...rest] = normName(employer).split(" ");
   if (first.length < 6 || GENERIC.has(first)) return null;
-  const big = bigFirstWords();
+  const big = bigFirstIds();
   if (big.has(first)) return null;
   // The rest of the name must fit the big company too ("Infosis Technologies" / INFOSYS), so "Sharma Electronics" is not SHARDA CROPCHEM.
   const own = rest.filter((t) => !GENERIC.has(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t));
-  for (const [w, h] of big) if (oneOff(first, w) && own.every((t) => h.tokens.includes(t))) return h;
+  for (const [w, id] of big) {
+    if (!oneOff(first, w)) continue;
+    const h = byId(id);
+    if (h && own.every((t) => h.tokens.includes(t))) return h;
+  }
   return null;
 }
 

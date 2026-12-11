@@ -103,14 +103,21 @@ export function ftsBig(tokens: string[], minPaid: number, limit = 40): Hit[] {
 }
 
 /** First words of large live companies (paid-up ₹50 crore or more), for spotting one-letter-off lookalikes such as "Infosis". */
-let bigFirst: Map<string, Hit> | null = null;
-export function bigFirstWords(): Map<string, Hit> {
+// Scanning 3.9M rows for them blocks a 512 MB machine for seconds, so the list is shipped as data-cache/bigfirst.json
+// (scripts/bigfirst.ts) and each company row is read by CIN only when a lookalike is found.
+const BIGFIRST_FILE = process.env.BIGFIRST_FILE ?? "data-cache/bigfirst.json";
+let bigFirst: Map<string, string> | null = null;
+export function bigFirstIds(): Map<string, string> {
   if (bigFirst) return bigFirst;
-  bigFirst = new Map();
-  const rows = (q("SELECT * FROM co WHERE paid >= 5e8 AND status = 'Active' ORDER BY paid DESC").all() as Row[]).map(toHit);
-  for (const h of rows) {
-    const w = h.tokens[0];
-    if (w && w.length >= 5 && !bigFirst.has(w)) bigFirst.set(w, h);
+  try {
+    bigFirst = new Map(Object.entries(JSON.parse(require("node:fs").readFileSync(BIGFIRST_FILE, "utf8")) as Record<string, string>));
+  } catch {
+    bigFirst = new Map();
+    const rows = (q("SELECT * FROM co WHERE paid >= 5e8 AND status = 'Active' ORDER BY paid DESC").all() as Row[]).map(toHit);
+    for (const h of rows) {
+      const w = h.tokens[0];
+      if (w && w.length >= 5 && !bigFirst.has(w)) bigFirst.set(w, h.id);
+    }
   }
   return bigFirst;
 }
