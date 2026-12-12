@@ -102,6 +102,16 @@ export function ftsBig(tokens: string[], minPaid: number, limit = 40): Hit[] {
   ).map(toHit);
 }
 
+/** Rows whose first word starts with a two-letter prefix and that contain the given words (FTS5 prefix query). */
+export function ftsPrefix(prefix: string, tokens: string[], limit = 200): Hit[] {
+  const qy = [`${prefix.replace(/[^A-Z]/gi, "").toUpperCase()}*`, ...tokens.map((t) => `"${t.replace(/"/g, "")}"`)].join(" ");
+  try {
+    return (q("SELECT co.* FROM fts JOIN co ON co.rid = fts.rowid WHERE fts MATCH ? LIMIT ?").all(qy, limit) as Row[]).map(toHit);
+  } catch {
+    return [];
+  }
+}
+
 /** First words of large live companies (paid-up ₹50 crore or more), for spotting one-letter-off lookalikes such as "Infosis". */
 // Scanning 3.9M rows for them blocks a 512 MB machine for seconds, so the list is shipped as data-cache/bigfirst.json
 // (scripts/bigfirst.ts) and each company row is read by CIN only when a lookalike is found.

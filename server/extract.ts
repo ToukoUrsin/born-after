@@ -30,6 +30,8 @@ function clean(name: string): string {
     .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
     .replace(/\s*\((?:a\s+)?(?:sole\s+)?(?:proprietor|partnership|registered\s+firm)[^)]*\)?\s*$/i, "")
     .replace(/\s*\([^)]*$/, "")
+    // "Ekart Logistics in Hyderabad": the city is not part of the name.
+    .replace(/(?<!\b(?:Bank|Corporation|Authority|Board|Bureau|Institute))\s+(?:in|at)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?$/, "")
     // "Zepto dark store, Andheri": the site, not the employer's name.
     .replace(/\s+(?:dark\s+store|warehouse|fulfil?l?ment\s+cent(?:er|re)|sort(?:ing)?\s+cent(?:er|re)|delivery\s+hub|hub|branch(?:\s+office)?|regional\s+office|head\s+office)$/i, (m, off, s: string) => (hasSuffix(s) ? m : ""))
     .replace(/(?<!\b(?:pvt|ltd|co|inc|corp))\.+$/i, "")
@@ -65,7 +67,7 @@ function employerCandidates(text: string): Cand[] {
     // "employed with our organisation": the letter's own word for itself, not a name; the letterhead names it.
     if (name.length < 3 || /^(us|(?:our|this|the|your)(?:\s+(?:esteemed|reputed|above|said))?\s+(?:company|organi[sz]ation|firm|concern|establishment|group|institution|employer|enterprise))$/i.test(name)) return;
     // "worked as Sales Executive in our showroom": a place in the firm, not its name.
-    if (/^(our|this|the|your|his|her|their|its)\s+(\w+\s+)?(showroom|shop|store|office|branch|outlet|factory|plant|warehouse|godown|unit|department|division|team|firm|establishment|premises|site|hub|cent(?:er|re)|depot|location|facility|campus|project|client)s?\b/i.test(name)) return;
+    if (/^(our|this|the|your|his|her|their|its)\s+(\w+\s+){0,3}(showroom|shop|store|office|branch|outlet|factory|plant|warehouse|godown|unit|department|division|team|firm|establishment|premises|site|hub|cent(?:er|re)|depot|location|facility|campus|project|client)s?\b/i.test(name)) return;
     // "worked at a call center in Noida": a description, not a name. A bare legal form ("LIMITED") is not a name either.
     if (/^(a|an)\s+[a-z]/.test(name) || /^(?:private|pvt\.?|limited|ltd\.?|llp|co\.?|company|\s)+$/i.test(name)) return;
     if (!/[a-z]{2}/i.test(name)) return;
@@ -121,7 +123,7 @@ function employerCandidates(text: string): Cand[] {
   // Letterhead: one of the first non-empty lines
   // A letter written by the employer itself ("worked with us", "in our organisation") names it on the letterhead, often
   // with no legal form: "Vijay Sales Corp", "Big Bazaar, Andheri West, Mumbai".
-  const firstPerson = /\b(with\s+us|for\s+us|in\s+our|at\s+our|our\s+(?:organi[sz]ation|company|firm|concern|establishment|store|shop|branch|office|agency|group)|(?:worked|working|employed|served|joined)\s+as)\b/i.test(text);
+  const firstPerson = /\b(with\s+us|for\s+us|in\s+our|at\s+our|our\s+(?:organi[sz]ation|company|firm|concern|establishment|store|shop|branch|office|agency|group)|(?:worked|working|employed|served|joined)\s+as|certify\s+that)\b/i.test(text);
   let pos = 0, seen = 0;
   for (const line of text.split("\n")) {
     const t = line.trim();
@@ -135,8 +137,9 @@ function employerCandidates(text: string): Cand[] {
       // A sentence on the first line ("Ye pramanit kiya jata hai ki … Limited mein") is not a letterhead.
       if (head.split(/\s+/).filter((w) => /^[a-z]/.test(w) && !/^(and|of|the|for|&)$/.test(w)).length >= 3) { pos += line.length + 1; continue; }
       const bareHead = head.replace(/^m\s*\/\s*s\.?\s*/i, "").replace(/\s*\([^)]*\)?\s*$/, "");
+      const upperHead = head === head.toUpperCase() && /[A-Z]{3}/.test(head);
       const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’]*(?:\s+[A-Za-z0-9&.'’()]+){0,5}$/.test(bareHead) && /[a-z]/.test(head) && !/:$/.test(head);
-      if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || titled) && seen === 1))) {
+      if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || upperHead || titled) && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
       }
     }

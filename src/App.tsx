@@ -132,7 +132,6 @@ export default function App() {
     setMine((m) => [...batch, ...m.filter((i) => !fresh.has(key(i)) && !fresh.has(same(i)))].sort((a, b) => byVerdict(a.r, b.r)));
     setAdding(false);
     setFilter(null);
-    if (items.length === 1) openItem(items[0]);
   };
 
   return (

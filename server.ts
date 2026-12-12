@@ -5,9 +5,65 @@ import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.t
 import { extract } from "./server/extract.ts";
 import { hasDevanagari, hinglish, latinise, looksHinglish, originalOf } from "./server/indic.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
-import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
+import { bigFirstIds, fts, ftsPrefix, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated, successorOf } from "./server/alias.ts";
 import { normName, nsq } from "./server/normalise.ts";
+
+// A name spelled in Latin letters from an Indian script ("Teliparphormens", "Bayokan", "Hundai") rarely matches the
+// register's English spelling. Its consonant skeleton (vowels, y and w dropped; ph = f, c/q = k, v = w) usually does:
+// the first word is swapped for the large company's word with the same skeleton, and the person's words before the name
+// ("Shri Ravi Avaru … Biocon Limited") are dropped when a shorter tail is on the register. Only exact register matches count.
+// Tamil writes t/d, k/g, p/b with one letter each, and Bengali writes v as b, so those pairs share a skeleton letter.
+const skel = (w: string) => w.toUpperCase().replace(/C(?=[EIY])/g, "S").replace(/PH/g, "F").replace(/TH/g, "T").replace(/SH/g, "S").replace(/[CQG]/g, "K").replace(/D/g, "T").replace(/[BV]/g, "P").replace(/Z/g, "S").replace(/(?!^)[AEIOUYWH]/g, "").replace(/^[AEIOU]/, "A").replace(/(.)\1+/g, "$1");
+const VOCAB = "MOTOR MOTORS INDIA GLOBAL SERVICES SOLUTIONS TECHNOLOGIES TECHNOLOGY FINANCE FINANCIAL LOGISTICS RETAIL SYSTEMS SOFTWARE INFOTECH CONSULTANCY PHARMA PHARMACEUTICALS HEALTHCARE INDUSTRIES ENTERPRISES TRADERS BANK INSURANCE CAPITAL BUSINESS PROCESS OUTSOURCING COMMUNICATIONS ENGINEERING CONSTRUCTION FOODS ELECTRONICS ELECTRICALS AUTOMOTIVE TEXTILES STEEL POWER ENERGY TELECOM MEDIA DIGITAL LABS INTERNATIONAL NATIONAL CORPORATION COMPANY PRIVATE LIMITED TRANSPORT EXPRESS COURIER HOSPITALS HOTELS MARKETING".split(" ");
+const vocabBySkel = new Map(VOCAB.map((w) => [skel(w), w] as const));
+const fixWord = (t: string) => { const v = vocabBySkel.get(skel(t)); return v && skel(t).length >= 3 ? v[0] + v.slice(1).toLowerCase() : t; };
+let bigSkel: Map<string, string[]> | null = null;
+function skelWord(w: string): string[] {
+  if (!bigSkel) {
+    bigSkel = new Map();
+    for (const k of bigFirstIds().keys()) { const s = skel(k); if (s.length >= 3) bigSkel.set(s, [...(bigSkel.get(s) ?? []), k]); }
+  }
+  return bigSkel.get(skel(w)) ?? [];
+}
+const GENERIC_HEAD = /^(INDIA|INDIAN|BHARAT|GLOBAL|NATIONAL|INTERNATIONAL|SERVICES?|SOLUTIONS?|TECHNOLOGIES|TECHNOLOGY|LIMITED|LTD|PRIVATE|PVT|COMPANY|CORPORATION|AND|OF|THE)$/i;
+/** First words on the register that start like this one and share its skeleton, among names with the same later words. */
+function registerFirst(first: string, rest: string[]): string[] {
+  const own = rest.map((t) => t.toUpperCase()).filter((t) => /^[A-Z]{3,}$/.test(t) && !/^(PRIVATE|LIMITED|LTD|PVT|LLP)$/.test(t)).slice(0, 2);
+  const f = first.toUpperCase().replace(/[^A-Z]/g, "");
+  if (f.length < 4) return [];
+  const want = skel(f), out = new Set<string>();
+  const pre = [f.slice(0, 3)];
+  if (/[AEIOU]/.test(f[1]!)) pre.push(f[0]! + "Y" + f[1]!, f[0]! + (f[1] === "I" ? "E" : f[1] === "E" ? "I" : f[1] === "U" ? "O" : f[1] === "O" ? "U" : "A") + f[2]!);
+  for (const p of pre) {
+    for (const h of ftsPrefix(p, own, 1500)) { const w = h.tokens[0]; if (w && skel(w) === want) out.add(w); }
+  }
+  return [...out];
+}
+function byRegister(name: string, start?: string): string {
+  const words = name.replace(/^M\/s\.?\s+/i, "").split(/\s+/).filter(Boolean).map((t, i) => (i === 0 ? t : fixWord(t)));
+  // Several spellings can share a skeleton (Hunday: HYUNDAI and HONDA); the one whose letters are closest wins.
+  const big = (s: string) => { const u = s.toUpperCase().replace(/Y/g, "I"); const out = new Set<string>(); for (let i = 0; i + 1 < u.length; i++) out.add(u.slice(i, i + 2)); return out; };
+  const dice = (x: string, y: string) => { const A = big(x), B = big(y); let n = 0; for (const z of A) if (B.has(z)) n++; return (2 * n) / Math.max(1, A.size + B.size); };
+  // Longest tail first: "Hyundai Motor India Limited" before "Motor India Limited".
+  for (let k = 0; k < Math.min(words.length - 1, 7); k++) {
+    const tail = words.slice(k);
+    if (GENERIC_HEAD.test(tail[0]!)) continue;
+    const own = tail[0]!.toUpperCase();
+    // A trimmed tail must start with a distinctive word: "Chennai Retail …" is not "Retail …".
+    if (k > 0 && VOCAB.includes(own)) continue;
+    const cands = [own, ...new Set([...skelWord(tail[0]!), ...registerFirst(tail[0]!, tail.slice(1))])];
+    let best: { t: string; s: number } | null = null;
+    for (const w of cands) {
+      const t = [w === own ? tail[0]! : w[0] + w.slice(1).toLowerCase(), ...tail.slice(1)].join(" ");
+      if (resolveName(t, start).via !== "exact") continue;
+      const s = w === own ? 2 : dice(w, own);
+      if (s >= 0.15 && (!best || s > best.s)) best = { t, s };
+    }
+    if (best) return best.t;
+  }
+  return name;
+}
 
 const PORT = Number(process.env.PORT ?? 8080);
 const DIST = path.resolve(import.meta.dir, "dist");
@@ -31,9 +87,10 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       // A Hindi letter the rules (and the model, when it answers) could not read: put its Devanagari words in Latin
       // letters with a word list and a plain transliteration, and read it again with the same rules.
       // Hinglish ("humari company X mein … se … tak"): the same phrases in English, read again.
-      if ((!ex.employer || !ex.start) && l.text && looksHinglish(l.text)) {
+      if (l.text && looksHinglish(l.text) && (!ex.employer || !ex.start || /\b(humari|hamari|hamaari|kampni|mein)\b/i.test(ex.employer))) {
         const hx = extract(hinglish(l.text));
-        ex = { ...ex, ...(!ex.employer && hx.employer ? { employer: hx.employer } : {}), ...(!ex.start && hx.start ? { start: hx.start } : {}), ...(!ex.end && hx.end ? { end: hx.end } : {}), ...(!ex.designation && hx.designation ? { designation: hx.designation } : {}) };
+        const bad = !ex.employer || /\b(humari|hamari|hamaari|kampni|mein)\b/i.test(ex.employer);
+        ex = { ...ex, ...(bad && hx.employer ? { employer: hx.employer } : {}), ...(!ex.start && hx.start ? { start: hx.start } : {}), ...(!ex.end && hx.end ? { end: hx.end } : {}), ...(!ex.designation && hx.designation ? { designation: hx.designation } : {}) };
       }
       if ((!ex.employer || !ex.start) && l.text && hasDevanagari(l.text)) {
         const lt = latinise(l.text);
@@ -41,15 +98,10 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
         const add: Partial<Extracted> = {};
         if (!ex.employer && lx.employer) {
           // "Shri Manjunath Avaru Infosys Limited": the person's words before the name; keep the longest tail the register knows.
-          const words = lx.employer.split(/\s+/);
-          let best = lx.employer;
-          for (let k = 1; k < Math.min(words.length - 1, 6); k++) {
-            const tail = words.slice(k).join(" ");
-            if (resolveName(tail, lx.start?.latest).via === "exact") { best = tail; break; }
-          }
-          lx.employer = best;
+          const raw0 = lx.employer;
+          lx.employer = byRegister(lx.employer, lx.start?.latest);
           add.employer = lx.employer;
-          const orig = originalOf(lx.employer.replace(/^M\/s\.?\s+/i, ""), lt.words);
+          const orig = originalOf(lx.employer.replace(/^M\/s\.?\s+/i, ""), lt.words) ?? originalOf(raw0.replace(/^M\/s\.?\s+/i, ""), lt.words);
           if (orig && hasDevanagari(orig)) add.latinFrom = orig;
           if (lx.firm && !ex.firm) add.firm = lx.firm;
         }
@@ -64,7 +116,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
         if (latin) ex = { ...ex, employer: latin, latinFrom: ex.employer, via: "llm" };
         else if (hasDevanagari(ex.employer)) {
           const lt = latinise(ex.employer).text.replace(/^M\/s\.?\s+/i, "").replace(/\s+/g, " ").trim();
-          if (lt && !INDIC.test(lt)) ex = { ...ex, employer: lt, latinFrom: ex.employer };
+          if (lt && !INDIC.test(lt)) ex = { ...ex, employer: byRegister(lt, ex.start?.latest), latinFrom: ex.employer };
         }
       }
       const res = takenOver(await olderBusiness(checkExtracted(String(l.id), ex)));

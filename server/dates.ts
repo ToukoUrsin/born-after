@@ -38,7 +38,25 @@ export function parseDate(s: string): DateValue | null {
 }
 
 /** All dates in a text, with spans, most specific forms first and non-overlapping. */
+const UNITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+function under100(s: string): number | null {
+  const t = s.toLowerCase().replace(/-/g, " ").trim().split(/\s+/);
+  if (t.length === 1) { const u = UNITS.indexOf(t[0]!); if (u >= 0) return u; const d = TENS.indexOf(t[0]!); return d >= 2 ? d * 10 : null; }
+  if (t.length === 2) { const d = TENS.indexOf(t[0]!), u = UNITS.indexOf(t[1]!); return d >= 2 && u >= 1 && u <= 9 ? d * 10 + u : null; }
+  return null;
+}
+/** "two thousand eleven", "two thousand and fifteen", "nineteen ninety-eight" written as digits, padded to the same length. */
+export function spelledYears(text: string): string {
+  const W = String.raw`(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[\s-]+(?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|one|two|three|four|five|six|seven|eight|nine`;
+  const pad = (m: string, y: number) => String(y) + " ".repeat(Math.max(0, m.length - 4));
+  return text
+    .replace(new RegExp(String.raw`\btwo\s+thousand(?:\s+and)?(?:\s+(${W}))?\b`, "gi"), (m, r) => { const n = r ? under100(r) : 0; return n == null ? m : pad(m, 2000 + n); })
+    .replace(new RegExp(String.raw`\bnineteen\s+(${W})\b`, "gi"), (m, r) => { const n = under100(r); return n == null || n < 10 ? m : pad(m, 1900 + n); });
+}
+
 export function findDates(text: string, allowBareYear = false): FoundDate[] {
+  text = spelledYears(text);
   const out: FoundDate[] = [];
   const taken: [number, number][] = [];
   const free = (a: number, b: number) => taken.every(([x, y]) => b <= x || a >= y);
@@ -56,7 +74,7 @@ export function findDates(text: string, allowBareYear = false): FoundDate[] {
   // 2020-02-29
   run(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (m) => makeDate(+m[1], +m[2], +m[3], m[0]));
   // 29 February 2020, 29th Feb, 2020, 29-Feb-2020, 1st day of June 2015
-  run(new RegExp(String.raw`\b(\d{1,2})(?:st|nd|rd|th)?(?:\s+day\s+of)?[\s-]+${MON}\.?[\s,-]+(\d{4})\b`, "gi"), (m) =>
+  run(new RegExp(String.raw`\b(\d{1,2})(?:st|nd|rd|th)?(?:\s+(?:day\s+)?of)?[\s-]+${MON}\.?[\s,-]+(\d{4})\b`, "gi"), (m) =>
     makeDate(+m[3], monthOf(m[2]), +m[1], m[0]),
   );
   // Feb 29, 2020 / February 29th 2020
@@ -65,6 +83,8 @@ export function findDates(text: string, allowBareYear = false): FoundDate[] {
   );
   // February 2020 / Feb'20 is not accepted (two-digit years are ambiguous)
   run(new RegExp(String.raw`\b${MON}\.?,?\s+(\d{4})\b`, "gi"), (m) => makeDate(+m[2], monthOf(m[1]), null, m[0]));
+  // 2016 December (Tamil and other Indian-language order: year, then month)
+  run(new RegExp(String.raw`\b((?:19|20)\d{2})\s+${MON}\b`, "gi"), (m) => makeDate(+m[1], monthOf(m[2]), null, m[0]));
   // Jun'17, Jan’19: an apostrophe marks a two-digit year (20xx up to next year, else 19xx).
   const yy = (s: string) => { const n = +s; const now = new Date().getUTCFullYear() % 100; return n <= now + 1 ? 2000 + n : 1900 + n; };
   run(new RegExp(String.raw`\b${MON}\.?\s*['’‘](\d{2})\b`, "gi"), (m) => makeDate(yy(m[2]), monthOf(m[1]), null, m[0]));

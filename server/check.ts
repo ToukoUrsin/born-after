@@ -436,6 +436,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const outside = ex.employer && !match ? outsideRegister(ex.employer) : null;
   if (outside) {
     flags.push({ level: "green", code: "outside_register", text: outsideText[outside], source: `Letter text. ${SOURCE_LINE}` });
+  } else if (ex.employer && match && ex.latinFrom && !flags.some((f) => f.code === "alias")) {
+    flags.push({
+      level: "green",
+      code: "alias",
+      text: `The letter writes the employer in an Indian script ("${ex.latinFrom}"); it was spelled in English letters and found on the register as ${match.name}. Check the spelling matches if anything else looks off.`,
+      source: `${regRow(match)} ${SOURCE_LINE}`,
+    });
   } else if (ex.employer && !match && ex.latinFrom) {
     flags.push({
       level: "amber",
