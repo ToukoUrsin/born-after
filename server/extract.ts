@@ -99,8 +99,10 @@ function employerCandidates(text: string): Cand[] {
   }
 
   // "For X" sign-off line
-  for (const m of text.matchAll(/^[ \t]*for[ \t]+(?:and\s+on\s+behalf\s+of[ \t]+)?(.+)$/gim)) {
+  // "For and on behalf of" (or "On behalf of") may end its line, with the company on the next one.
+  for (const m of text.matchAll(/^[ \t]*(?:for[ \t]+(?:and[ \t]+)?on[ \t]+behalf[ \t]+of|on[ \t]+behalf[ \t]+of|for\b)[ \t,:]*(?:\r?\n[ \t]*)?(.+)$/gim)) {
     const raw = m[1];
+    if (/^(and\s+)?on\s+behalf\b/i.test(raw)) continue;
     if (/^(the\s+period|a\s+period|any|further|your|his|her|their|all|this|period|future)\b/i.test(raw)) continue;
     const at = m.index! + m[0].length - raw.length;
     const n = nameAt(raw);
@@ -108,6 +110,9 @@ function employerCandidates(text: string): Cand[] {
   }
 
   // Letterhead: one of the first non-empty lines
+  // A letter written by the employer itself ("worked with us", "in our organisation") names it on the letterhead, often
+  // with no legal form: "Vijay Sales Corp", "Big Bazaar, Andheri West, Mumbai".
+  const firstPerson = /\b(with\s+us|for\s+us|in\s+our|at\s+our|our\s+(?:organi[sz]ation|company|firm|concern|establishment|store|shop|branch|office|agency|group))\b/i.test(text);
   let pos = 0, seen = 0;
   for (const line of text.split("\n")) {
     const t = line.trim();
@@ -116,8 +121,10 @@ function employerCandidates(text: string): Cand[] {
       const upper = t === t.toUpperCase() && /[A-Z]{3}/.test(t);
       // "S.R. Batliboi & Co. LLP (member firm of EY)", "ONGC Ltd (ONGC), Dehradun": the name ends at its legal form.
       const legal = t.match(/^(.{2,80}?\b(?:Private\s+Limited|Pvt\.?\s*Ltd\.?|Limited|Ltd\.?|LLP))(?=[\s,.(]|$)/i);
-      const head = legal && !hasSuffix(t) ? legal[1] : t;
-      if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || (upper && seen === 1))) {
+      // Without a legal form the name ends at the first comma or dash: the rest is the address.
+      const head = legal && !hasSuffix(t) ? legal[1] : !legal && seen === 1 ? t.split(/\s*,\s*|\s+[-–|]\s+/)[0].replace(/\.$/, "") : t;
+      const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’]*(?:\s+[A-Za-z0-9&.'’()]+){0,5}$/.test(head) && /[a-z]/.test(head) && !/:$/.test(head);
+      if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || titled) && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
       }
     }
@@ -153,6 +160,10 @@ type Role = "start" | "end" | "issue" | null;
 function roleOf(text: string, d: FoundDate): Role {
   const before = text.slice(Math.max(0, d.start - 60), d.start);
   if (ISSUE_KW.test(before)) return "issue";
+  // "is relieved from the services of the company at the close of business hours on 31st March 2019": the date that
+  // closes a sentence about relieving ends the job, however far the verb is.
+  const sent0 = text.slice(0, d.start).split(/[.\n](?=\s)|\n/).pop() ?? "";
+  if (/\b(relieved|relieving|last\s+working\s+day)\b/i.test(sent0) && /\b(on|close\s+of\s+(?:business|working)(?:\s+hours)?)\s*(?:of\s+|on\s+)?$/i.test(sent0) && !/\b(joined|joining|appointed|doj|from)\b/i.test(sent0.replace(/relieved\s+from/gi, ""))) return "end";
   const last = (re: RegExp) => {
     let i = -1, w = "";
     for (const m of before.matchAll(re)) (i = m.index! + m[0].length), (w = m[0]);

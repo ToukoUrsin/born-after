@@ -3,6 +3,7 @@ import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
+import { hasDevanagari, latinise, originalOf } from "./server/indic.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated, successorOf } from "./server/alias.ts";
@@ -27,10 +28,31 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
         : raw;
       let ex = mergeFields(extract(l.text ?? ""), l.fields);
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
+      // A Hindi letter the rules (and the model, when it answers) could not read: put its Devanagari words in Latin
+      // letters with a word list and a plain transliteration, and read it again with the same rules.
+      if ((!ex.employer || !ex.start) && l.text && hasDevanagari(l.text)) {
+        const lt = latinise(l.text);
+        const lx = extract(lt.text);
+        const add: Partial<Extracted> = {};
+        if (!ex.employer && lx.employer) {
+          add.employer = lx.employer;
+          const orig = originalOf(lx.employer.replace(/^M\/s\.?\s+/i, ""), lt.words);
+          if (orig && hasDevanagari(orig)) add.latinFrom = orig;
+          if (lx.firm && !ex.firm) add.firm = lx.firm;
+        }
+        if (!ex.start && lx.start) add.start = lx.start;
+        if (!ex.end && lx.end) add.end = lx.end;
+        if (!ex.designation && lx.designation) add.designation = lx.designation;
+        if (Object.keys(add).length) ex = { ...ex, ...add };
+      }
       // A name in an Indian script cannot match the register, which is in Latin letters.
       if (ex.employer && INDIC.test(ex.employer)) {
         const latin = await llmLatin(ex.employer);
         if (latin) ex = { ...ex, employer: latin, latinFrom: ex.employer, via: "llm" };
+        else if (hasDevanagari(ex.employer)) {
+          const lt = latinise(ex.employer).text.replace(/^M\/s\.?\s+/i, "").replace(/\s+/g, " ").trim();
+          if (lt && !INDIC.test(lt)) ex = { ...ex, employer: lt, latinFrom: ex.employer };
+        }
       }
       const res = takenOver(await olderBusiness(checkExtracted(String(l.id), ex)));
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.
@@ -58,7 +80,7 @@ async function olderBusiness(res: CheckResult): Promise<CheckResult> {
   // So is a name the letter gives that maps to a company of another name (Ekart Logistics, run by INSTAKART SERVICES since 2015).
   const asWritten = res.extracted.alias?.asWritten ?? res.extracted.employer;
   const brand = (res.matchedBy === "brand" || res.matchedBy === "alias") && !!asWritten;
-  if (i < 0 || !m || ((m.paid ?? 0) < 1e9 && !/^L/.test(m.id) && !brand) || !start || !llmEnabled()) return res;
+  if (i < 0 || !m || ((m.paid ?? 0) < 1e9 && !/^L/.test(m.id) && !brand) || !start) return res; // founding years: hand-checked cache first, then the model (when it answers)
   // Asked by the company's name and, for a brand or a name mapped to it, by the letter's own name: the earlier answer counts.
   const answers = (await Promise.all([llmFounded(m.name), brand && asWritten !== m.name ? llmFounded(asWritten!) : null])).filter((a) => !!a);
   const f = answers.sort((a, b) => a!.year - b!.year)[0] ?? null;
@@ -101,7 +123,7 @@ function takenOver(res: CheckResult): CheckResult {
 async function formerCompany(res: CheckResult): Promise<CheckResult> {
   const i = res.flags.findIndex((f) => f.code === "not_found" && f.level === "red");
   const name = res.extracted.employer;
-  if (i < 0 || res.match || !name || !llmEnabled()) return res;
+  if (i < 0 || res.match || !name) return res; // cached answers work without the model
   const f = await llmFormer(name);
   if (!f) return res;
   const flags = res.flags.slice();
@@ -199,7 +221,7 @@ export async function api(req: Request, url: URL): Promise<Response> {
     return json(out.map(publicCompany));
   }
   if (url.pathname === "/api/stats") return json(await stats());
-  if (url.pathname === "/api/health") return json({ ok: true, model: llmEnabled() ? { ...modelSeen, note: "answered: the model named in the API's last reply since this machine started (it stops when idle); null until a letter needs the model" } : null });
+  if (url.pathname === "/api/health") return json({ ok: true, model: llmEnabled() ? { ...modelSeen, note: "answered: the model named in the API's last reply since this machine started (it stops when idle); null until a letter needs the model. lastError: the API's last refusal (for example its spend limit reached); while it refuses, letters are read by the rules alone, Hindi included." } : null });
   return json({ error: "Not found" }, 404);
 }
 

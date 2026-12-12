@@ -1,7 +1,7 @@
 // Trade names ("Ola", "Byju's") are not on the register. A language model suggests the registered
 // legal names behind a trade name; only names the register itself confirms are used.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { llmEnabled } from "./llm.ts";
+import { llmEnabled, noteFail } from "./llm.ts";
 
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-6-luna";
 const FILE = process.env.ALIAS_CACHE ?? "data-cache/aliases.json";
@@ -59,7 +59,10 @@ export async function aliases(name: string, refresh = false): Promise<string[]> 
       }),
       signal: AbortSignal.timeout(10000),
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      await noteFail(res);
+      return [];
+    }
     const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
     const raw = body.choices?.[0]?.message?.content ?? "";
     const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));

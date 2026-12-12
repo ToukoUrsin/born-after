@@ -81,6 +81,8 @@ export default function App() {
   const [filter, setFilter] = useState<Verdict | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
   const [adding, setAdding] = useState(false);
+  // Once you have checked letters of your own, the counters count those; the made-up sample batch folds away below them.
+  const [showSample, setShowSample] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
   // The detail panel is a history entry, so the phone's Back button closes it instead of leaving the page.
@@ -191,7 +193,15 @@ export default function App() {
         )}
 
         <section className="mt-8">
-          <h2 className="text-sm font-semibold">Sample batch</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold">Sample batch</h2>
+            {mine.length > 0 && (
+              <Button variant="ghost" size="sm" onClick={() => setShowSample((s) => !s)} aria-expanded={showSample}>
+                {showSample ? "Hide" : `Show ${sample?.length ?? ""} made-up letters`}
+              </Button>
+            )}
+          </div>
+          {(mine.length === 0 || showSample) && (<>
           <p className="bg-muted/60 text-foreground mt-2 rounded-lg border px-3 py-2 text-sm text-pretty">
             {note || "These letters are made up. Each names a real company; a red one claims a job that started before that company existed. The letter is the fake, not the company."}
           </p>
@@ -208,6 +218,7 @@ export default function App() {
               </ul>
             )}
           </div>
+          </>)}
         </section>
       </main>
       <Footer />

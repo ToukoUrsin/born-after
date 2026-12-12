@@ -7,7 +7,17 @@ import { parseDate } from "./dates.ts";
 
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-6-luna";
 /** The model asked for, and the model the API last said answered (shown at /api/health). */
-export const modelSeen = { requested: MODEL, answered: null as string | null };
+export const modelSeen = { requested: MODEL, answered: null as string | null, lastError: null as string | null, lastErrorAt: null as string | null };
+/** A refused call (the API's budget spent, a bad key, an outage) is shown at /api/health, so a reader can tell why letters the rules miss stay unread. */
+export async function noteFail(res: Response) {
+  let code = "";
+  try {
+    const b = (await res.clone().json()) as { error?: { code?: string; type?: string } };
+    code = b.error?.code ?? b.error?.type ?? "";
+  } catch {}
+  modelSeen.lastError = `HTTP ${res.status}${code ? ` (${code})` : ""}`;
+  modelSeen.lastErrorAt = new Date().toISOString();
+}
 const cache = new Map<string, Partial<Extracted> | null>();
 
 /** Set for a request that asked for rules only: nothing from it goes to the model. */
@@ -39,6 +49,7 @@ export async function llmExtract(text: string): Promise<Partial<Extracted> | nul
       }),
       signal: AbortSignal.timeout(attempt ? 15000 : 9000),
     });
+    if (!res.ok) await noteFail(res);
     if (res.ok) {
       const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
       if (body.model) modelSeen.answered = body.model;
@@ -82,6 +93,7 @@ export async function llmLatin(name: string): Promise<string | null> {
       }),
       signal: AbortSignal.timeout(attempt ? 15000 : 9000),
     });
+    if (!res.ok) await noteFail(res);
     if (res.ok) {
       const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
       if (body.model) modelSeen.answered = body.model;
@@ -128,7 +140,10 @@ export async function llmFounded(name: string): Promise<{ year: number; how: str
       }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      await noteFail(res);
+      return null;
+    }
     const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
       if (body.model) modelSeen.answered = body.model;
     const raw = body.choices?.[0]?.message?.content ?? "";
@@ -194,7 +209,10 @@ export async function llmFormer(name: string): Promise<{ what: string } | null> 
       }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      await noteFail(res);
+      return null;
+    }
     const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
       if (body.model) modelSeen.answered = body.model;
     const raw = body.choices?.[0]?.message?.content ?? "";

@@ -159,5 +159,45 @@
   ],
   "source": "renamed Axis Bank on 30 July 2007 (Wikipedia: Axis Bank)",
   "url": "https://en.wikipedia.org/wiki/Axis_Bank"
+ },
+ "INFOSYS BPO": {
+  "kind": "renamed",
+  "names": [
+   "Infosys BPM Limited"
+  ],
+  "source": "renamed Infosys BPM Limited in December 2017, with MCA approval (Infosys BPM press release)",
+  "url": "https://www.infosysbpm.com/newsroom/press-releases/infosys-bpo-renamed-as-infosys-bpm.html"
+ },
+ "PROGEON": {
+  "kind": "renamed",
+  "names": [
+   "Infosys BPM Limited"
+  ],
+  "source": "Infosys's BPO unit, set up in April 2002 as Progeon, later Infosys BPO, renamed Infosys BPM Limited in December 2017 (Infosys BPM press release)",
+  "url": "https://www.infosysbpm.com/newsroom/press-releases/infosys-bpo-renamed-as-infosys-bpm.html"
+ },
+ "IBM DAKSH": {
+  "kind": "renamed",
+  "names": [
+   "Concentrix Daksh Services India Private Limited"
+  ],
+  "source": "the company IBM bought as Daksh eServices in 2004 and sold to Concentrix in 2014 (DQ India)",
+  "url": "https://www.dqindia.com/ibm-daksh-sold-synnex-bpo-arm"
+ },
+ "DAKSH ESERVICES": {
+  "kind": "renamed",
+  "names": [
+   "Concentrix Daksh Services India Private Limited"
+  ],
+  "source": "the company IBM bought as Daksh eServices in 2004 and sold to Concentrix in 2014 (DQ India)",
+  "url": "https://www.dqindia.com/ibm-daksh-sold-synnex-bpo-arm"
+ },
+ "IBM DAKSH BUSINESS PROCESS SERVICES": {
+  "kind": "renamed",
+  "names": [
+   "Concentrix Daksh Services India Private Limited"
+  ],
+  "source": "the company IBM bought as Daksh eServices in 2004 and sold to Concentrix in 2014 (DQ India)",
+  "url": "https://www.dqindia.com/ibm-daksh-sold-synnex-bpo-arm"
  }
 }

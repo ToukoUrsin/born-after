@@ -278,7 +278,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "no_employer",
-      text: start ? "No employer name found on the letter." : "This does not read as an employment letter: no employer name and no date found. Check the file.",
+      text: start ? "No employer name found on the letter. Type the employer and joining date in Quick check, or paste the letter with its letterhead and sign-off." : "This does not read as an employment letter: no employer name and no date found. Check the file.",
       source: "Letter text",
     });
   }
@@ -682,6 +682,12 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     }
   }
 
+  // When the only entity of the name was born after the job began, the born-after flag already says so; the brand
+  // flag's "ask which entity ran payroll" would point HR at a company the letter could not have come from.
+  if (sameName.length <= 1 && flags.some((f) => f.code === "born_after")) {
+    const i = flags.findIndex((f) => f.code === "brand");
+    if (i >= 0) flags.splice(i, 1);
+  }
   const order = { red: 0, amber: 1, green: 2 };
   const rank = (f: Flag) => CODE_ORDER.indexOf(f.code);
   flags.sort((a, b) => order[a.level] - order[b.level] || rank(a) - rank(b));
