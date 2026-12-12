@@ -77,6 +77,7 @@ export const CHIP: Record<string, string> = {
   gstin_holder: "GSTIN of another holder",
   gstin_early: "GSTIN older than GST",
   gstin_state: "GSTIN of another state",
+  other_employer: "Names another employer",
   gstin: "GSTIN well formed",
   brand: "Brand, closest guess",
   alias: "Not the registered name",

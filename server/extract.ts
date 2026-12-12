@@ -53,8 +53,15 @@ function nameAt(win: string): { name: string; len: number } | null {
 function employerCandidates(text: string): Cand[] {
   const out: Cand[] = [];
   const push = (raw: string, at: number, weight: number) => {
+    // "Startek (Aegis Customer Support Services Pvt Ltd)": the legal name in brackets is the one on the register.
+    const inner = raw.match(new RegExp(String.raw`\(\s*([^()]{3,90}?\b${SUFFIX}\.?)\s*\)?`, "i"));
+    if (inner && !hasSuffix(raw.replace(inner[0], ""))) {
+      at += raw.indexOf(inner[1]);
+      raw = inner[1];
+    }
     const name = clean(raw);
-    if (name.length < 3 || /^(us|our|the\s+company|this\s+company|the\s+organi[sz]ation)$/i.test(name)) return;
+    // "employed with our organisation": the letter's own word for itself, not a name; the letterhead names it.
+    if (name.length < 3 || /^(us|(?:our|this|the|your)(?:\s+(?:esteemed|reputed|above|said))?\s+(?:company|organi[sz]ation|firm|concern|establishment|group|institution|employer|enterprise))$/i.test(name)) return;
     // "worked as Sales Executive in our showroom": a place in the firm, not its name.
     if (/^(our|this|the|your|his|her|their|its)\s+(\w+\s+)?(showroom|shop|store|office|branch|outlet|factory|plant|warehouse|godown|unit|department|division|team|firm|establishment|premises|site)s?$/i.test(name)) return;
     if (!/[a-z]{2}/i.test(name)) return;
@@ -266,6 +273,10 @@ export function extract(text: string): Extracted {
     const best = chosen.reduce((a, b) => (hasSuffix(b.name) && !hasSuffix(a.name) ? b : a));
     ex.employer = best.name;
     for (const c of chosen) spans.push({ field: "employer", start: c.start, end: c.end });
+    // "worked with Genpact … then with Wipro BPO": a second employer in the same text is named, not checked.
+    const first = (s: string) => s.toUpperCase().replace(/^M\/?S\.?\s+|^THE\s+/, "").split(/[^A-Z0-9]+/).filter(Boolean)[0];
+    const others = [...new Set(employerCandidates(text).filter((c) => c.weight >= 2 && c.name.split(/\s+/).length <= 6 && !c.name.toUpperCase().includes(best.name.toUpperCase()) && first(c.name) !== first(best.name) && !chosen.some((k) => first(k.name) === first(c.name))).map((c) => c.name))];
+    if (others.length) ex.others = others.slice(0, 3);
   }
 
   // Dates

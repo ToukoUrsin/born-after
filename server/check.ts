@@ -12,7 +12,7 @@ import { nameScore } from "./similarity.ts";
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "gstin_early", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "no_cin", "no_start", "no_employer",
+  "near_name", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "other_employer", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -334,6 +334,14 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     }
   }
 
+  if (ex.others?.length) {
+    flags.push({
+      level: "green",
+      code: "other_employer",
+      text: `The text also names ${ex.others.join(", ")}. Only ${ex.employer} was checked: paste the part about the other job as its own letter.`,
+      source: "Letter text",
+    });
+  }
   if (start && ex.end && ex.end.latest < start.iso) {
     flags.push({ level: "amber", code: "dates_order", text: `The end date ${fmtDate(ex.end)} is before the start date ${fmtDate(start)}. A typing slip or an edited letter: check both dates with the employer.`, source: "Letter text" });
   }
@@ -569,7 +577,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     if (start && match.reg) {
       const gap = daysBetween(start.latest, match.reg);
       // The letter's address is in another state and it gives no legal form: the register row may be a namesake.
-      const elsewhere = noForm && byName && !!ex.place && !!match.state && ex.place.toLowerCase() !== match.state.toLowerCase();
+      // A namesake born years after the job does not explain the letter either: no entity of the name existed then, so
+      // the born-after flag stands (Cionix: an LLP of 2026 in Uttar Pradesh, a Bengaluru letter of 2012).
+      const elsewhere = noForm && byName && !!ex.place && !!match.state && ex.place.toLowerCase() !== match.state.toLowerCase() && (gap <= 730 || tradeName);
       if (gap > GRACE_DAYS && elsewhere) {
         flags.push({
           level: "amber",

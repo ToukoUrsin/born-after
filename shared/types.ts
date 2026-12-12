@@ -41,6 +41,8 @@ export interface Extracted {
   firm?: "proprietorship" | "partnership";
   /** The employer as the letter wrote it in an Indian script (Devanagari, Tamil, Bengali …), when the name was spelled in Latin letters before matching. */
   latinFrom?: string;
+  /** Other employers the text names; only `employer` is checked. */
+  others?: string[];
   /** The one Indian state the letter's address names, when it names exactly one. */
   place?: string;
 }
@@ -98,6 +100,7 @@ export interface Flag {
     | "gstin_holder"
     | "gstin_early"
     | "gstin_state"
+    | "other_employer"
     | "gstin";
   text: string;
   source: string;

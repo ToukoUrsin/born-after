@@ -39,5 +39,21 @@
   ],
   "source": "Zomato Private Limited became Zomato Limited in April 2021 and Eternal Limited on 20 March 2025 (NSE filing)",
   "url": "https://nsearchives.nseindia.com/corporate/ZOMATO_20032025184851_ZomatoNamechnageintimationsIGNED.pdf"
+ },
+ "JANALAKSHMI FINANCIAL SERVICES": {
+  "kind": "renamed",
+  "names": [
+   "Jana Small Finance Bank Limited"
+  ],
+  "source": "Janalakshmi Financial Services, founded 24 July 2006, converted to Jana Small Finance Bank in 2018 (Wikipedia); the register's Jana Small Finance Bank Limited was incorporated on 24 July 2006",
+  "url": "https://en.wikipedia.org/wiki/Jana_Small_Finance_Bank"
+ },
+ "JANALAKSHMI": {
+  "kind": "renamed",
+  "names": [
+   "Jana Small Finance Bank Limited"
+  ],
+  "source": "Janalakshmi Financial Services, founded 24 July 2006, converted to Jana Small Finance Bank in 2018 (Wikipedia); the register's Jana Small Finance Bank Limited was incorporated on 24 July 2006",
+  "url": "https://en.wikipedia.org/wiki/Jana_Small_Finance_Bank"
  }
 }
