@@ -5,12 +5,13 @@ import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.t
 import { extract } from "./server/extract.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
-import { aliases, curated } from "./server/alias.ts";
+import { aliases, curated, successorOf } from "./server/alias.ts";
 import { normName, nsq } from "./server/normalise.ts";
 
 const PORT = Number(process.env.PORT ?? 8080);
 const DIST = path.resolve(import.meta.dir, "dist");
 const MAX_LETTERS = 200;
+const MAX_TEXT = 50_000;
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8" } });
@@ -27,7 +28,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
         const latin = await llmLatin(ex.employer);
         if (latin) ex = { ...ex, employer: latin, latinFrom: ex.employer, via: "llm" };
       }
-      const res = await olderBusiness(checkExtracted(String(l.id), ex));
+      const res = takenOver(await olderBusiness(checkExtracted(String(l.id), ex)));
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.
       const lookalike = res.flags.some((f) => f.code === "near_name") && !res.match;
       if (!ex.employer || !needsAlias(res, ex.employer)) return formerCompany(res);
@@ -50,9 +51,13 @@ async function olderBusiness(res: CheckResult): Promise<CheckResult> {
   const start = res.extracted.start?.latest;
   // Large (₹100 crore paid up) or listed (CIN starting with L) companies only: their history is public.
   // A brand ("Flipkart") is dated as the business the letter names, whatever its first company's size.
-  const brand = res.matchedBy === "brand" && !!res.extracted.employer;
+  // So is a name the letter gives that maps to a company of another name (Ekart Logistics, run by INSTAKART SERVICES since 2015).
+  const asWritten = res.extracted.alias?.asWritten ?? res.extracted.employer;
+  const brand = (res.matchedBy === "brand" || res.matchedBy === "alias") && !!asWritten;
   if (i < 0 || !m || ((m.paid ?? 0) < 1e9 && !/^L/.test(m.id) && !brand) || !start || !llmEnabled()) return res;
-  const f = await llmFounded(brand ? res.extracted.employer! : m.name);
+  // Asked by the company's name and, for a brand or a name mapped to it, by the letter's own name: the earlier answer counts.
+  const answers = (await Promise.all([llmFounded(m.name), brand && asWritten !== m.name ? llmFounded(asWritten!) : null])).filter((a) => !!a);
+  const f = answers.sort((a, b) => a!.year - b!.year)[0] ?? null;
   // Strictly earlier: "began 1994 as a newly incorporated bank" for a January 1994 start is no reason to soften the red.
   if (!f || f.year >= Number(start.slice(0, 4))) return res;
   const flags = res.flags.slice();
@@ -60,6 +65,27 @@ async function olderBusiness(res: CheckResult): Promise<CheckResult> {
     ...flags[i]!,
     level: "amber",
     text: `${flags[i]!.text} But the business is older than this company: ${f.how} (a language model's answer, not the register). Ask which entity ran payroll.`,
+  };
+  return { ...res, flags, verdict: verdictOf(flags) };
+}
+
+/**
+ * A company formed to take over an older one's business carries its staff's earlier service: a red "born after" on it
+ * becomes amber when a hand-checked source names the older company and that one existed at the start date.
+ */
+function takenOver(res: CheckResult): CheckResult {
+  const i = res.flags.findIndex((f) => f.code === "born_after" && f.level === "red");
+  const start = res.extracted.start?.latest;
+  const cur = res.match ? successorOf(res.match.name) : undefined;
+  if (i < 0 || !cur || !start) return res;
+  const pred = resolveName(cur.names[0]!, start).match;
+  if (!pred?.reg || pred.reg > start) return res;
+  const flags = res.flags.slice();
+  flags[i] = {
+    ...flags[i]!,
+    level: "amber",
+    text: `${flags[i]!.text} But ${cur.source}: a job that began earlier may have started at ${pred.name} (registered ${pred.reg.slice(0, 4)}) and moved over. Ask which entity ran payroll at the start date.`,
+    source: `${cur.url}. MCA register row ${pred.id}: ${pred.name}, registered ${pred.reg}, ${pred.status}. ${flags[i]!.source}`,
   };
   return { ...res, flags, verdict: verdictOf(flags) };
 }
@@ -146,6 +172,9 @@ export async function api(req: Request, url: URL): Promise<Response> {
       ? body.letters.slice(0, MAX_LETTERS).map((l, i) => (l && typeof l === "object" && (l.id === undefined || l.id === null || l.id === "") ? { ...l, id: String(i + 1) } : l))
       : null;
     if (!letters) return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
+    // A letter is a page or two. A 300 KB paste is a whole file or mailbox: say so instead of trying to read it.
+    const long = letters.findIndex((l) => typeof l?.text === "string" && l.text.length > MAX_TEXT);
+    if (long >= 0) return json({ error: `Letter ${long + 1} is ${letters[long]!.text!.length.toLocaleString("en-IN")} characters, longer than any letter (${MAX_TEXT.toLocaleString("en-IN")} at most): paste one letter at a time.` }, 400);
     const filled = (l: LetterInput) =>
       !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u0DFF]{2}/.test(l.text) && looksLikeLetter(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
     const usable = letters.filter(filled);
@@ -166,7 +195,7 @@ export async function api(req: Request, url: URL): Promise<Response> {
     return json(out.map(publicCompany));
   }
   if (url.pathname === "/api/stats") return json(await stats());
-  if (url.pathname === "/api/health") return json({ ok: true, model: llmEnabled() ? modelSeen : null });
+  if (url.pathname === "/api/health") return json({ ok: true, model: llmEnabled() ? { ...modelSeen, note: "answered: the model named in the API's last reply since this machine started (it stops when idle); null until a letter needs the model" } : null });
   return json({ error: "Not found" }, 404);
 }
 

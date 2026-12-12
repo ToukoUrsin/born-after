@@ -17,14 +17,20 @@ Answer JSON only: {"names": [string, ...]} (at most 5).`;
 export const aliasKey = (name: string) => name.trim().toUpperCase().replace(/\s+/g, " ");
 
 /** Hand-checked former and brand names with their public source (data-cache/renames.json). */
-export type Curated = { kind: "renamed" | "brand"; names: string[]; source: string; url: string };
+export type Curated = { kind: "renamed" | "brand" | "successor"; names: string[]; source: string; url: string };
 const RENAMES_FILE = process.env.RENAMES_FILE ?? "data-cache/renames.json";
 const renames: Record<string, Curated> = existsSync(RENAMES_FILE) ? JSON.parse(readFileSync(RENAMES_FILE, "utf8")) : {};
 const baseKey = (name: string) =>
   name.toUpperCase().replace(/[.,()]/g, " ").replace(/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/g, " ").replace(/\s+/g, " ").trim();
 export function curated(name: string): Curated | undefined {
   const k = baseKey(name);
-  return k.startsWith("_") ? undefined : renames[k];
+  return k.startsWith("_") || renames[k]?.kind === "successor" ? undefined : renames[k];
+}
+
+/** A company formed to take over an older company's business (Aegis Customer Support Services, 2017, from Aegis Ltd). */
+export function successorOf(name: string): Curated | undefined {
+  const c = renames[baseKey(name)];
+  return c?.kind === "successor" ? c : undefined;
 }
 
 export function cachedAliases(name: string): string[] | undefined {

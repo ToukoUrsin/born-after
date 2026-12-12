@@ -63,7 +63,9 @@ function employerCandidates(text: string): Cand[] {
     // "employed with our organisation": the letter's own word for itself, not a name; the letterhead names it.
     if (name.length < 3 || /^(us|(?:our|this|the|your)(?:\s+(?:esteemed|reputed|above|said))?\s+(?:company|organi[sz]ation|firm|concern|establishment|group|institution|employer|enterprise))$/i.test(name)) return;
     // "worked as Sales Executive in our showroom": a place in the firm, not its name.
-    if (/^(our|this|the|your|his|her|their|its)\s+(\w+\s+)?(showroom|shop|store|office|branch|outlet|factory|plant|warehouse|godown|unit|department|division|team|firm|establishment|premises|site)s?$/i.test(name)) return;
+    if (/^(our|this|the|your|his|her|their|its)\s+(\w+\s+)?(showroom|shop|store|office|branch|outlet|factory|plant|warehouse|godown|unit|department|division|team|firm|establishment|premises|site|hub|cent(?:er|re)|depot|location|facility|campus|project|client)s?\b/i.test(name)) return;
+    // "worked at a call center in Noida": a description, not a name. A bare legal form ("LIMITED") is not a name either.
+    if (/^(a|an)\s+[a-z]/.test(name) || /^(?:private|pvt\.?|limited|ltd\.?|llp|co\.?|company|\s)+$/i.test(name)) return;
     if (!/[a-z]{2}/i.test(name)) return;
     const offset = raw.indexOf(name.slice(0, 3));
     const s = at + Math.max(0, offset);
@@ -76,6 +78,13 @@ function employerCandidates(text: string): Cand[] {
     "gi",
   );
   for (const m of text.matchAll(phrase)) {
+    const at = m.index! + m[0].length;
+    const n = nameAt(text.slice(at, at + 120));
+    if (n) push(text.slice(at, at + n.len), at, 2);
+  }
+
+  // "worked with Wipro …, and then with Cionix Technologies …": a later job in the same text.
+  for (const m of text.matchAll(new RegExp(String.raw`\b(?:then|later|thereafter|subsequently|afterwards)\s+(?:(?:with|at|in)|joined)\s+${MS}`, "gi"))) {
     const at = m.index! + m[0].length;
     const n = nameAt(text.slice(at, at + 120));
     if (n) push(text.slice(at, at + n.len), at, 2);
@@ -135,7 +144,9 @@ function pickEmployer(cands: Cand[]): Cand[] {
 
 const START_KW = /\b(from|since|joined|joining|doj|commenc\w*|w\.?\s?e\.?\s?f\.?|appointed|appointment|start\w*|employed\s+on)\b/gi;
 const END_KW = /\b(to|till|until|upto|up\s+to|relieved|relieving|last\s+working\s+day|leaving|left|dor|resign\w*|separat\w*|ending|exit|through)\b/gi;
-const ISSUE_KW = /(?:^|\n)[ \t]*(?:date|dated)[ \t]*[:\-.]?[ \t]*$/i;
+// "Date: 15/06/2014" on its own line or after a sentence ("GSTIN: 23AB…Z9. Date: 15/06/2014."), or "दिनांक: 10/05/2016" as
+// a header line: the date the letter was written. ("दिनांक 01/06/2012 से" without the colon dates the job.)
+const ISSUE_KW = /(?:(?:^|\n)[ \t]*(?:date|dated)[ \t]*[:\-.]?|(?:^|[.;][ \t]+)(?:date|dated)[ \t]*[:\-]|(?:^|\n)[ \t]*(?:दिनांक|तारीख|தேதி|తేదీ|ದಿನಾಂಕ|তারিখ|તારીખ)[ \t]*[:\-])[ \t]*$/i;
 
 type Role = "start" | "end" | "issue" | null;
 
@@ -324,6 +335,9 @@ export function extract(text: string): Extracted {
 
   if (/\b(sole\s+)?proprietor(ship)?\b|\bprop\.\s/i.test(text)) ex.firm = "proprietorship";
   else if (/\bpartnership\s+firm\b|\bregistered\s+firm\b/i.test(text)) ex.firm = "partnership";
+  // The PAN inside a GSTIN says who holds it: "P" is a person, "H" a Hindu undivided family. A shop whose GSTIN is held by
+  // a person is a proprietorship, which is not on the company register, whatever company shares its name.
+  else if (ex.gstin && /^[PH]$/.test(ex.gstin[5]!) && ex.employer && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer)) ex.firm = "proprietorship";
   const place = placeOf(text);
   if (place) ex.place = place;
 

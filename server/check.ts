@@ -336,7 +336,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
   if (ex.others?.length) {
     flags.push({
-      level: "green",
+      level: "amber",
       code: "other_employer",
       text: `The text also names ${ex.others.join(", ")}. Only ${ex.employer} was checked: paste the part about the other job as its own letter.`,
       source: "Letter text",
@@ -508,7 +508,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         : ex.alias.reused
         ? `The register's ${ex.alias.reused.name} (${ex.alias.reused.id}) was incorporated ${fmtDate(ex.alias.reused.reg)}, after the start date. A language model says "${ex.alias.asWritten}" was the former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}: a name freed by a rename can be taken by a new company. Ask for the CIN to see which one it was.`
         : legal
-        ? `No company called "${ex.alias.asWritten}" is on the register today. A language model says it is a former name of ${match.name}; it could also be another company of the same name: ask for the CIN.`
+        ? `No company called "${ex.alias.asWritten}" is on the register today. A language model reads it as ${match.name} (a former name, a trade name or a misspelling); it could also be another company of the same name: ask for the CIN.`
         : `"${ex.alias.asWritten}" is a trade or former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}.`,
       source: cur
         ? `${cur.url}. ${regRow(match)} ${SOURCE_LINE}`
@@ -567,7 +567,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "namesake",
-      text: `The letter is from a ${ex.firm}, and those are not on the company register. ${match.name} (${match.state || "state not recorded"}, registered ${fmtDate(match.reg) || "date not recorded"}) only shares the name. Check the firm's GST or Shops and Establishments registration instead.`,
+      text: `The letter is from a ${ex.firm}${ex.gstin && /^[PH]$/.test(ex.gstin[5] ?? "") ? ` (its GSTIN ${ex.gstin} is held by a person, not a company)` : ""}, and those are not on the company register. ${match.name} (${match.state || "state not recorded"}, registered ${fmtDate(match.reg) || "date not recorded"}) only shares the name. Check the firm's GST or Shops and Establishments registration instead.`,
       source: `Letter text; ${regRow(match)} ${SOURCE_LINE}`,
     });
   }
