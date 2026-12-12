@@ -2,7 +2,7 @@
 
 export type Level = "red" | "amber" | "green";
 export type Verdict = "verify" | "check" | "clear";
-export type Field = "employer" | "cin" | "gstin" | "start" | "end" | "designation" | "signatory";
+export type Field = "employer" | "cin" | "gstin" | "start" | "end" | "designation" | "signatory" | "issued";
 
 export interface Span {
   field: Field;
@@ -27,6 +27,8 @@ export interface Extracted {
   gstin?: string;
   start?: DateValue;
   end?: DateValue;
+  /** The date the letter itself was written ("Date: 12/03/2016"), when it is labelled. */
+  issued?: DateValue;
   /** True when the letter says the person still works there ("till date"). */
   current?: boolean;
   designation?: string;
@@ -94,6 +96,8 @@ export interface Flag {
     | "other_state"
     | "gstin_invalid"
     | "gstin_holder"
+    | "gstin_early"
+    | "gstin_state"
     | "gstin";
   text: string;
   source: string;

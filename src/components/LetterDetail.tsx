@@ -16,6 +16,7 @@ const FIELD_STYLE: Record<Field, { label: string; cls: string }> = {
   end: { label: "End", cls: "bg-stone-200 decoration-stone-500" },
   designation: { label: "Designation", cls: "bg-amber-100 decoration-amber-500" },
   signatory: { label: "Signatory", cls: "bg-rose-100 decoration-rose-400" },
+  issued: { label: "Letter date", cls: "bg-slate-200 decoration-slate-500" },
 };
 
 function Highlighted({ text, r }: { text: string; r: CheckResult }) {

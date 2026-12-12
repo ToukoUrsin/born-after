@@ -290,6 +290,11 @@ export function extract(text: string): Extracted {
     ex.end = dates[ei].value;
     spans.push({ field: "end", start: dates[ei].start, end: dates[ei].end });
   }
+  const ii = roles.indexOf("issue");
+  if (ii >= 0) {
+    ex.issued = dates[ii].value;
+    spans.push({ field: "issued", start: dates[ii].start, end: dates[ii].end });
+  }
   if (!ex.end && /\b(till|to|until)\s+(date|now|present|the\s+present)\b|\bcurrently\s+(working|employed)\b|\bis\s+working\b/i.test(text)) {
     ex.current = true;
   }

@@ -11,8 +11,8 @@ import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
-  "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "namesake", "gstin_invalid", "gstin_holder", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "no_cin", "no_start", "no_employer",
+  "born_after", "gstin_early", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
+  "near_name", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -288,6 +288,19 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     const initial = (s: string) => normName(s).split(" ").filter((t) => t && !["THE", "M", "S", "MS"].includes(t))[0]?.[0];
     const names = [form, match?.name ?? ""].filter(Boolean);
     const initialOk = g.holderCode === "P" || g.holderCode === "H" || !names.length || names.some((n) => initial(n) === g.pan[4]);
+    // GST numbers did not exist before GST: enrolment for provisional GSTINs opened on 8 November 2016, and GST began on
+    // 1 July 2017. A letter dated earlier that prints one was written later than it says.
+    if (ex.issued && ex.issued.latest < "2017-07-01") {
+      const before = ex.issued.latest < "2016-11-08";
+      flags.push({
+        level: before ? "red" : "amber",
+        code: "gstin_early",
+        text: before
+          ? `The letter is dated ${fmtDate(ex.issued)} but prints a GSTIN, and GST numbers were first issued in November 2016. The letter was written later than its date: ask for the original issued at the time.`
+          : `The letter is dated ${fmtDate(ex.issued)}, before GST began on 1 July 2017, but prints a GSTIN. Only provisional numbers existed then: ask when the letter was written.`,
+        source: "GSTN enrolment of existing taxpayers opened 8 Nov 2016 (CBIC migration FAQ, https://cbic-gst.gov.in/hindi/faq-migration-gst.html); GST in force from 1 Jul 2017.",
+      });
+    }
     if (!g.valid) {
       flags.push({
         level: "amber",
@@ -303,6 +316,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
           ? `The GSTIN ${g.gstin} belongs to ${g.holder ?? "another kind of holder"} (PAN ${g.pan}), but the letter names ${form}. Ask whose GST registration this is.`
           : `The PAN inside the GSTIN ${g.gstin} (${g.pan}) is of ${g.holder ?? "a holder"} whose name starts with "${g.pan[4]}", not ${form || match?.name}. Ask whose GST registration this is.`,
         source: SRC_G,
+      });
+    } else if (ex.place && g.state && !g.state.startsWith(ex.place) && !(ex.place === "Andhra Pradesh" && g.state.startsWith("Telangana"))) {
+      flags.push({
+        level: "amber",
+        code: "gstin_state",
+        text: `The GSTIN ${g.gstin} is registered in ${g.state}, but the letter's address is in ${ex.place}. A business holds one GSTIN per state and prints the one of the office it writes from: ask which office issued the letter.`,
+        source: `${SRC_G} Search: https://services.gst.gov.in/services/searchtp`,
       });
     } else {
       flags.push({
