@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { fileText, getRulesOnly, searchCompany, setRulesOnly } from "@/lib/api";
+import { UnsupportedFile } from "@/lib/docx";
 import { cn } from "@/lib/utils";
 
 let counter = 0;
@@ -17,14 +18,16 @@ export function AddLetters({ onSubmit }: { onSubmit: (letters: (LetterInput & { 
   const [error, setError] = useState("");
   const [rulesOnly, setRules] = useState(getRulesOnly);
 
+  const skipped = useRef<string[]>([]);
   const run = async (fn: () => Promise<(LetterInput & { name?: string })[]>) => {
     setBusy(true);
     setError("");
+    skipped.current = [];
     try {
       const letters = (await fn()).filter((l) => (l.text && l.text.trim()) || l.fields);
-      if (!letters.length) throw new Error("No text found to check.");
+      if (!letters.length) throw new Error(skipped.current.length ? `Skipped ${skipped.current.join("; ")}.` : "No text found to check.");
       await onSubmit(letters);
-      setStatus("");
+      setStatus(skipped.current.length ? `Skipped ${skipped.current.join("; ")}.` : "");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -45,7 +48,14 @@ export function AddLetters({ onSubmit }: { onSubmit: (letters: (LetterInput & { 
           onFiles={(files) =>
             run(async () => {
               const out = [];
-              for (const f of files) out.push({ id: nextId(), name: f.name, text: await fileText(f, setStatus) });
+              for (const f of files) {
+                try {
+                  out.push({ id: nextId(), name: f.name, text: await fileText(f, setStatus) });
+                } catch (e) {
+                  if (!(e instanceof UnsupportedFile)) throw e;
+                  skipped.current.push(`${f.name}: ${e.message}`);
+                }
+              }
               return out;
             })
           }
@@ -100,7 +110,7 @@ function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (f: File[]) => vo
     >
       {busy ? <Loader2 className="text-muted-foreground size-5 animate-spin" /> : <FileUp className="text-muted-foreground size-5" />}
       <p className="text-sm">Drop experience letters here</p>
-      <p className="text-muted-foreground text-xs">PDF, photo or scan, or .txt. Files are read in your browser; their text is sent to be checked and is not kept. If the rules cannot read a letter, its text also goes to OpenAI's API, unless you tick Rules only. Check with the candidate's consent, as for any background check.</p>
+      <p className="text-muted-foreground text-xs">PDF, photo or scan, Word .docx or .txt. Files are read in your browser; their text is sent to be checked and is not kept. If the rules cannot read a letter, its text also goes to OpenAI's API, unless you tick Rules only. Check with the candidate's consent, as for any background check.</p>
       <Button variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
         Choose files
       </Button>
@@ -108,7 +118,7 @@ function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (f: File[]) => vo
         ref={input}
         type="file"
         multiple
-        accept=".pdf,.txt,image/*,application/pdf,text/plain"
+        accept=".pdf,.txt,.docx,image/*,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) onFiles([...e.target.files]);

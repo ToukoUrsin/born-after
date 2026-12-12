@@ -1,3 +1,4 @@
+import { docxText, UnsupportedFile } from "@/lib/docx";
 import type { CheckResult, Company, LetterInput, Stats } from "@shared/types";
 
 const RULES_ONLY = "born-after.rulesOnly";
@@ -41,7 +42,7 @@ export async function getStats(): Promise<Stats | null> {
   }
 }
 
-/** Text from a dropped file: PDF text layer, OCR for images, plain text otherwise. */
+/** Text from a dropped file: PDF text layer, OCR for images, Word .docx, plain text. Anything else throws UnsupportedFile. */
 export async function fileText(file: File, onStatus: (s: string) => void): Promise<string> {
   const name = file.name.toLowerCase();
   if (file.type === "application/pdf" || name.endsWith(".pdf")) {
@@ -70,5 +71,10 @@ export async function fileText(file: File, onStatus: (s: string) => void): Promi
     await w.terminate();
     return data.text;
   }
-  return file.text();
+  if (name.endsWith(".docx")) {
+    onStatus(`Reading ${file.name}`);
+    return docxText(await file.arrayBuffer());
+  }
+  if (file.type.startsWith("text/") || /\.(txt|text|eml|md|csv)$/.test(name)) return file.text();
+  throw new UnsupportedFile(name.endsWith(".doc") ? "an old Word .doc file: save it as .docx or PDF" : "not a PDF, photo, Word .docx or text file");
 }

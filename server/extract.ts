@@ -179,10 +179,11 @@ function designation(text: string): { value: string; start: number } | null {
     return { value: v, start: lab.index! + lab[0].length - lab[1].length + lab[1].indexOf(v) };
   }
   const as = text.match(
-    /\bas\s+(?:an?\s+|our\s+)?((?:[A-Z][A-Za-z.&/-]*|of|and|in|-)(?:\s+(?:[A-Z][A-Za-z.&/-]*|of|and|in|-)){0,6})(?=\s+(?:from|since|in|with|w\.?e\.?f|for|during|at|on|between)\b|[,.;\n(])/,
+    /\bas\s+(?:an?\s+|our\s+)?((?:[A-Z][A-Za-z.&/-]*|of|and|in|-)(?:[ \t]+(?:[A-Z][A-Za-z.&/-]*|of|and|in|-)){0,6})(?=\s+(?:from|since|in|with|w\.?e\.?f|for|during|at|on|between)\b|[,.;\n(]|\s*$)/,
   );
   if (as && !/^(per|on|a\s|the\s|under)/i.test(as[1]) && !/\d/.test(as[1])) {
-    return { value: as[1].trim(), start: as.index! + as[0].indexOf(as[1]) };
+    const value = as[1].trim().replace(/\.$/, "");
+    return { value, start: as.index! + as[0].indexOf(as[1]) };
   }
   return null;
 }
@@ -296,6 +297,8 @@ export function extract(text: string): Extracted {
   const roles = dates.map((d) => roleOf(text, d));
   let si = roles.indexOf("start");
   let ei = roles.findIndex((r, i) => r === "end" && (si < 0 || i > si));
+  // "relieved … with effect from 15/07/2019. You joined us on 02/01/2016": the end can come before the start in the text.
+  if (ei < 0 && si >= 0) ei = roles.findIndex((r, i) => r === "end" && dates[i].value.latest >= dates[si].value.iso);
   const loose = dates.map((_, i) => i).filter((i) => roles[i] === null);
   if (si < 0 && loose.length) si = loose[0];
   if (ei < 0) {

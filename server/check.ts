@@ -35,7 +35,7 @@ const STATUS_MEANING: [RegExp, string][] = [
   [/^strike off-awaiting/i, "struck off, awaiting publication in the Gazette"],
   [/^strike off/i, "removed from the register by the Registrar (Companies Act 2013 s.248); it no longer exists"],
   [/process of strik/i, "the Registrar has started removing it from the register"],
-  [/^amalgamated/i, "merged into another company; its business continues there"],
+  [/^amalgamated/i, "merged into another company; its business continues there. The register gives no merger date: if the job ran after the merger, the letter should come from the company it merged into (the PF passbook shows which one paid)"],
   [/^converted to llp/i, "converted into an LLP; the company itself ended"],
   [/converted/i, "converted and dissolved"],
   [/under liquidation/i, "being wound up"],
@@ -83,6 +83,8 @@ export function oneOff(a: string, b: string): boolean {
   for (let i = 0; i < l.length; i++) if (l.slice(0, i) + l.slice(i + 1) === s) return true;
   return false;
 }
+
+const firstWord = (s: string) => s.trim().replace(/^M\/?S\.?\s+|^THE\s+/i, "").split(/\s+/)[0] ?? s;
 
 /** A large live company whose first word is one letter off the letter's ("Infosis" / INFOSYS). */
 function lookalikeOf(employer: string): Hit | null {
@@ -413,7 +415,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "near_name",
-      text: `"${ex.employer}" is not on the register, but it is one letter off ${look.name}, a large registered company. It may be a scan or typing slip, or a lookalike name, a known trick: ask for the CIN and check it is this company.`,
+      text: `"${ex.employer}" is not on the register, but its first word "${firstWord(ex.employer ?? "")}" is one letter off ${look.name}, a large registered company. It may be a scan or typing slip, or a lookalike name, a known trick: ask for the CIN and check it is this company.`,
       source: `${regRow(look)} ${SOURCE_LINE}`,
     });
   }
