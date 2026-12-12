@@ -121,7 +121,7 @@ MCA company and LLP master data from the Ministry of Corporate Affairs' Corporat
 - `server.ts`: Bun HTTP server, `/api/check`, `/api/company`, `/api/stats`, `/api/health` (shows the model the language-model API last said answered).
 - `server/`: letter extraction with spans (rules first, a language model only for what the rules miss), CIN decoding, name normalisation identical to the register's, exact, fuzzy (Jaro-Winkler and token-set, first word must match) and brand matching on bun:sqlite with FTS5.
 - `src/`: React, TypeScript, Vite, Tailwind, shadcn/ui. PDF text with pdf.js, photos with tesseract.js, both in the browser.
-- `extension/`: Chrome extension (Manifest V3); the selected text goes to `/api/check`. `demo.html` is a made-up inbox to try it on.
+- `extension/`: Chrome extension (Manifest V3), also served as [a zip](https://hk-aarambh-the-hr-hackath.fly.dev/born-after-extension.zip) to load unpacked (it is not on the Chrome Web Store); the selected text goes to `/api/check`. `demo.html` is a made-up inbox to try it on.
 - `tests/`: `bun test` on real register rows.
 
 AARAMBH 2027 team code AAR27-XJ9W-N5QA. MIT licence.
