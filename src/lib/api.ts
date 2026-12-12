@@ -22,6 +22,7 @@ export async function checkLetters(letters: LetterInput[], rulesOnly = getRulesO
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ letters, rulesOnly }),
   });
+  if (res.status === 400) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Nothing to check.");
   if (!res.ok) throw new Error(`The checker answered ${res.status}. Try again in a moment.`);
   return res.json();
 }

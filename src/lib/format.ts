@@ -72,6 +72,7 @@ export const CHIP: Record<string, string> = {
   namesake: "Same name, other firm?",
   start_future: "Start in future",
   dates_order: "Ends before it starts",
+  other_state: "Registered in another state",
   gstin_invalid: "GSTIN fails its check",
   gstin_holder: "GSTIN of another holder",
   gstin: "GSTIN well formed",

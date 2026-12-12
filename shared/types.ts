@@ -91,6 +91,7 @@ export interface Flag {
     | "namesake"
     | "start_future"
     | "dates_order"
+    | "other_state"
     | "gstin_invalid"
     | "gstin_holder"
     | "gstin";

@@ -172,7 +172,7 @@ export default function App() {
                   <Download />
                   CSV
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setMine([])} aria-label="Clear your letters">
+                <Button variant="ghost" size="sm" onClick={() => window.confirm(`Remove all ${mine.length} checked letters from this browser?`) && setMine([])} aria-label="Clear your letters">
                   <Trash2 />
                   <span className="hidden sm:inline">Clear</span>
                 </Button>

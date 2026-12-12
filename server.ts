@@ -17,7 +17,9 @@ const json = (data: unknown, status = 200) =>
 
 export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[]> {
   return Promise.all(
-    letters.map(async (l) => {
+    letters.map(async (raw) => {
+      // Text copied from a web page or an email may carry HTML tags ("<b>Wipro Limited</b>"): they are not part of any name.
+      const l = raw.text ? { ...raw, text: raw.text.replace(/<\/?[a-z][^<>]{0,200}>/gi, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&") } : raw;
       let ex = mergeFields(extract(l.text ?? ""), l.fields);
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
       // A name in an Indian script cannot match the register, which is in Latin letters.
@@ -126,6 +128,11 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
   return next;
 }
 
+/** Text with no year, no date and no employment word ("hello world lorem ipsum") is not a letter: it is not checked or counted. */
+const looksLikeLetter = (t: string) =>
+  /[\u0900-\u0DFF]/.test(t) || /\b(1[89]|20)\d{2}\b/.test(t) || /\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/.test(t) ||
+  /\b(work|worked|working|employ|employed|employment|experience|certif|join|joined|relie|resign|appoint|designation|salary|company|limited|ltd|pvt|llp|private|services|technologies|industries|enterprises|cin|gstin|hr)\w*/i.test(t);
+
 async function api(req: Request, url: URL): Promise<Response> {
   if (url.pathname === "/api/check" && req.method === "POST") {
     let body: { letters?: LetterInput[]; rulesOnly?: boolean };
@@ -137,9 +144,9 @@ async function api(req: Request, url: URL): Promise<Response> {
     const letters = Array.isArray(body.letters) ? body.letters.slice(0, MAX_LETTERS) : null;
     if (!letters) return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
     const filled = (l: LetterInput) =>
-      !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u0DFF]{2}/.test(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
+      !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u0DFF]{2}/.test(l.text) && looksLikeLetter(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
     const usable = letters.filter(filled);
-    if (!usable.length) return json({ error: "No letter text or employer name to check." }, 400);
+    if (!usable.length) return json({ error: "Nothing to check: no employer, date or employment words in the text." }, 400);
     // An empty letter still gets a row ("No employer name found"), so a batch never loses one silently.
     // rulesOnly: the user asked that nothing be sent to the model (no extraction, aliases or founding dates).
     const done = new Map((await rulesOnly.run(body.rulesOnly === true, () => checkLetters(usable))).map((r) => [r.id, r]));

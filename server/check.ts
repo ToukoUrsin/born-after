@@ -12,7 +12,7 @@ import { nameScore } from "./similarity.ts";
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "namesake", "gstin_invalid", "gstin_holder", "dates_order", "status", "cluster", "start_future", "outside_register", "gstin", "no_cin", "no_start", "no_employer",
+  "near_name", "namesake", "gstin_invalid", "gstin_holder", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -618,6 +618,17 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         level: BENIGN_END.test(match.status) ? "green" : "amber",
         code: "status",
         text: `Status today: ${match.status} — ${statusMeaning(match.status)}.`,
+        source: regSource(match),
+      });
+    }
+
+    // 7b. A small company in another state than the letterhead: a same-name company elsewhere is not the employer.
+    if (ex.place && match.state && ex.place.toLowerCase() !== match.state.toLowerCase() && matchedBy !== "brand" && match.paid != null && match.paid < 1e7 &&
+        !flags.some((f) => f.text.includes("the letter's address is in"))) {
+      flags.push({
+        level: "amber",
+        code: "other_state",
+        text: `The letter's address is in ${ex.place}, but ${match.name} (${rupees(match.paid)} paid up) is registered in ${match.state}. A small company of the same name in another state may be a different business: ask for the CIN or GST number.`,
         source: regSource(match),
       });
     }
