@@ -69,6 +69,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "amber:status",
     "green:no_cin"
    ]
@@ -135,6 +136,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "amber:status",
     "green:no_cin"
    ]
@@ -178,6 +180,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "green:no_cin"
    ]
   },
@@ -241,6 +244,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "green:no_cin"
    ]
   },
@@ -262,6 +266,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "green:no_cin"
    ]
   },
@@ -326,6 +331,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "amber:status",
     "green:no_cin"
    ]
@@ -391,6 +397,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "amber:status",
     "amber:cluster",
     "green:no_cin"
@@ -434,6 +441,7 @@
    "read": "Sunrise Courier Services",
    "verdict": "check",
    "codes": [
+    "amber:other_state",
     "amber:status",
     "green:no_cin"
    ]

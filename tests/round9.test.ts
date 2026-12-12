@@ -12,4 +12,19 @@ describe("round-9 letters", () => {
     expect(r.flags.some((f) => f.code === "other_state")).toBe(true);
     expect(r.verdict).toBe("check");
   });
+  test("a city in Devanagari counts as the letter's place", async () => {
+    const { extract } = await import("../server/extract.ts");
+    expect(extract("सुपर लॉजिस्टिक्स प्राइवेट लिमिटेड, दिल्ली").place).toBe("Delhi");
+  });
+  test("several jobs in one text: an earlier job's dates are not this job's end", async () => {
+    const { extract } = await import("../server/extract.ts");
+    const ex = extract("Work history: Firstsource Solutions Limited, Customer Support Executive, Jan 2015 - Dec 2017. Aegis Limited, Telecaller, Jan 2012 - Dec 2014.");
+    expect(ex.employer).toBe("Firstsource Solutions Limited");
+    expect(ex.end?.iso).toBe("2017-12-01");
+  });
+  test("a hand-checked old legal name is a green rename note", async () => {
+    const [r] = await checkLetters([{ id: "b", text: "Bundl Technologies Private Limited\nThis is to certify that the bearer worked as Associate from 1 March 2016 to 28 February 2018." }]);
+    expect(r.match?.name).toBe("SWIGGY LIMITED");
+    expect(r.verdict).toBe("clear");
+  });
 });

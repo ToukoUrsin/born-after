@@ -480,7 +480,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         : ex.alias.reused
         ? `The register's ${ex.alias.reused.name} (${ex.alias.reused.id}) was incorporated ${fmtDate(ex.alias.reused.reg)}, after the start date. A language model says "${ex.alias.asWritten}" was the former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}: a name freed by a rename can be taken by a new company. Ask for the CIN to see which one it was.`
         : legal
-        ? `No company called "${ex.alias.asWritten}" is on the register today. A language model guesses it may be a former name of ${match.name}, but it may be a different company: ask for the CIN.`
+        ? `No company called "${ex.alias.asWritten}" is on the register today. A language model says it is a former name of ${match.name}; it could also be another company of the same name: ask for the CIN.`
         : `"${ex.alias.asWritten}" is a trade or former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}.`,
       source: cur
         ? `${cur.url}. ${regRow(match)} ${SOURCE_LINE}`
@@ -585,7 +585,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
             level: "red",
             code: "born_after",
             text: matchedBy === "brand"
-              ? `No registered entity named "${ex.employer}" existed at the start date ${fmtDate(start)}: ${sameName.length > 1 ? `the earliest of ${sameName.length}, ` : "the only one, "}${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later. If the employer was renamed, its CIN will show it.`
+              ? legalForm
+                ? `No company named "${ex.employer}" is on the register, and no entity whose name starts with it existed at the start date ${fmtDate(start)}: ${sameName.length > 1 ? `the earliest of ${sameName.length}, ` : "the only one, "}${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later, and may be a different business. If the employer was renamed, its CIN will show it.`
+                : `No registered entity named "${ex.employer}" existed at the start date ${fmtDate(start)}: ${sameName.length > 1 ? `the earliest of ${sameName.length}, ` : "the only one, "}${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later. If the employer was renamed, its CIN will show it.`
               : `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}.`,
             source: regSource(match),
           });

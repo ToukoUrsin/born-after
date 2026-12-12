@@ -118,10 +118,16 @@ export default function App() {
       const l = letters.find((x) => x.id === r.id)!;
       return { r, text: l.text ?? "", name: l.fields?.employer ?? l.name };
     });
-    // Checking the same letter again replaces its earlier row instead of adding a duplicate.
+    // Checking the same letter again (as text, PDF or photo) replaces its earlier row instead of adding a duplicate.
     const key = (i: Item) => `${i.text.trim()}\u0000${i.name ?? ""}`;
-    const fresh = new Set(items.map(key));
-    setMine((m) => [...items, ...m.filter((i) => !fresh.has(key(i)))].sort((a, b) => byVerdict(a.r, b.r)));
+    const same = (i: Item) => {
+      const e = i.r.extracted;
+      const who = e.alias?.asWritten ?? e.employer;
+      return who && e.start ? [who.toUpperCase().replace(/[^A-Z0-9\u0900-\u0DFF]/g, ""), e.start.iso, e.end?.iso ?? "", e.designation ?? ""].join("|") : key(i);
+    };
+    const fresh = new Set([...items.map(key), ...items.map(same)]);
+    const batch = items.filter((i, n) => items.findIndex((j) => same(j) === same(i)) === n);
+    setMine((m) => [...batch, ...m.filter((i) => !fresh.has(key(i)) && !fresh.has(same(i)))].sort((a, b) => byVerdict(a.r, b.r)));
     setAdding(false);
     setFilter(null);
     if (items.length === 1) openItem(items[0]);

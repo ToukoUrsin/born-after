@@ -25,7 +25,7 @@ function clean(name: string): string {
   }
   return name
     // "Employer: Quess Corp Limited" on a form-style letter: the label is not part of the name.
-    .replace(/^\s*(?:name\s+of\s+(?:the\s+)?(?:employer|company|organi[sz]ation)|(?:employer|company|organi[sz]ation)(?:'?s)?(?:\s+name)?)\s*[:\-–]\s*/i, "")
+    .replace(/^\s*(?:name\s+of\s+(?:the\s+)?(?:employer|company|organi[sz]ation)|(?:employer|company|organi[sz]ation)(?:'?s)?(?:\s+name)?|(?:work|employment|job)\s+history|(?:previous|last|current)\s+employer|experience)\s*[:\-–]\s*/i, "")
     .replace(/^\s*m\s*\/\s*s\.?\s*/i, "")
     .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
     .replace(/\s*\((?:a\s+)?(?:sole\s+)?(?:proprietor|partnership|registered\s+firm)[^)]*\)?\s*$/i, "")
@@ -211,8 +211,24 @@ const PLACES: [string, RegExp][] = [
   ["Andhra Pradesh", /\b(andhra\s+pradesh|visakhapatnam|vizag|vijayawada|guntur)\b/i],
   ["Orissa", /\b(odisha|orissa|bhubaneswar|cuttack)\b/i],
 ];
+/** The same cities written in Devanagari, Tamil, Bengali or Kannada (no \b: it does not see letters of these scripts). */
+const PLACES_INDIC: Record<string, RegExp> = {
+  "Delhi": /दिल्ली|டெல்லி|দিল্লি/,
+  "Maharashtra": /महाराष्ट्र|मुंबई|मुम्बई|पुणे|ठाणे|नागपुर|नाशिक|मुंबई/,
+  "Karnataka": /कर्नाटक|बेंगलुरु|बेंगलूरु|बैंगलोर|ಬೆಂಗಳೂರು|ಕರ್ನಾಟಕ|ಮೈಸೂರು/,
+  "Tamil Nadu": /तमिलनाडु|चेन्नई|தமிழ்நாடு|சென்னை|கோயம்புத்தூர்|மதுரை/,
+  "Telangana": /तेलंगाना|हैदराबाद|ஹைதராபாத்/,
+  "West Bengal": /पश्चिम बंगाल|कोलकाता|কলকাতা|পশ্চিমবঙ্গ|হাওড়া/,
+  "Uttar Pradesh": /उत्तर प्रदेश|नोएडा|लखनऊ|कानपुर|गाज़ियाबाद|गाजियाबाद|वाराणसी|आगरा/,
+  "Haryana": /हरियाणा|गुरुग्राम|गुड़गांव|गुडगाँव|फरीदाबाद|पानीपत/,
+  "Gujarat": /गुजरात|अहमदाबाद|सूरत|वडोदरा|राजकोट/,
+  "Rajasthan": /राजस्थान|जयपुर|जोधपुर|उदयपुर/,
+  "Bihar": /बिहार|पटना|गया|मुजफ्फरपुर/,
+  "Madhya Pradesh": /मध्य प्रदेश|इंदौर|भोपाल|ग्वालियर|जबलपुर/,
+  "Punjab": /पंजाब|लुधियाना|अमृतसर|जालंधर/,
+};
 function placeOf(text: string): string | undefined {
-  const hits = PLACES.filter(([, re]) => re.test(text)).map(([s]) => s);
+  const hits = PLACES.filter(([s, re]) => re.test(text) || !!PLACES_INDIC[s]?.test(text)).map(([s]) => s);
   return hits.length === 1 ? hits[0] : undefined;
 }
 
@@ -261,7 +277,9 @@ export function extract(text: string): Extracted {
   const loose = dates.map((_, i) => i).filter((i) => roles[i] === null);
   if (si < 0 && loose.length) si = loose[0];
   if (ei < 0) {
-    const later = loose.filter((i) => i > si);
+    // Several jobs in one text ("Firstsource, Jan 2015 - Dec 2017. Aegis, Jan 2012 - Dec 2014"): an unmarked date before
+    // the start belongs to another job, not this one's end.
+    const later = loose.filter((i) => i > si && dates[i].value.latest >= dates[si].value.iso);
     if (later.length) ei = later[later.length - 1];
   }
   if (si >= 0) {
