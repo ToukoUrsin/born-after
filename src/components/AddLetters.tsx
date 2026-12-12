@@ -36,7 +36,7 @@ export function AddLetters({ onSubmit }: { onSubmit: (letters: (LetterInput & { 
   };
 
   return (
-    <Tabs defaultValue="drop" className="gap-4">
+    <Tabs defaultValue="drop" className="gap-4" onValueChange={() => { setError(""); setStatus(""); }}>
       <TabsList>
         <TabsTrigger value="drop">Files</TabsTrigger>
         <TabsTrigger value="paste">Paste</TabsTrigger>

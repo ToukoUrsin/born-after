@@ -66,10 +66,16 @@ export async function fileText(file: File, onStatus: (s: string) => void): Promi
   if (file.type.startsWith("image/")) {
     onStatus(`Reading ${file.name} (text recognition, first time takes a few seconds)`);
     const { createWorker } = await import("tesseract.js");
-    const w = await createWorker("eng");
-    const { data } = await w.recognize(file);
-    await w.terminate();
-    return data.text;
+    // A damaged image makes the worker throw; report it as a skipped file instead of a page error.
+    const w = await createWorker("eng", undefined, { errorHandler: () => {} });
+    try {
+      const { data } = await w.recognize(file);
+      return data.text;
+    } catch {
+      throw new UnsupportedFile("the image could not be read (damaged or not really an image)");
+    } finally {
+      await w.terminate().catch(() => {});
+    }
   }
   if (name.endsWith(".docx")) {
     onStatus(`Reading ${file.name}`);

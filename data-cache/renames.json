@@ -199,5 +199,53 @@
   ],
   "source": "the company IBM bought as Daksh eServices in 2004 and sold to Concentrix in 2014 (DQ India)",
   "url": "https://www.dqindia.com/ibm-daksh-sold-synnex-bpo-arm"
+ },
+ "OLA": {
+  "kind": "brand",
+  "names": [
+   "ANI Technologies Private Limited"
+  ],
+  "source": "Ola is run by ANI Technologies (Wikipedia: Ola Cabs)",
+  "url": "https://en.wikipedia.org/wiki/Ola_Cabs"
+ },
+ "OLA CABS": {
+  "kind": "brand",
+  "names": [
+   "ANI Technologies Private Limited"
+  ],
+  "source": "Ola is run by ANI Technologies (Wikipedia: Ola Cabs)",
+  "url": "https://en.wikipedia.org/wiki/Ola_Cabs"
+ },
+ "SHRIRAM TRANSPORT FINANCE": {
+  "kind": "renamed",
+  "names": [
+   "Shriram Finance Limited"
+  ],
+  "source": "renamed Shriram Finance Limited after the 2022 merger of Shriram City Union Finance and Shriram Capital into it; the register keeps its 1979 CIN L65191TN1979PLC007874 (Wikipedia: Shriram Finance)",
+  "url": "https://en.wikipedia.org/wiki/Shriram_Finance"
+ },
+ "SHRIRAM TRANSPORT FINANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Shriram Finance Limited"
+  ],
+  "source": "renamed Shriram Finance Limited after the 2022 merger of Shriram City Union Finance and Shriram Capital into it; the register keeps its 1979 CIN L65191TN1979PLC007874 (Wikipedia: Shriram Finance)",
+  "url": "https://en.wikipedia.org/wiki/Shriram_Finance"
+ },
+ "BIGBASKET": {
+  "kind": "brand",
+  "names": [
+   "Supermarket Grocery Supplies Private Limited"
+  ],
+  "source": "BigBasket is registered as Supermarket Grocery Supplies Pvt. Ltd. (Wikipedia: BigBasket)",
+  "url": "https://en.wikipedia.org/wiki/BigBasket"
+ },
+ "BIG BASKET": {
+  "kind": "brand",
+  "names": [
+   "Supermarket Grocery Supplies Private Limited"
+  ],
+  "source": "BigBasket is registered as Supermarket Grocery Supplies Pvt. Ltd. (Wikipedia: BigBasket)",
+  "url": "https://en.wikipedia.org/wiki/BigBasket"
  }
 }

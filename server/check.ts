@@ -110,10 +110,16 @@ function olderKin(employer: string, start?: string): Hit | null {
   const [first = "", ...rest] = normName(employer).split(" ");
   if (first.length < 5 || GENERIC.has(first)) return null;
   // Only "<brand> Technologies Limited"-style names: any other distinctive word must itself be on the register.
-  if (rest.some((t) => !GENERIC.has(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t))) return null;
+  // A slip in a generic word ("Technologis") still counts as that word.
+  const genericish = (t: string) => GENERIC.has(t) || (t.length >= 6 && [...GENERIC].some((g) => g.length >= 6 && oneOff(t, g)));
+  if (rest.some((t) => !genericish(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t))) return null;
   // A common first word (SUNSHINE: hundreds of unrelated firms) says nothing about a rename.
   const all = ftsBig([first], 0, 60).filter((r) => r.tokens[0] === first);
-  if (all.length >= 40) return null;
+  // …unless one large live company is that word alone (WIPRO LIMITED for "Wipro Technologies Limited", a division's name).
+  if (all.length >= 40) {
+    const bare = all.find((r) => r.tokens.length === 1 && r.status === "Active" && (r.paid ?? 0) >= 1e9 && !!r.reg && (!start || r.reg <= start));
+    return bare ?? null;
+  }
   const rows = all.filter((r) => !!r.reg && (!start || r.reg <= start));
   return rows.sort((a, b) => (b.paid ?? 0) - (a.paid ?? 0))[0] ?? null;
 }
@@ -352,6 +358,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
   if (start && start.iso > new Date().toISOString().slice(0, 10)) {
     flags.push({ level: "amber", code: "start_future", text: `The start date ${fmtDate(start)} is in the future.`, source: "Letter text" });
+  } else if (ex.end && ex.end.iso > new Date().toISOString().slice(0, 10)) {
+    // An experience or relieving letter describes a job that has ended; one dated to end later is a slip or an edited letter.
+    flags.push({ level: "amber", code: "start_future", text: `The end date ${fmtDate(ex.end)} is in the future: an experience letter cannot vouch for months not yet worked. A typing slip or an edited letter: check the dates with the employer.`, source: "Letter text" });
   }
 
   // 2. CIN present?

@@ -83,6 +83,13 @@ function employerCandidates(text: string): Cand[] {
     if (n) push(text.slice(at, at + n.len), at, 2);
   }
 
+  // "Experience certificate from Grant Thornton Bharat LLP", "letter issued by X"
+  for (const m of text.matchAll(new RegExp(String.raw`\b(?:certificate|letter)\s+(?:from|issued\s+by|of\s+service\s+(?:with|at))\s+${MS}`, "gi"))) {
+    const at = m.index! + m[0].length;
+    const n = nameAt(text.slice(at, at + 120));
+    if (n && hasSuffix(n.name)) push(text.slice(at, at + n.len), at, 2);
+  }
+
   // "worked with Wipro …, and then with Cionix Technologies …": a later job in the same text.
   for (const m of text.matchAll(new RegExp(String.raw`\b(?:then|later|thereafter|subsequently|afterwards)\s+(?:(?:with|at|in)|joined)\s+${MS}`, "gi"))) {
     const at = m.index! + m[0].length;
@@ -123,12 +130,21 @@ function employerCandidates(text: string): Cand[] {
       const legal = t.match(/^(.{2,80}?\b(?:Private\s+Limited|Pvt\.?\s*Ltd\.?|Limited|Ltd\.?|LLP))(?=[\s,.(]|$)/i);
       // Without a legal form the name ends at the first comma or dash: the rest is the address.
       const head = legal && !hasSuffix(t) ? legal[1] : !legal && seen === 1 ? t.split(/\s*,\s*|\s+[-–|]\s+/)[0].replace(/\.$/, "") : t;
+      // A sentence on the first line ("Ye pramanit kiya jata hai ki … Limited mein") is not a letterhead.
+      if (head.split(/\s+/).filter((w) => /^[a-z]/.test(w) && !/^(and|of|the|for|&)$/.test(w)).length >= 3) { pos += line.length + 1; continue; }
       const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’]*(?:\s+[A-Za-z0-9&.'’()]+){0,5}$/.test(head) && /[a-z]/.test(head) && !/:$/.test(head);
       if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || titled) && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
       }
     }
     pos += line.length + 1;
+  }
+  // Nothing else found: any capitalised name that ends in a legal form ("humari company Amazon Seller Services Private
+  // Limited mein", a translated letter) is a candidate.
+  if (!out.length) {
+    for (const m of text.matchAll(new RegExp(String.raw`\b([A-Z][\w&.'’-]*(?:[ \t]+(?:[A-Z][\w&.'’-]*|&|and|of)){0,6}?[ \t]+(?:[Pp]rivate[ \t]+[Ll]imited|PRIVATE[ \t]+LIMITED|[Pp]vt\.?[ \t]*[Ll]td|PVT\.?[ \t]*LTD|[Ll]imited|LIMITED|[Ll]td|LTD|LLP)\b\.?)`, "g"))) {
+      push(m[1]!, m.index!, 1);
+    }
   }
   return out;
 }
@@ -150,7 +166,7 @@ function pickEmployer(cands: Cand[]): Cand[] {
 }
 
 const START_KW = /\b(from|since|joined|joining|doj|commenc\w*|w\.?\s?e\.?\s?f\.?|appointed|appointment|start\w*|employed\s+on)\b/gi;
-const END_KW = /\b(to|till|until|upto|up\s+to|relieved|relieving|last\s+working\s+day|leaving|left|dor|resign\w*|separat\w*|ending|exit|through)\b/gi;
+const END_KW = /\b(to|till|until|upto|up\s+to|relieved|relieving|last\s+working\s+day|leaving|left|dor|dol|lwd|resign\w*|separat\w*|ending|exit|through)\b/gi;
 // "Date: 15/06/2014" on its own line or after a sentence ("GSTIN: 23AB…Z9. Date: 15/06/2014."), or "दिनांक: 10/05/2016" as
 // a header line: the date the letter was written. ("दिनांक 01/06/2012 से" without the colon dates the job.)
 const ISSUE_KW = /(?:(?:^|\n)[ \t]*(?:date|dated)[ \t]*[:\-.]?|(?:^|[.;][ \t]+)(?:date|dated)[ \t]*[:\-]|(?:^|\n)[ \t]*(?:दिनांक|तारीख|தேதி|తేదీ|ದಿನಾಂಕ|তারিখ|તારીખ)[ \t]*[:\-])[ \t]*$/i;

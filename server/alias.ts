@@ -33,15 +33,20 @@ export function successorOf(name: string): Curated | undefined {
   return c?.kind === "successor" ? c : undefined;
 }
 
+/** The cached answer for this name, also when the letter adds or drops the legal form ("Shriram Transport Finance Company Limited"). */
+function fromCache(name: string): string[] | undefined {
+  const b = baseKey(name);
+  return cache[aliasKey(name)] ?? cache[b] ?? cache[b.replace(/\s+(COMPANY|CO)$/, "")];
+}
 export function cachedAliases(name: string): string[] | undefined {
-  return curated(name)?.names ?? cache[aliasKey(name)];
+  return curated(name)?.names ?? fromCache(name);
 }
 
 export async function aliases(name: string, refresh = false): Promise<string[]> {
   const c = curated(name);
   if (c) return c.names;
   const k = aliasKey(name);
-  if (cache[k] && !refresh) return cache[k];
+  if (!refresh && fromCache(name)) return fromCache(name)!;
   if (!llmEnabled()) return [];
   let out: string[] = [];
   try {

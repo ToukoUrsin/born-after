@@ -3,7 +3,20 @@
 // The register is in Latin letters; a transliterated name is matched like any other name (lookalikes stay amber).
 
 const DEV = /[\u0900-\u097F]/;
-export const hasDevanagari = (s: string) => DEV.test(s);
+const TAM = /[\u0B80-\u0BFF]/;
+export const hasDevanagari = (s: string) => DEV.test(s) || TAM.test(s);
+
+/** Hinglish in Latin letters ("humari company X mein 1 June 2016 se 30 May 2019 tak kaam kiya"): the same fixed phrases in English. */
+export function hinglish(text: string): string {
+  return text
+    .replace(/\b(?:ye|yah|yeh)\s+pramanit\s+(?:kiya\s+jata\s+hai|karte\s+hain)\s+ki\b/gi, "This is to certify that")
+    .replace(/\b(?:humari|hamari|hamaari)\s+(?:company|kampni|firm|sanstha)\s+(?=[A-Z])/g, "worked with ")
+    .replace(/\b(?:humari|hamari|hamaari)\s+(?:company|kampni|firm|sanstha)\s+(?:mein|me|main)\b/gi, "in our company")
+    .replace(/\b(?:humare|hamare)\s+(?:yahan|yaha|saath)\b/gi, "with us")
+    .replace(/([0-9][^\n]{0,24}?)\s+se\s+([^\n]{1,28}?)\s+tak\b/gi, "from $1 to $2")
+    .replace(/\b(mein|me)\b(?=\s)/gi, "in");
+}
+export const looksHinglish = (s: string) => /\b(humari|hamari|hamare|humare|kiya|tak|mein|naukri|kaam)\b/i.test(s);
 
 // Whole words first. Keys are Devanagari words as written; values are the English the rules know.
 const WORDS: Record<string, string> = {
@@ -81,6 +94,45 @@ export function translitWord(w: string): string {
   return out ? out[0].toUpperCase() + out.slice(1) : out;
 }
 
+// Tamil: a word list for company and letter words and a plain transliteration (Tamil writes every inherent a).
+const TWORDS: Record<string, string> = {
+  "லிமிடெட்": "Limited", "லிமிடட்": "Limited", "லிட்": "Ltd", "பிரைவேட்": "Private", "பிரைவெட்": "Private", "பிரைவேட்.": "Private", "பி.": "Private",
+  "நிறுவனம்": "Company", "நிறுவனத்தில்": "with the company", "கம்பெனி": "Company", "கம்பனி": "Company", "இந்தியா": "India",
+  "ஃபைனான்ஸ்": "Finance", "பைனான்ஸ்": "Finance", "லாஜிஸ்டிக்ஸ்": "Logistics", "டெக்னாலஜிஸ்": "Technologies", "டெக்னாலஜீஸ்": "Technologies", "சர்வீசஸ்": "Services",
+  "சொல்யூஷன்ஸ்": "Solutions", "டிரான்ஸ்போர்ட்": "Transport", "சிஸ்டம்ஸ்": "Systems", "சாஃப்ட்வேர்": "Software", "இன்ஃபோடெக்": "Infotech", "குளோபல்": "Global",
+  "என்டர்பிரைசஸ்": "Enterprises", "டிரேடர்ஸ்": "Traders", "இண்டஸ்ட்ரீஸ்": "Industries", "மோட்டார்ஸ்": "Motors", "ஹோட்டல்": "Hotel", "பேங்க்": "Bank", "வங்கி": "Bank",
+  "சென்னை": "Chennai", "கோயம்புத்தூர்": "Coimbatore", "மதுரை": "Madurai", "சுந்தரம்": "Sundaram", "டிவிஎஸ்": "TVS", "இன்ஃபோசிஸ்": "Infosys", "விப்ரோ": "Wipro", "டாடா": "Tata",
+  "முதல்": "from", "வரை": "to", "சான்றிதழ்": "Certificate", "அனுபவ": "Experience", "பணியாற்றினார்": "worked", "பணிபுரிந்தார்": "worked", "தேதி": "Date",
+  "திரு.": "Mr.", "திருமதி": "Mrs.", "செல்வி": "Ms.", "திரு": "Mr.",
+};
+const TMONTHS: Record<string, string> = {
+  "ஜனவரி": "January", "பிப்ரவரி": "February", "மார்ச்": "March", "ஏப்ரல்": "April", "மே": "May", "ஜூன்": "June", "ஜூலை": "July", "ஆகஸ்ட்": "August",
+  "செப்டம்பர்": "September", "அக்டோபர்": "October", "நவம்பர்": "November", "டிசம்பர்": "December",
+};
+const TV: Record<string, string> = { "அ": "a", "ஆ": "a", "இ": "i", "ஈ": "i", "உ": "u", "ஊ": "u", "எ": "e", "ஏ": "e", "ஐ": "ai", "ஒ": "o", "ஓ": "o", "ஔ": "au" };
+const TM: Record<string, string> = { "ா": "a", "ி": "i", "ீ": "i", "ு": "u", "ூ": "u", "ெ": "e", "ே": "e", "ை": "ai", "ொ": "o", "ோ": "o", "ௌ": "au" };
+const TC: Record<string, string> = {
+  "க": "k", "ங": "ng", "ச": "s", "ஞ": "nj", "ட": "d", "ண": "n", "த": "th", "ந": "n", "ப": "p", "ம": "m", "ய": "y", "ர": "r", "ல": "l", "வ": "v",
+  "ழ": "zh", "ள": "l", "ற": "r", "ன": "n", "ஜ": "j", "ஷ": "sh", "ஸ": "s", "ஹ": "h",
+};
+function tamilWord(w: string): string {
+  let out = "";
+  const ch = [...w];
+  for (let i = 0; i < ch.length; i++) {
+    const c = ch[i]!;
+    if (c === "ஃ" && ch[i + 1] === "ப") { out += "f"; i++; const a = ch[i + 1]; if (a === "\u0BCD") i++; else if (a && TM[a]) { out += TM[a]; i++; } else out += "a"; continue; }
+    if (TV[c]) out += TV[c];
+    else if (TC[c]) {
+      const a = ch[i + 1];
+      if (a === "\u0BCD") { out += TC[c]; i++; }
+      else if (a && TM[a]) { out += TC[c] + TM[a]; i++; }
+      else out += TC[c] + "a";
+    } else if (/[\u0BE6-\u0BEF]/.test(c)) out += String(c.charCodeAt(0) - 0x0BE6);
+    else if (!TAM.test(c)) out += c;
+  }
+  return out ? out[0]!.toUpperCase() + out.slice(1) : out;
+}
+
 export interface Latinised { text: string; words: { from: string; to: string }[] }
 
 /** The letter with every Devanagari word put in Latin letters; digits and the danda too. */
@@ -92,8 +144,17 @@ export function latinise(text: string): Latinised {
     .replace(/हमारी\s+(?:कंपनी|कम्पनी|संस्था|फर्म)\s+में/g, "in our company")
     .replace(/हमारी\s+(?:कंपनी|कम्पनी|संस्था|फर्म)\s+/g, "worked with ")
     .replace(/(^|\s)ने(?=\s)/g, "$1");
+  // Tamil "X முதல் Y வரை" is "from X to Y"; "சான்றளிக்கப்படுகிறது" closes "certify that".
+  text = text
+    .replace(/([0-9][^\n]{0,24}?)\s+முதல்\s+([^\n]{1,28}?)\s+வரை/g, "from $1 to $2");
   // "X से Y तक" is "from X to Y".
   text = text.replace(/([0-9०-९][^\n]{0,24}?)\s+से\s+([^\n]{1,28}?)\s+तक/g, "from $1 to $2");
+  text = text.replace(/[\u0B80-\u0BFF][\u0B80-\u0BFF.]*/g, (w) => {
+    const bare = w.replace(/\.+$/, "");
+    const to = TMONTHS[bare] ?? TWORDS[w] ?? TWORDS[bare] ?? tamilWord(bare);
+    words.push({ from: bare, to });
+    return to + (TWORDS[w] !== undefined ? "" : w.slice(bare.length));
+  });
   const out = text.replace(/[\u0900-\u097F][\u0900-\u097F.०-९]*/g, (w) => {
     const bare = w.replace(/[।.]+$/, "");
     const tail = w.slice(bare.length).replace(/।/g, ".");

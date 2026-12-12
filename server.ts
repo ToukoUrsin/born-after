@@ -3,7 +3,7 @@ import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
-import { hasDevanagari, latinise, originalOf } from "./server/indic.ts";
+import { hasDevanagari, hinglish, latinise, looksHinglish, originalOf } from "./server/indic.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated, successorOf } from "./server/alias.ts";
@@ -30,6 +30,11 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
       // A Hindi letter the rules (and the model, when it answers) could not read: put its Devanagari words in Latin
       // letters with a word list and a plain transliteration, and read it again with the same rules.
+      // Hinglish ("humari company X mein … se … tak"): the same phrases in English, read again.
+      if ((!ex.employer || !ex.start) && l.text && looksHinglish(l.text)) {
+        const hx = extract(hinglish(l.text));
+        ex = { ...ex, ...(!ex.employer && hx.employer ? { employer: hx.employer } : {}), ...(!ex.start && hx.start ? { start: hx.start } : {}), ...(!ex.end && hx.end ? { end: hx.end } : {}), ...(!ex.designation && hx.designation ? { designation: hx.designation } : {}) };
+      }
       if ((!ex.employer || !ex.start) && l.text && hasDevanagari(l.text)) {
         const lt = latinise(l.text);
         const lx = extract(lt.text);
