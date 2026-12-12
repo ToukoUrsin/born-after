@@ -9,6 +9,10 @@ export function Footer() {
         <a href="https://github.com/ToukoUrsin/born-after" className="hover:text-foreground underline underline-offset-2">
           Source code
         </a>
+        <span className="hidden sm:inline">·</span>
+        <a href="https://github.com/ToukoUrsin/born-after/tree/main/extension" className="hover:text-foreground underline underline-offset-2">
+          Browser extension: check a letter in your mail or ATS
+        </a>
       </div>
     </footer>
   );
