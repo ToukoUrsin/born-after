@@ -155,7 +155,7 @@ export default function App() {
             aria-label={adding ? "Close" : "Add letters"}
           >
             {adding ? <X /> : <Plus />}
-            <span className="hidden sm:inline">{adding ? "Close" : "Add letters"}</span>
+            <span>{adding ? "Close" : "Add letters"}</span>
           </Button>
         </header>
 

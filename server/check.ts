@@ -541,7 +541,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "brand",
-      text: `${/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer ?? "") ? `No company of exactly the name "${ex.employer}" is on the register.` : `"${ex.employer}" is a brand, not a registered name.`} ${sameName.length} registered ${sameName.length === 1 ? "entity starts" : "entities start"} with it. The oldest${fits ? " that existed by the start date" : ""} is ${match.name} (${[match.cls, match.state, match.status && match.status !== "Active" ? match.status : ""].filter(Boolean).join(", ")}); it may be an unrelated business — ask which entity ran payroll.`,
+      text: `${/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer ?? "") ? `No company of exactly the name "${ex.employer}" is on the register.` : `"${ex.employer}" is a brand, not a registered name.`} ${sameName.length === 1 ? "One registered entity starts with it:" : `${sameName.length} registered entities start with it. The oldest${fits ? " that existed by the start date" : ""} is`} ${match.name} (${[match.cls, match.state, match.status && match.status !== "Active" ? match.status : ""].filter(Boolean).join(", ")}); it may be an unrelated business — ask which entity ran payroll.`,
       source: `${regRow(match)} ${SOURCE_LINE}`,
     });
   }

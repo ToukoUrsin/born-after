@@ -20,7 +20,11 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
   return Promise.all(
     letters.map(async (raw) => {
       // Text copied from a web page or an email may carry HTML tags ("<b>Wipro Limited</b>"): they are not part of any name.
-      const l = raw.text ? { ...raw, text: raw.text.replace(/<\/?[a-z][^<>]{0,200}>/gi, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&") } : raw;
+      // A script or style block is code, not letter text. Blanks keep the length, so highlights still line up.
+      const blank = (m: string) => " ".repeat(m.length);
+      const l = raw.text
+        ? { ...raw, text: raw.text.replace(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, blank).replace(/<\/?[a-z][^<>]{0,200}>/gi, blank).replace(/&nbsp;/g, blank).replace(/&amp;/g, "&    ") }
+        : raw;
       let ex = mergeFields(extract(l.text ?? ""), l.fields);
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
       // A name in an Indian script cannot match the register, which is in Latin letters.

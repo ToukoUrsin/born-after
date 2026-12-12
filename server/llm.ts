@@ -1,3 +1,4 @@
+import type { DateValue } from "../shared/types.ts";
 // Optional LLM extraction for letters the rules cannot read (no employer or no start date).
 // OpenAI-compatible endpoint from OPENAI_BASE_URL / OPENAI_API_KEY. If unset or failing, the rules stand.
 import { AsyncLocalStorage } from "node:async_hooks";
@@ -46,9 +47,9 @@ export async function llmExtract(text: string): Promise<Partial<Extracted> | nul
       out = {};
       if (typeof j.employer === "string" && j.employer.trim()) out.employer = j.employer.trim();
       if (typeof j.cin === "string" && j.cin.trim()) out.cin = j.cin.trim().toUpperCase();
-      const s = typeof j.start === "string" ? parseDate(j.start) : null;
+      const s = typeof j.start === "string" ? asWritten(parseDate(j.start), text) : null;
       if (s) out.start = s;
-      const e = typeof j.end === "string" ? parseDate(j.end) : null;
+      const e = typeof j.end === "string" ? asWritten(parseDate(j.end), text) : null;
       if (e) out.end = e;
       if (typeof j.designation === "string") out.designation = j.designation;
       if (typeof j.signatory === "string") out.signatory = j.signatory;
@@ -207,4 +208,13 @@ export async function llmFormer(name: string): Promise<{ what: string } | null> 
     require("node:fs").writeFileSync(FORMER_FILE, JSON.stringify(formerCache, null, 1));
   } catch {}
   return out;
+}
+
+/** "2018 se 2023 tak": a model may answer 2018-01-01 for a year the letter gives alone; keep only what the letter says. */
+export function asWritten(d: DateValue | null, text: string): DateValue | null {
+  if (!d || d.precision === "year") return d;
+  const y = d.iso.slice(0, 4);
+  if (!text.includes(y)) return d;
+  const fuller = new RegExp(`\\d{1,2}\\s*[./-]\\s*\\d{1,2}\\s*[./-]\\s*${y}|${y}\\s*[./-]\\s*\\d{1,2}|[A-Za-z\\u0900-\\u0DFF]{3,}\\.?,?\\s+(?:\\d{1,2}(?:st|nd|rd|th)?,?\\s+)?${y}|\\d{1,2}\\s*[./-]\\s*${y}`);
+  return fuller.test(text) ? d : parseDate(y);
 }

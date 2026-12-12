@@ -48,3 +48,15 @@ test("an amalgamated employer says the register has no merger date", async () =>
   const [r] = await rulesOnly.run(true, () => checkLetters([{ id: "1", text: "This is to certify that Mr Ravi worked with Wipro BPO Solutions Limited from 1 March 2016 to 30 June 2019 as Process Associate." }]));
   expect(r!.flags.some((f) => f.code === "status" && /no merger date/.test(f.text))).toBe(true);
 });
+
+test("a script block in pasted text is not part of the employer", async () => {
+  const [r] = await rulesOnly.run(true, () => checkLetters([{ id: "1", text: "This is to certify that Mr Ravi worked with <script>alert(2)</script> Vexora Infotech Private Limited from 1 March 2015 to 30 June 2019 as Process Associate." }]));
+  expect(r!.extracted.employer).toBe("Vexora Infotech Private Limited");
+});
+
+test("a year the letter gives alone stays a year", async () => {
+  const { asWritten } = await import("../server/llm.ts");
+  const { parseDate } = await import("../server/dates.ts");
+  expect(asWritten(parseDate("2018-01-01"), "Ramesh ne 2018 se 2023 tak kaam kiya")?.precision).toBe("year");
+  expect(asWritten(parseDate("2018-03-01"), "from March 2018 to 2023")?.precision).not.toBe("year");
+});
