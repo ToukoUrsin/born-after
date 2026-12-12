@@ -10,6 +10,8 @@ It is not rare. In EY's study of over a million pre-employment screenings in Ind
 
 Born-After reads a letter (PDF, photo, pasted text or a company name and joining date), finds the employer among 3,884,608 companies and LLPs on the MCA register, and draws the job against the company's life: registration date, status, the CIN printed on the letter. It never says "fraud". It says **Verify by hand**, **Check** or **No conflict**, and shows the register row behind every flag.
 
+**Where the letter arrives:** a browser extension ([`extension/`](extension/)) checks a letter inside your mail, ATS or job portal. Select its text, press Alt+B, and the verdict appears beside it before anyone calls the number on the letterhead. For a hiring drive, drop all the letters into the web app and export the verdicts as CSV for the background-check team.
+
 ## What it checks
 1. **Born after**: the claimed start is more than 31 days before the employer's registration date. A group company of the same brand registered earlier turns this into "ask which entity ran payroll" (amber), not red. So does an employer older than its current legal form: a government company formed from a statutory body (ONGC, 1993) or a partnership firm converted into an LLP (allowed since 2009). A large company (₹100 crore or more paid up) whose business a language model dates before the start, such as TCS (a division of Tata Sons from 1968, incorporated 1995), also gets amber, with the model's answer marked as the model's.
 2. **CIN**: not on the register, belongs to another company, or encodes an incorporation year after the start. A letter without a CIN gets a note, not a flag (Companies Act 2013 s.12(3)(c) requires it, but most real experience letters leave it out).
@@ -119,6 +121,7 @@ MCA company and LLP master data from the Ministry of Corporate Affairs' Corporat
 - `server.ts`: Bun HTTP server, `/api/check`, `/api/company`, `/api/stats`, `/api/health` (shows the model the language-model API last said answered).
 - `server/`: letter extraction with spans (rules first, a language model only for what the rules miss), CIN decoding, name normalisation identical to the register's, exact, fuzzy (Jaro-Winkler and token-set, first word must match) and brand matching on bun:sqlite with FTS5.
 - `src/`: React, TypeScript, Vite, Tailwind, shadcn/ui. PDF text with pdf.js, photos with tesseract.js, both in the browser.
+- `extension/`: Chrome extension (Manifest V3); the selected text goes to `/api/check`. `demo.html` is a made-up inbox to try it on.
 - `tests/`: `bun test` on real register rows.
 
 AARAMBH 2027 team code AAR27-XJ9W-N5QA. MIT licence.

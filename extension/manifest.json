@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Born-After",
+  "version": "0.1.0",
+  "description": "Select an experience letter in any web page (mail, ATS, job portal) and check whether its employer existed when the job began.",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://hk-aarambh-the-hr-hackath.fly.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "check-selection": {
+      "suggested_key": {
+        "default": "Alt+B"
+      },
+      "description": "Check the selected letter"
+    }
+  },
+  "action": {
+    "default_title": "Born-After: check the selected letter"
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}
