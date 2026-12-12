@@ -2,7 +2,7 @@
 
 export type Level = "red" | "amber" | "green";
 export type Verdict = "verify" | "check" | "clear";
-export type Field = "employer" | "cin" | "start" | "end" | "designation" | "signatory";
+export type Field = "employer" | "cin" | "gstin" | "start" | "end" | "designation" | "signatory";
 
 export interface Span {
   field: Field;
@@ -23,6 +23,8 @@ export interface Extracted {
   employer?: string;
   cin?: string;
   cinKind?: "CIN" | "LLPIN";
+  /** GST identification number printed on the letter. */
+  gstin?: string;
   start?: DateValue;
   end?: DateValue;
   /** True when the letter says the person still works there ("till date"). */
@@ -88,7 +90,10 @@ export interface Flag {
     | "near_name"
     | "namesake"
     | "start_future"
-    | "dates_order";
+    | "dates_order"
+    | "gstin_invalid"
+    | "gstin_holder"
+    | "gstin";
   text: string;
   source: string;
 }

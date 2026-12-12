@@ -1,5 +1,6 @@
 import type { Extracted, Span } from "../shared/types.ts";
 import { CIN_RE } from "./cin.ts";
+import { GSTIN_RE } from "./gstin.ts";
 import { findDates, type FoundDate } from "./dates.ts";
 import { nsq } from "./normalise.ts";
 
@@ -234,6 +235,13 @@ export function extract(text: string): Extracted {
       const s = llp.index! + llp[0].length - llp[1].length;
       spans.push({ field: "cin", start: s, end: s + llp[1].length });
     }
+  }
+
+  // GSTIN (printed by most businesses, including proprietorships that have no CIN)
+  const gst = new RegExp(GSTIN_RE.source, "g").exec(text.toUpperCase());
+  if (gst) {
+    ex.gstin = gst[0];
+    spans.push({ field: "gstin", start: gst.index, end: gst.index + 15 });
   }
 
   // Employer

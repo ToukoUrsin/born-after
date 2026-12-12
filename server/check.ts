@@ -2,6 +2,7 @@ import type { CheckResult, Company, Extracted, Flag, LetterInput, Verdict } from
 import { outsideRegister, outsideText } from "./outside.ts";
 import { SOURCE_LINE } from "../shared/types.ts";
 import { decodeCin } from "./cin.ts";
+import { decodeGstin } from "./gstin.ts";
 import { daysBetween, fmtDate, parseDate } from "./dates.ts";
 import { extract } from "./extract.ts";
 import { normName, nsq } from "./normalise.ts";
@@ -11,7 +12,7 @@ import { nameScore } from "./similarity.ts";
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "namesake", "dates_order", "status", "cluster", "start_future", "outside_register", "no_cin", "no_start", "no_employer",
+  "near_name", "namesake", "gstin_invalid", "gstin_holder", "dates_order", "status", "cluster", "start_future", "outside_register", "gstin", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -275,6 +276,42 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       text: start ? "No employer name found on the letter." : "This does not read as an employment letter: no employer name and no date found. Check the file.",
       source: "Letter text",
     });
+  }
+
+  // GSTIN: its check character and the PAN inside it can be read without any lookup.
+  if (ex.gstin) {
+    const g = decodeGstin(ex.gstin);
+    const SRC_G = "GSTIN format (CGST Rules 2017, rule 10): state code, the holder's PAN, entity number, Z, check character.";
+    const form = ex.employer ?? "";
+    const wantHolder = /\bLLP\b/i.test(form) ? "F" : /\b(PRIVATE|PVT|LIMITED|LTD)\b/i.test(form) ? "C" : ex.firm === "proprietorship" ? "P" : null;
+    // A non-individual's PAN carries the first letter of its name as its 5th character ("The" and "M/s" are not part of it).
+    const initial = (s: string) => normName(s).split(" ").filter((t) => t && !["THE", "M", "S", "MS"].includes(t))[0]?.[0];
+    const names = [form, match?.name ?? ""].filter(Boolean);
+    const initialOk = g.holderCode === "P" || g.holderCode === "H" || !names.length || names.some((n) => initial(n) === g.pan[4]);
+    if (!g.valid) {
+      flags.push({
+        level: "amber",
+        code: "gstin_invalid",
+        text: `The GSTIN on the letter, ${g.gstin}, is not a valid number: ${g.state ? `for its first 14 characters the last one should be ${g.expected}` : `${g.gstin.slice(0, 2)} is not a state code`}. Made-up GST numbers usually fail this check; so does a misread or mistyped character. Check the original.`,
+        source: SRC_G,
+      });
+    } else if ((wantHolder && g.holderCode !== wantHolder) || !initialOk) {
+      flags.push({
+        level: "amber",
+        code: "gstin_holder",
+        text: wantHolder && g.holderCode !== wantHolder
+          ? `The GSTIN ${g.gstin} belongs to ${g.holder ?? "another kind of holder"} (PAN ${g.pan}), but the letter names ${form}. Ask whose GST registration this is.`
+          : `The PAN inside the GSTIN ${g.gstin} (${g.pan}) is of ${g.holder ?? "a holder"} whose name starts with "${g.pan[4]}", not ${form || match?.name}. Ask whose GST registration this is.`,
+        source: SRC_G,
+      });
+    } else {
+      flags.push({
+        level: "green",
+        code: "gstin",
+        text: `GSTIN ${g.gstin} is well formed: ${g.holder ?? "holder type unknown"}, registered in ${g.state}. The GST portal's free taxpayer search shows whether it is active and whose it is.`,
+        source: `${SRC_G} Search: https://services.gst.gov.in/services/searchtp`,
+      });
+    }
   }
 
   if (start && ex.end && ex.end.latest < start.iso) {

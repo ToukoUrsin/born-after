@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const FIELD_STYLE: Record<Field, { label: string; cls: string }> = {
   employer: { label: "Employer", cls: "bg-sky-100 decoration-sky-500" },
   cin: { label: "CIN", cls: "bg-violet-100 decoration-violet-500" },
+  gstin: { label: "GSTIN", cls: "bg-fuchsia-100 decoration-fuchsia-500" },
   start: { label: "Start", cls: "bg-emerald-100 decoration-emerald-600" },
   end: { label: "End", cls: "bg-stone-200 decoration-stone-500" },
   designation: { label: "Designation", cls: "bg-amber-100 decoration-amber-500" },

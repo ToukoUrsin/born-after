@@ -268,6 +268,19 @@ describe("round-8 letters", () => {
   });
 });
 
+describe("GSTIN on the letter", () => {
+  const rel = (gstin: string, name = "Reliance Industries Limited") => checkLetter({ id: "x", text: `${name.toUpperCase()}\nGSTIN: ${gstin}\n\nThis is to certify that Candidate 08 was employed with ${name} as Engineer from 01/04/2012 to 31/03/2018.\n\nFor ${name}` });
+  const code = (r: ReturnType<typeof checkLetter>, c: string) => r.flags.find((f) => f.code === c)?.level;
+  test("a published GSTIN of the named company is green", () => expect(code(rel("27AAACR5055K1Z7"), "gstin")).toBe("green"));
+  test("a wrong check character is amber", () => expect(code(rel("27AAACR5055K1Z8"), "gstin_invalid")).toBe("amber"));
+  test("an individual's GSTIN on a company letter is amber", () => {
+    // check character computed for this made-up individual PAN
+    const r = rel("27ABCPK1234L1Z" + require("../server/gstin.ts").gstinCheckChar("27ABCPK1234L1Z"));
+    expect(code(r, "gstin_holder")).toBe("amber");
+  });
+  test("a company GSTIN whose PAN initial is another name is amber", () => expect(code(rel("27AAACR5055K1Z7", "Infosys Limited"), "gstin_holder")).toBe("amber"));
+});
+
 describe("legal form and common prefixes", () => {
   test("a Private Limited letter is not excused by an LLP of the same name formed later", () => {
     const r = checkLetter({ id: "x", text: "Nexora Infotech Solutions Private Limited\nThis is to certify that Candidate 03 worked with Nexora Infotech Solutions Private Limited from 1 June 2014 to 31 May 2017 as Developer." });
