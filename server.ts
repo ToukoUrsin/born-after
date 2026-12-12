@@ -6,7 +6,7 @@ import { extract } from "./server/extract.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, rulesOnly } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated } from "./server/alias.ts";
-import { normName } from "./server/normalise.ts";
+import { normName, nsq } from "./server/normalise.ts";
 
 const PORT = Number(process.env.PORT ?? 8080);
 const DIST = path.resolve(import.meta.dir, "dist");
@@ -103,7 +103,10 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
   const found = names
     .map((n) => resolveName(n, ex.start?.latest))
     .filter((r) => r.match && r.via === "exact")
-    .map((r) => r.match!);
+    .map((r) => r.match!)
+    // The model may hand back the letter's own name with another legal form ("Zentrix Infotech Private Limited" ->
+    // ZENTRIX INFOTECH LLP): that is a different entity of the same name, not where the employer went.
+    .filter((h) => !(h.nsq === nsq(ex.employer!) && LEGAL_FORM.test(ex.employer!) && (h.kind === 1) !== /\bLLP\b/i.test(ex.employer!)));
   if (!found.length) return res;
   // A brand entity that existed at the start date beats suggested group companies that were all formed later.
   const fits = (h?: { reg?: string } | null) => !!h?.reg && !!ex.start && h.reg <= ex.start.latest;
