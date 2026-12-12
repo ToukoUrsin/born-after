@@ -30,6 +30,8 @@ function clean(name: string): string {
     .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
     .replace(/\s*\((?:a\s+)?(?:sole\s+)?(?:proprietor|partnership|registered\s+firm)[^)]*\)?\s*$/i, "")
     .replace(/\s*\([^)]*$/, "")
+    // "Zepto dark store, Andheri": the site, not the employer's name.
+    .replace(/\s+(?:dark\s+store|warehouse|fulfil?l?ment\s+cent(?:er|re)|sort(?:ing)?\s+cent(?:er|re)|delivery\s+hub|hub|branch(?:\s+office)?|regional\s+office|head\s+office)$/i, (m, off, s: string) => (hasSuffix(s) ? m : ""))
     .replace(/(?<!\b(?:pvt|ltd|co|inc|corp))\.+$/i, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -119,7 +121,7 @@ function employerCandidates(text: string): Cand[] {
   // Letterhead: one of the first non-empty lines
   // A letter written by the employer itself ("worked with us", "in our organisation") names it on the letterhead, often
   // with no legal form: "Vijay Sales Corp", "Big Bazaar, Andheri West, Mumbai".
-  const firstPerson = /\b(with\s+us|for\s+us|in\s+our|at\s+our|our\s+(?:organi[sz]ation|company|firm|concern|establishment|store|shop|branch|office|agency|group))\b/i.test(text);
+  const firstPerson = /\b(with\s+us|for\s+us|in\s+our|at\s+our|our\s+(?:organi[sz]ation|company|firm|concern|establishment|store|shop|branch|office|agency|group)|(?:worked|working|employed|served|joined)\s+as)\b/i.test(text);
   let pos = 0, seen = 0;
   for (const line of text.split("\n")) {
     const t = line.trim();
@@ -132,7 +134,8 @@ function employerCandidates(text: string): Cand[] {
       const head = legal && !hasSuffix(t) ? legal[1] : !legal && seen === 1 ? t.split(/\s*,\s*|\s+[-–|]\s+/)[0].replace(/\.$/, "") : t;
       // A sentence on the first line ("Ye pramanit kiya jata hai ki … Limited mein") is not a letterhead.
       if (head.split(/\s+/).filter((w) => /^[a-z]/.test(w) && !/^(and|of|the|for|&)$/.test(w)).length >= 3) { pos += line.length + 1; continue; }
-      const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’]*(?:\s+[A-Za-z0-9&.'’()]+){0,5}$/.test(head) && /[a-z]/.test(head) && !/:$/.test(head);
+      const bareHead = head.replace(/^m\s*\/\s*s\.?\s*/i, "").replace(/\s*\([^)]*\)?\s*$/, "");
+      const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’]*(?:\s+[A-Za-z0-9&.'’()]+){0,5}$/.test(bareHead) && /[a-z]/.test(head) && !/:$/.test(head);
       if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || titled) && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
       }
@@ -143,7 +146,11 @@ function employerCandidates(text: string): Cand[] {
   // Limited mein", a translated letter) is a candidate.
   if (!out.length) {
     for (const m of text.matchAll(new RegExp(String.raw`\b([A-Z][\w&.'’-]*(?:[ \t]+(?:[A-Z][\w&.'’-]*|&|and|of)){0,6}?[ \t]+(?:[Pp]rivate[ \t]+[Ll]imited|PRIVATE[ \t]+LIMITED|[Pp]vt\.?[ \t]*[Ll]td|PVT\.?[ \t]*LTD|[Ll]imited|LIMITED|[Ll]td|LTD|LLP)\b\.?)`, "g"))) {
-      push(m[1]!, m.index!, 1);
+      // "Anupavas Certificate. Mr. Murukan … Chennai Retail Private Limited": keep the name after the last sentence break.
+      const full = m[1]!;
+      const cut = Math.max(full.lastIndexOf(". "), full.lastIndexOf(": "));
+      const name = cut >= 0 ? full.slice(cut + 2) : full;
+      push(name, m.index! + (cut >= 0 ? cut + 2 : 0), 1);
     }
   }
   return out;

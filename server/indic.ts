@@ -4,7 +4,24 @@
 
 const DEV = /[\u0900-\u097F]/;
 const TAM = /[\u0B80-\u0BFF]/;
-export const hasDevanagari = (s: string) => DEV.test(s) || TAM.test(s);
+// Bengali, Gurmukhi, Gujarati, Odia, Telugu, Kannada and Malayalam share Devanagari's layout (ISCII), so a letter in
+// any of them is read by moving each character to its Devanagari twin and using the same transliteration.
+const BRAHMIC = /[\u0980-\u0B7F\u0C00-\u0D7F]/;
+export const hasDevanagari = (s: string) => DEV.test(s) || TAM.test(s) || BRAHMIC.test(s);
+function toDevanagari(w: string): string {
+  return [...w].map((c) => {
+    const n = c.charCodeAt(0);
+    if ((n >= 0x0980 && n <= 0x0b7f) || (n >= 0x0c00 && n <= 0x0d7f)) {
+      let d = 0x0900 + (n & 0x7f);
+      if (d === 0x0946) d = 0x0947; // short e, o (South Indian scripts) → e, o
+      if (d === 0x094a) d = 0x094b;
+      if (d === 0x090e) d = 0x090f;
+      if (d === 0x0912) d = 0x0913;
+      return String.fromCharCode(d);
+    }
+    return c;
+  }).join("");
+}
 
 /** Hinglish in Latin letters ("humari company X mein 1 June 2016 se 30 May 2019 tak kaam kiya"): the same fixed phrases in English. */
 export function hinglish(text: string): string {
@@ -98,7 +115,7 @@ export function translitWord(w: string): string {
 const TWORDS: Record<string, string> = {
   "லிமிடெட்": "Limited", "லிமிடட்": "Limited", "லிட்": "Ltd", "பிரைவேட்": "Private", "பிரைவெட்": "Private", "பிரைவேட்.": "Private", "பி.": "Private",
   "நிறுவனம்": "Company", "நிறுவனத்தில்": "with the company", "கம்பெனி": "Company", "கம்பனி": "Company", "இந்தியா": "India",
-  "ஃபைனான்ஸ்": "Finance", "பைனான்ஸ்": "Finance", "லாஜிஸ்டிக்ஸ்": "Logistics", "டெக்னாலஜிஸ்": "Technologies", "டெக்னாலஜீஸ்": "Technologies", "சர்வீசஸ்": "Services",
+  "ஃபைனான்ஸ்": "Finance", "பைனான்ஸ்": "Finance", "லாஜிஸ்டிக்ஸ்": "Logistics", "டெக்னாலஜிஸ்": "Technologies", "டெக்னாலஜீஸ்": "Technologies", "சர்வீசஸ்": "Services", "ரீடெய்ல்": "Retail", "ரீடெயில்": "Retail", "டிஜிட்டல்": "Digital", "இந்தியா,": "India,",
   "சொல்யூஷன்ஸ்": "Solutions", "டிரான்ஸ்போர்ட்": "Transport", "சிஸ்டம்ஸ்": "Systems", "சாஃப்ட்வேர்": "Software", "இன்ஃபோடெக்": "Infotech", "குளோபல்": "Global",
   "என்டர்பிரைசஸ்": "Enterprises", "டிரேடர்ஸ்": "Traders", "இண்டஸ்ட்ரீஸ்": "Industries", "மோட்டார்ஸ்": "Motors", "ஹோட்டல்": "Hotel", "பேங்க்": "Bank", "வங்கி": "Bank",
   "சென்னை": "Chennai", "கோயம்புத்தூர்": "Coimbatore", "மதுரை": "Madurai", "சுந்தரம்": "Sundaram", "டிவிஎஸ்": "TVS", "இன்ஃபோசிஸ்": "Infosys", "விப்ரோ": "Wipro", "டாடா": "Tata",
@@ -133,6 +150,17 @@ function tamilWord(w: string): string {
   return out ? out[0]!.toUpperCase() + out.slice(1) : out;
 }
 
+/** A month name spelled in Latin letters from another script ("Janavari", "DiseMbar") → the English month. */
+function latinMonth(t: string): string | undefined {
+  const s = t.toLowerCase().replace(/[^a-z]/g, "");
+  const M: [RegExp, string][] = [
+    [/^jan[ae]?v?a?ri$/, "January"], [/^(ph|f)[ae]?b?ra?v?a?ri$|^(ph|f)ebruari$/, "February"], [/^marc?h$|^marchi$/, "March"], [/^e?pr[ie]l$|^epril$/, "April"],
+    [/^m[ea]i?$/, "May"], [/^ju[un]n?$/, "June"], [/^jul[ae]i?$/, "July"], [/^a?ga[as]?st$|^aagast$/, "August"], [/^s[ei]p?t[ae]m?bar$|^sitambar$/, "September"],
+    [/^a?kt[ou]bar$/, "October"], [/^nav[ae]m?bar$/, "November"], [/^d[ie]s[ae]m?bar$|^disembar$/, "December"],
+  ];
+  return M.find(([re]) => re.test(s))?.[1];
+}
+
 export interface Latinised { text: string; words: { from: string; to: string }[] }
 
 /** The letter with every Devanagari word put in Latin letters; digits and the danda too. */
@@ -143,10 +171,30 @@ export function latinise(text: string): Latinised {
     .replace(/(?:यह\s+)?प्रमाणित\s+किया\s+जाता\s+है\s+कि/g, "This is to certify that")
     .replace(/हमारी\s+(?:कंपनी|कम्पनी|संस्था|फर्म)\s+में/g, "in our company")
     .replace(/हमारी\s+(?:कंपनी|कम्पनी|संस्था|फर्म)\s+/g, "worked with ")
+    // "श्री X ने <company> में … कार्य किया": the company follows ने.
+    .replace(/(^|\s)ने\s+(?!हमारी|हमारे|हमें|इस\s|worked\s+with|in\s+our)/g, "$1worked with ")
     .replace(/(^|\s)ने(?=\s)/g, "$1");
   // Tamil "X முதல் Y வரை" is "from X to Y"; "சான்றளிக்கப்படுகிறது" closes "certify that".
   text = text
-    .replace(/([0-9][^\n]{0,24}?)\s+முதல்\s+([^\n]{1,28}?)\s+வரை/g, "from $1 to $2");
+    .replace(/([0-9][^\n]{0,24}?)\s+முதல்\s+([^\n]{1,28}?)\s+வரை/g, "from $1 to $2")
+    // "எங்கள் நிறுவனம் X இல்" (in our company X)
+    .replace(/எங்கள்\s+(?:நிறுவனம்|நிறுவனமான|கம்பெனி)\s+/g, "worked with ")
+    .replace(/(லிமிடெட்|லிமிடட்|எல்எல்பி)\s*(?:இல்|இல|ல்)(?=\s)/g, "$1 ");
+  // Kannada "X ರಿಂದ Y ರವರೆಗೆ", Telugu "X నుండి Y వరకు", Bengali "X থেকে Y পর্যন্ত", Gujarati "X થી Y સુધી": from X to Y.
+  text = text
+    .replace(/([0-9೦-೯][^\n]{0,24}?)\s*ರಿಂದ\s+([^\n]{1,28}?)\s*(?:ರವರೆಗೆ|ವರೆಗೆ)/g, "from $1 to $2")
+    .replace(/([0-9౦-౯][^\n]{0,24}?)\s*నుండి\s+([^\n]{1,28}?)\s*వరకు/g, "from $1 to $2")
+    .replace(/([0-9০-৯][^\n]{0,24}?)\s*থেকে\s+([^\n]{1,28}?)\s*পর্যন্ত/g, "from $1 to $2")
+    .replace(/([0-9૦-૯][^\n]{0,24}?)\s*થી\s+([^\n]{1,28}?)\s*સુધી/g, "from $1 to $2");
+  // Other Brahmic scripts: each word moved to Devanagari, then read like Hindi; the original word is kept for display.
+  text = text.replace(/[\u0980-\u0B7F\u0C00-\u0D7F]+[.]?/g, (w) => {
+    const bare = w.replace(/\.+$/, "");
+    const dv = toDevanagari(bare).replace(/्$/, ""); // Kannada and Telugu write a final virama
+    if (/^[०-९]+$/.test(dv)) return [...dv].map((d) => String(d.charCodeAt(0) - 0x0966)).join("") + w.slice(bare.length);
+    const to = MONTHS[dv] ?? WORDS[dv] ?? latinMonth(translitWord(dv)) ?? translitWord(dv);
+    words.push({ from: bare, to });
+    return to + w.slice(bare.length);
+  });
   // "X से Y तक" is "from X to Y".
   text = text.replace(/([0-9०-९][^\n]{0,24}?)\s+से\s+([^\n]{1,28}?)\s+तक/g, "from $1 to $2");
   text = text.replace(/[\u0B80-\u0BFF][\u0B80-\u0BFF.]*/g, (w) => {

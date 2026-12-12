@@ -40,6 +40,14 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
         const lx = extract(lt.text);
         const add: Partial<Extracted> = {};
         if (!ex.employer && lx.employer) {
+          // "Shri Manjunath Avaru Infosys Limited": the person's words before the name; keep the longest tail the register knows.
+          const words = lx.employer.split(/\s+/);
+          let best = lx.employer;
+          for (let k = 1; k < Math.min(words.length - 1, 6); k++) {
+            const tail = words.slice(k).join(" ");
+            if (resolveName(tail, lx.start?.latest).via === "exact") { best = tail; break; }
+          }
+          lx.employer = best;
           add.employer = lx.employer;
           const orig = originalOf(lx.employer.replace(/^M\/s\.?\s+/i, ""), lt.words);
           if (orig && hasDevanagari(orig)) add.latinFrom = orig;

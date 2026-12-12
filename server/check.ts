@@ -674,7 +674,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       flags.push({
         level: "amber",
         code: "other_state",
-        text: `The letter's address is in ${ex.place}, but ${match.name} (${rupees(match.paid)} paid up) is registered in ${match.state}. A small company of the same name in another state may be a different business: ask for the CIN or GST number.`,
+        text: `The letter's address is in ${ex.place}, but ${match.name} (${match.paid ? `${rupees(match.paid)} paid up` : "paid-up capital not recorded"}) is registered in ${match.state}. A small company of the same name in another state may be a different business: ask for the CIN or GST number.`,
         source: regSource(match),
       });
     }

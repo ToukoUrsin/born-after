@@ -247,5 +247,53 @@
   ],
   "source": "BigBasket is registered as Supermarket Grocery Supplies Pvt. Ltd. (Wikipedia: BigBasket)",
   "url": "https://en.wikipedia.org/wiki/BigBasket"
+ },
+ "FASHNEAR TECHNOLOGIES": {
+  "kind": "renamed",
+  "names": [
+   "Meesho Limited"
+  ],
+  "source": "renamed Meesho ahead of its IPO in 2025 (Wikipedia: Meesho, citing The Economic Times, 28 April 2025); the register keeps its 2015 CIN",
+  "url": "https://en.wikipedia.org/wiki/Meesho"
+ },
+ "ZOMATO MEDIA": {
+  "kind": "renamed",
+  "names": [
+   "Eternal Limited"
+  ],
+  "source": "Zomato's former legal name (Zomato Media Ltd, Wikipedia: Eternal Limited); it became Zomato Limited in 2021 and Eternal Limited on 20 March 2025 (NSE filing)",
+  "url": "https://en.wikipedia.org/wiki/Eternal_Limited"
+ },
+ "BYJUS": {
+  "kind": "brand",
+  "names": [
+   "Think & Learn Private Limited"
+  ],
+  "source": "Byju's is run by Think and Learn Private Limited (Wikipedia: Byju's)",
+  "url": "https://en.wikipedia.org/wiki/Byju%27s"
+ },
+ "BYJU S": {
+  "kind": "brand",
+  "names": [
+   "Think & Learn Private Limited"
+  ],
+  "source": "Byju's is run by Think and Learn Private Limited (Wikipedia: Byju's)",
+  "url": "https://en.wikipedia.org/wiki/Byju%27s"
+ },
+ "BYJU'S": {
+  "kind": "brand",
+  "names": [
+   "Think & Learn Private Limited"
+  ],
+  "source": "Byju's is run by Think and Learn Private Limited (Wikipedia: Byju's)",
+  "url": "https://en.wikipedia.org/wiki/Byju%27s"
+ },
+ "BYJU": {
+  "kind": "brand",
+  "names": [
+   "Think & Learn Private Limited"
+  ],
+  "source": "Byju's is run by Think and Learn Private Limited (Wikipedia: Byju's)",
+  "url": "https://en.wikipedia.org/wiki/Byju%27s"
  }
 }
