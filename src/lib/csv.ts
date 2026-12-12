@@ -12,7 +12,7 @@ export function toCsv(rows: { r: CheckResult; name?: string }[]): string {
   const lines = rows.map(({ r, name }) => {
     const flags = r.flags.filter((f) => f.level !== "green");
     return [
-      r.extracted.employer ?? name ?? "",
+      r.extracted.alias?.asWritten ?? r.extracted.employer ?? name ?? "",
       SHORT_VERDICT[r.verdict],
       r.match?.name ?? "",
       r.match?.id ?? "",

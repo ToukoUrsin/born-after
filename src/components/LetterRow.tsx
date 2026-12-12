@@ -31,7 +31,7 @@ export function Chips({ r }: { r: CheckResult }) {
 export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: string; onOpen: () => void }) {
   const v = VERDICT[r.verdict];
   const born = r.flags.find((f) => f.code === "born_after");
-  const written = r.extracted.employer ?? employer ?? "Employer not found";
+  const written = r.extracted.alias?.asWritten ?? r.extracted.employer ?? employer ?? "Employer not found";
   return (
     <li>
       <button

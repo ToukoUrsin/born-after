@@ -398,7 +398,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "not_found",
-      text: `The letter writes the employer in Devanagari ("${ex.latinFrom}"). Spelled in English letters as ${ex.employer}, it is not on the register, but the register's spelling may differ: ask for the CIN.`,
+      text: `The letter writes the employer in an Indian script ("${ex.latinFrom}"). Spelled in English letters as ${ex.employer}, it is not on the register, but the register's spelling may differ: ask for the CIN.`,
       source: candidates.length
         ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
         : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,
@@ -480,7 +480,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         : ex.alias.reused
         ? `The register's ${ex.alias.reused.name} (${ex.alias.reused.id}) was incorporated ${fmtDate(ex.alias.reused.reg)}, after the start date. A language model says "${ex.alias.asWritten}" was the former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}: a name freed by a rename can be taken by a new company. Ask for the CIN to see which one it was.`
         : legal
-        ? `"${ex.alias.asWritten}" is not on the register under this name today (it may be a former name). A language model maps it to ${match.name}; ask for the CIN to confirm the entity.`
+        ? `No company called "${ex.alias.asWritten}" is on the register today. A language model guesses it may be a former name of ${match.name}, but it may be a different company: ask for the CIN.`
         : `"${ex.alias.asWritten}" is a trade or former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}.`,
       source: cur
         ? `${cur.url}. ${regRow(match)} ${SOURCE_LINE}`

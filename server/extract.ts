@@ -18,8 +18,8 @@ interface Cand {
 }
 
 function clean(name: string): string {
-  // A Hindi sentence before an English company name ("... प्रमाणित किया जाता है ... Tech Mahindra Limited"): keep the name.
-  if (/[\u0900-\u097F]/.test(name)) {
+  // A Hindi (or Tamil, Bengali …) sentence before an English company name ("... प्रमाणित किया जाता है ... Tech Mahindra Limited"): keep the name.
+  if (/[\u0900-\u0DFF]/.test(name)) {
     const latin = name.match(/([A-Za-z][A-Za-z0-9 .,&'()\-]*)\s*$/);
     if (latin && latin[1].trim().length >= 3) name = latin[1];
   }

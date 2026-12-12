@@ -20,8 +20,8 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
     letters.map(async (l) => {
       let ex = mergeFields(extract(l.text ?? ""), l.fields);
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
-      // A name in Devanagari cannot match the register, which is in Latin letters.
-      if (ex.employer && /[\u0900-\u097F]/.test(ex.employer)) {
+      // A name in an Indian script cannot match the register, which is in Latin letters.
+      if (ex.employer && INDIC.test(ex.employer)) {
         const latin = await llmLatin(ex.employer);
         if (latin) ex = { ...ex, employer: latin, latinFrom: ex.employer, via: "llm" };
       }
@@ -84,6 +84,7 @@ async function formerCompany(res: CheckResult): Promise<CheckResult> {
 /** Trade names: not on the register, or a brand (the closest registered name sharing the word may be an unrelated company). */
 const conflict = (r: CheckResult) => r.flags.some((f) => f.code === "born_after" || f.code === "group_restructure");
 const LEGAL_FORM = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i;
+const INDIC = /[\u0900-\u0DFF]/;
 const needsAlias = (r: CheckResult, written: string) =>
   !r.flags.some((f) => f.code === "outside_register") && (
   r.matchedBy === null || r.matchedBy === "brand" ||
@@ -136,7 +137,7 @@ async function api(req: Request, url: URL): Promise<Response> {
     const letters = Array.isArray(body.letters) ? body.letters.slice(0, MAX_LETTERS) : null;
     if (!letters) return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
     const filled = (l: LetterInput) =>
-      !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u097F]{2}/.test(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
+      !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u0DFF]{2}/.test(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
     const usable = letters.filter(filled);
     if (!usable.length) return json({ error: "No letter text or employer name to check." }, 400);
     // An empty letter still gets a row ("No employer name found"), so a batch never loses one silently.

@@ -37,7 +37,7 @@ export interface Extracted {
   alias?: { asWritten: string; suggested: string[]; reused?: { name: string; id: string; reg: string }; curated?: { kind: "renamed" | "brand"; source: string; url: string } };
   /** The letter says the employer is a proprietorship or partnership firm: such firms are not on the company register. */
   firm?: "proprietorship" | "partnership";
-  /** The employer as the letter wrote it in Devanagari, when the name was spelled in Latin letters before matching. */
+  /** The employer as the letter wrote it in an Indian script (Devanagari, Tamil, Bengali …), when the name was spelled in Latin letters before matching. */
   latinFrom?: string;
   /** The one Indian state the letter's address names, when it names exactly one. */
   place?: string;

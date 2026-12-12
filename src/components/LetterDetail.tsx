@@ -101,7 +101,7 @@ function Detail({ r, text }: { r: CheckResult; text: string }) {
           {v.label}
         </div>
         <SheetTitle className="mt-2 text-xl tracking-tight text-balance">
-          {r.extracted.employer ?? m?.name ?? "Employer not found"}
+          {r.extracted.alias?.asWritten ?? r.extracted.employer ?? m?.name ?? "Employer not found"}
         </SheetTitle>
         <SheetDescription className="mt-1">
           Job {fmtDate(r.extracted.start) || "?"} – {r.extracted.end ? fmtDate(r.extracted.end) : r.extracted.current ? "today" : "?"}
