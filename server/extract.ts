@@ -23,6 +23,8 @@ function clean(name: string): string {
     if (latin && latin[1].trim().length >= 3) name = latin[1];
   }
   return name
+    // "Employer: Quess Corp Limited" on a form-style letter: the label is not part of the name.
+    .replace(/^\s*(?:name\s+of\s+(?:the\s+)?(?:employer|company|organi[sz]ation)|(?:employer|company|organi[sz]ation)(?:'?s)?(?:\s+name)?)\s*[:\-–]\s*/i, "")
     .replace(/^\s*m\s*\/\s*s\.?\s*/i, "")
     .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
     .replace(/\s*\((?:a\s+)?(?:sole\s+)?(?:proprietor|partnership|registered\s+firm)[^)]*\)?\s*$/i, "")
@@ -69,6 +71,14 @@ function employerCandidates(text: string): Cand[] {
     const at = m.index! + m[0].length;
     const n = nameAt(text.slice(at, at + 120));
     if (n) push(text.slice(at, at + n.len), at, 2);
+  }
+
+  // "Employer: X" / "Name of the Company: X" on a form-style letter
+  for (const m of text.matchAll(/^[ \t]*(?:name\s+of\s+(?:the\s+)?(?:employer|company|organi[sz]ation)|(?:employer|company|organi[sz]ation)(?:'?s)?(?:\s+name)?)[ \t]*[:\-–][ \t]*(.+)$/gim)) {
+    const raw = m[1]!;
+    const at = m.index! + m[0].length - raw.length;
+    const n = nameAt(raw);
+    if (n) push(raw.slice(0, n.len), at, 3);
   }
 
   // "For X" sign-off line
@@ -134,6 +144,10 @@ function roleOf(text: string, d: FoundDate): Role {
   if (s < 0 && e < 0) return null;
   const nearest = Math.max(s, e);
   if (before.length - nearest > 45) return null;
+  // "relieved from the services of X Limited with effect from the close of business on 9 February 2018": in a sentence
+  // about relieving, "with effect from" dates the relieving, however far the verb is.
+  const sentence = text.slice(0, d.start).split(/[.\n](?=\s)|\n/).pop() ?? "";
+  if (/\b(with\s+effect\s+from|w\.?\s?e\.?\s?f\.?)\b/i.test(sentence) && /\b(relieved|relieving|resign\w*|separat\w*|last\s+working\s+day)\b/i.test(sentence) && !/\b(joined|joining|appointed|doj)\b/i.test(sentence)) return "end";
   // "relieved from your duties with effect from 30 April 2012": the "from" belongs to the relieving, not the joining.
   if (s > e && e >= 0 && /^(from|w\.?\s?e\.?\s?f\.?)$/i.test(S.w) && /^(relieved|relieving|resign\w*|separat\w*|last\s+working\s+day|leaving|left|exit)$/i.test(En.w)) return "end";
   return s > e ? "start" : "end";

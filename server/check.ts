@@ -11,7 +11,7 @@ import { nameScore } from "./similarity.ts";
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "namesake", "status", "cluster", "start_future", "outside_register", "no_cin", "no_start", "no_employer",
+  "near_name", "namesake", "dates_order", "status", "cluster", "start_future", "outside_register", "no_cin", "no_start", "no_employer",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -229,7 +229,10 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   if (ex.employer && /^\s*(M\/s\.?|Messrs\.?)\s+\S/i.test(ex.employer)) ex = { ...ex, employer: ex.employer.replace(/^\s*(M\/s\.?|Messrs\.?)\s+/i, "") };
   const flags: Flag[] = [];
   const start = ex.start;
-  const wantLlp = ex.cinKind === "LLPIN" || (ex.employer ? /\bLLP\b/i.test(ex.employer) : undefined);
+  // The letter's legal form picks the kind of entity: a company name never matches an LLP, nor the reverse.
+  const wantLlp = ex.cinKind === "LLPIN" || (ex.employer && /\bLLP\b/i.test(ex.employer))
+    ? true
+    : ex.employer && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD)\b\.?/i.test(ex.employer) ? false : undefined;
 
   // 3. CIN decode
   const cinInfo = ex.cin && ex.cinKind === "CIN" ? decodeCin(ex.cin) : null;
@@ -245,7 +248,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   if (ex.employer) {
     // "Roppen Transportation Services Pvt Ltd (Rapido)": a brand in brackets after the legal suffix is not part of the name.
     const legalName = ex.employer.replace(/(\b(?:LIMITED|LTD|LLP)\.?)\s*\([^)]*\)\s*$/i, "$1");
-    const r = resolveName(legalName, start?.latest, wantLlp || undefined);
+    const r = resolveName(legalName, start?.latest, wantLlp);
     // A statutory bank or government body is not a company: a brand-word or fuzzy hit ("IDBI" in IDBI CAPITAL
     // MARKETS) would be some other entity. Only an exact register name is kept (THE BANK OF BARODA LIMITED, 1911).
     const notCo = !ex.alias && !!outsideRegister(ex.employer) && r.via !== "exact";
@@ -274,6 +277,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
+  if (start && ex.end && ex.end.latest < start.iso) {
+    flags.push({ level: "amber", code: "dates_order", text: `The end date ${fmtDate(ex.end)} is before the start date ${fmtDate(start)}. A typing slip or an edited letter: check both dates with the employer.`, source: "Letter text" });
+  }
   if (start && start.iso > new Date().toISOString().slice(0, 10)) {
     flags.push({ level: "amber", code: "start_future", text: `The start date ${fmtDate(start)} is in the future.`, source: "Letter text" });
   }
@@ -342,7 +348,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "near_name",
-      text: `"${ex.employer}" is one letter off ${look.name}, a large registered company. Lookalike names of real firms are a known trick: ask for the CIN and check it is this company.`,
+      text: `"${ex.employer}" is not on the register, but it is one letter off ${look.name}, a large registered company. It may be a scan or typing slip, or a lookalike name, a known trick: ask for the CIN and check it is this company.`,
       source: `${regRow(look)} ${SOURCE_LINE}`,
     });
   }
@@ -389,11 +395,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       text: `No company of this exact name is on the register, but ${older.name} (registered ${fmtDate(older.reg) || "date not recorded"}) shares its first word and existed by the start date. Companies that merged into another or were renamed leave the register under their old name: ask for the CIN.`,
       source: `${regRow(older)} ${SOURCE_LINE}`,
     });
-  } else if (ex.employer && !match && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer)) {
+  } else if (ex.employer && !match && !look && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer)) {
     flags.push({
       level: "red",
       code: "not_found",
-      text: "Calls itself a registered company or LLP, but no such name is on the register.",
+      text: candidates[0] && candidates[0].nsq === nsq(ex.employer) && (candidates[0].kind === 1) !== !!wantLlp
+        ? `Calls itself a ${wantLlp ? "registered LLP" : "registered company"}, but none of this name is on the register. ${candidates[0].name} (${candidates[0].kind === 1 ? "an LLP" : "a company"}, registered ${fmtDate(candidates[0].reg) || "date not recorded"}) only shares the name.`
+        : "Calls itself a registered company or LLP, but no such name is on the register.",
       source: candidates.length
         ? `Closest register names: ${candidates.map((c) => `${c.name} (${c.id})`).join("; ")}. ${SOURCE_LINE}`
         : `No similar name among 3,884,608 entities. ${SOURCE_LINE}`,

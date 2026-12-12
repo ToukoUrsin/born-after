@@ -71,6 +71,7 @@ export const CHIP: Record<string, string> = {
   near_name: "Lookalike name",
   namesake: "Same name, other firm?",
   start_future: "Start in future",
+  dates_order: "Ends before it starts",
   brand: "Brand, closest guess",
   alias: "Not the registered name",
 };

@@ -87,7 +87,8 @@ export interface Flag {
     | "no_start"
     | "near_name"
     | "namesake"
-    | "start_future";
+    | "start_future"
+    | "dates_order";
   text: string;
   source: string;
 }

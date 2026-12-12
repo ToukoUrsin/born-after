@@ -247,10 +247,33 @@ describe("frontline and renamed employers", () => {
   });
 });
 
+describe("round-8 letters", () => {
+  test("'Employer:' label line gives the name without the label", () => {
+    const r = checkLetter({ id: "x", text: "EXPERIENCE CERTIFICATE\n\nEmployee Name: Candidate 05\nEmployer: Quess Corp Limited\nDate of Joining: 01/04/2016\nDate of Leaving: 31/03/2019\n" });
+    expect(r.extracted.employer).toBe("Quess Corp Limited");
+    expect(r.match?.name).toBe("QUESS CORP LIMITED");
+  });
+  test("relieving 'with effect from' dates the end, not the start", () => {
+    const r = checkLetter({ id: "x", text: "HINDUJA GLOBAL SOLUTIONS LIMITED\n\nYour date of joining was 15 June 2015. You have been relieved from the services of Hinduja Global Solutions Limited with effect from the close of business hours on 9 February 2018.\n" });
+    expect(r.extracted.start?.iso).toBe("2015-06-15");
+    expect(r.extracted.end?.iso).toBe("2018-02-09");
+  });
+  test("an end date before the start date is flagged", () => {
+    const r = checkLetter({ id: "x", text: "INFOSYS LIMITED\nThis is to certify that Candidate 06 was employed with Infosys Limited as Engineer from 1 June 2016 to 1 June 2014." });
+    expect(r.flags.find((f) => f.code === "dates_order")?.level).toBe("amber");
+  });
+  test("one letter off a large company's name is amber, not red (scan slip or lookalike)", () => {
+    const r = checkLetter({ id: "x", text: "TELEPERFORMNCE GLOBAL SERVICES PRIVATE LIMITED\nThis is to certify that Candidate 07 was employed with Teleperformnce Global Services Private Limited as Associate from 01/03/2015 to 31/12/2018." });
+    expect(r.verdict).toBe("check");
+  });
+});
+
 describe("legal form and common prefixes", () => {
   test("a Private Limited letter is not excused by an LLP of the same name formed later", () => {
     const r = checkLetter({ id: "x", text: "Nexora Infotech Solutions Private Limited\nThis is to certify that Candidate 03 worked with Nexora Infotech Solutions Private Limited from 1 June 2014 to 31 May 2017 as Developer." });
-    expect(r.flags.find((f) => f.code === "born_after")?.level).toBe("red");
+    const f = r.flags.find((f) => f.code === "not_found");
+    expect(f?.level).toBe("red");
+    expect(f?.text).toContain("only shares the name");
   });
   test("'Sri' does not tie an invented company to an unrelated large one", () => {
     const r = checkLetter({ id: "x", text: "Sri Lakshmi Facility Services Private Limited\nThis is to certify that Candidate 04 worked with Sri Lakshmi Facility Services Private Limited from 1 June 2016 to 31 May 2019 as Supervisor." });

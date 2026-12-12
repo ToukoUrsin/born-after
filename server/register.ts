@@ -164,12 +164,11 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
     if (long !== name) exact = byNsq(toNsq(long));
     if (!exact.length && /\bLLP\b/i.test(name)) exact = byNsq(toNsq(name.replace(/\bLLP\b/i, "Limited Liability Partnership")));
   }
-  if (exact.length) {
-    let rows = exact;
-    if (wantLlp !== undefined) {
-      const k = exact.filter((r) => (r.kind === 1) === wantLlp);
-      if (k.length) rows = k;
-    }
+  // The legal form is part of the name: "Zentrix Infotech Private Limited" is not ZENTRIX INFOTECH LLP, a different
+  // entity that may have been registered years later.
+  const kindOk = (r: Hit) => wantLlp === undefined || (r.kind === 1) === wantLlp;
+  const rows = exact.filter(kindOk);
+  if (rows.length) {
     const ranked = rankSameName(rows, start);
     return { via: "exact", match: { ...ranked[0], score: 1 }, sameName: ranked, candidates: [] };
   }
@@ -182,7 +181,7 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
     const w = words[i]!;
     if (w.length < 4) continue;
     const alt = w.endsWith("S") ? w.slice(0, -1) : w + "S";
-    const hits = byNsq(words.map((x, j) => (j === i ? alt : x)).join(""));
+    const hits = byNsq(words.map((x, j) => (j === i ? alt : x)).join("")).filter(kindOk);
     if (hits.length) {
       const ranked = rankSameName(hits, start);
       return { via: "fuzzy", match: { ...ranked[0], score: 0.97 }, sameName: ranked, candidates: [] };
@@ -199,6 +198,7 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
   if (seen.size < 3 && toks[0] && toks[0].length >= 4) addAll(fts([toks[0].slice(0, 4)], 60, true));
 
   const scored = [...seen.values()]
+    .filter(kindOk)
     .map((h) => ({ ...h, score: Math.round(nameScore(toks, n, h.tokens, h.nsq) * 1000) / 1000 }))
     .sort((a, b) => b.score! - a.score! || (a.status === "Active" ? -1 : 1));
   // A one-letter slip in the distinctive first word is another company (PATNI is not PATLI).
@@ -211,11 +211,7 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
   // Brand: "Flipkart" on a CV or letterhead is not a registered name, but every
   // "FLIPKART ..." entity on the register is. Match it when the brand is distinctive.
   for (const v of brandVariants(name)) {
-    let rows = brandRows(v);
-    if (wantLlp !== undefined) {
-      const k = rows.filter((r) => (r.kind === 1) === wantLlp);
-      if (k.length) rows = k;
-    }
+    const rows = brandRows(v).filter(kindOk);
     if (rows.length && rows.length <= BRAND_MAX) {
       const ranked = rankBrand(rows, start);
       return { via: "brand", match: { ...ranked[0], score: 0 }, sameName: ranked, candidates: [] };
@@ -224,7 +220,9 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
 
   const uniq: Hit[] = [];
   for (const h of scored) if (!uniq.some((u) => u.nsq === h.nsq)) uniq.push(h);
-  return { match: null, sameName: [], candidates: uniq.slice(0, 3) };
+  // An entity of the same name but the other legal form comes first among the closest names.
+  const otherForm = exact.filter((r) => !kindOk(r)).slice(0, 1);
+  return { match: null, sameName: [], candidates: [...otherForm, ...uniq.filter((h) => !otherForm.some((o) => o.nsq === h.nsq))].slice(0, 3) };
 }
 
 /** Trailing words a CV adds to a brand ("Ola Cabs", "Naukri.com", "Kotak Mahindra Group"). */
