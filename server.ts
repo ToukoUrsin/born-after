@@ -133,7 +133,7 @@ const looksLikeLetter = (t: string) =>
   /[\u0900-\u0DFF]/.test(t) || /\b(1[89]|20)\d{2}\b/.test(t) || /\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/.test(t) ||
   /\b(work|worked|working|employ|employed|employment|experience|certif|join|joined|relie|resign|appoint|designation|salary|company|limited|ltd|pvt|llp|private|services|technologies|industries|enterprises|cin|gstin|hr)\w*/i.test(t);
 
-async function api(req: Request, url: URL): Promise<Response> {
+export async function api(req: Request, url: URL): Promise<Response> {
   if (url.pathname === "/api/check" && req.method === "POST") {
     let body: { letters?: LetterInput[]; rulesOnly?: boolean };
     try {
@@ -141,7 +141,10 @@ async function api(req: Request, url: URL): Promise<Response> {
     } catch {
       return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
     }
-    const letters = Array.isArray(body.letters) ? body.letters.slice(0, MAX_LETTERS) : null;
+    // A letter sent without an id gets its place in the batch, so two such letters never share a result.
+    const letters = Array.isArray(body.letters)
+      ? body.letters.slice(0, MAX_LETTERS).map((l, i) => (l && typeof l === "object" && (l.id === undefined || l.id === null || l.id === "") ? { ...l, id: String(i + 1) } : l))
+      : null;
     if (!letters) return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
     const filled = (l: LetterInput) =>
       !!l && ((typeof l.text === "string" && /[A-Za-z\u0900-\u0DFF]{2}/.test(l.text) && looksLikeLetter(l.text)) || !!(l.fields?.employer?.trim() || l.fields?.cin?.trim()));
