@@ -210,7 +210,12 @@ function resolveOnce(name: string, start?: string, wantLlp?: boolean): Resolutio
 
   // Brand: "Flipkart" on a CV or letterhead is not a registered name, but every
   // "FLIPKART ..." entity on the register is. Match it when the brand is distinctive.
+  // A letter that writes out a legal form ("Sunshine Infotech Solutions Pvt Ltd") names one company: a register row that
+  // shares only its first word (SUNSHINE INFRAENGINEERS) is another business, not this brand.
+  const legal = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(name);
+  const core = normName(name).split(" ").filter((t) => t && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|P)$/.test(t));
   for (const v of brandVariants(name)) {
+    if (legal && v.length < core.length) continue;
     const rows = brandRows(v).filter(kindOk);
     if (rows.length && rows.length <= BRAND_MAX) {
       const ranked = rankBrand(rows, start);

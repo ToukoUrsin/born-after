@@ -48,7 +48,10 @@ export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: 
                 <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                   {r.match ? (
                     <>
-                      <span className="truncate">→ {r.match.name}</span>
+                      <span className="truncate">
+                        → {r.flags?.some((f) => f.code === "namesake" || f.code === "brand") ? "same name, maybe another firm: " : ""}
+                        {r.match.name}
+                      </span>
                       <span className="bg-secondary text-foreground/80 rounded px-1.5 py-0.5 font-mono text-[10.5px] tracking-tight">
                         {r.match.id}
                       </span>

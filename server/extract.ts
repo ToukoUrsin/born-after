@@ -115,7 +115,7 @@ function employerCandidates(text: string): Cand[] {
       seen++;
       const upper = t === t.toUpperCase() && /[A-Z]{3}/.test(t);
       // "S.R. Batliboi & Co. LLP (member firm of EY)", "ONGC Ltd (ONGC), Dehradun": the name ends at its legal form.
-      const legal = t.match(/^(.{2,80}?\b(?:Private\s+Limited|Pvt\.?\s*Ltd\.?|Limited|Ltd\.?|LLP))(?=[\s,(]|$)/i);
+      const legal = t.match(/^(.{2,80}?\b(?:Private\s+Limited|Pvt\.?\s*Ltd\.?|Limited|Ltd\.?|LLP))(?=[\s,.(]|$)/i);
       const head = legal && !hasSuffix(t) ? legal[1] : t;
       if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || (upper && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
@@ -286,7 +286,7 @@ export function extract(text: string): Extracted {
     ex.employer = best.name;
     for (const c of chosen) spans.push({ field: "employer", start: c.start, end: c.end });
     // "worked with Genpact … then with Wipro BPO": a second employer in the same text is named, not checked.
-    const first = (s: string) => s.toUpperCase().replace(/^M\/?S\.?\s+|^THE\s+/, "").split(/[^A-Z0-9]+/).filter(Boolean)[0];
+    const first = (s: string) => s.toUpperCase().replace(/^FOR\s+|^M\/?S\.?\s+|^THE\s+/, "").replace(/^M\/?S\.?\s+|^THE\s+/, "").split(/[^A-Z0-9]+/).filter(Boolean)[0];
     const others = [...new Set(employerCandidates(text).filter((c) => c.weight >= 2 && c.name.split(/\s+/).length <= 6 && !c.name.toUpperCase().includes(best.name.toUpperCase()) && first(c.name) !== first(best.name) && !chosen.some((k) => first(k.name) === first(c.name))).map((c) => c.name))];
     if (others.length) ex.others = others.slice(0, 3);
   }

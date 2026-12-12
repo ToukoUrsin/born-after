@@ -111,7 +111,10 @@ function olderKin(employer: string, start?: string): Hit | null {
   if (first.length < 5 || GENERIC.has(first)) return null;
   // Only "<brand> Technologies Limited"-style names: any other distinctive word must itself be on the register.
   if (rest.some((t) => !GENERIC.has(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t))) return null;
-  const rows = ftsBig([first], 0, 60).filter((r) => r.tokens[0] === first && !!r.reg && (!start || r.reg <= start));
+  // A common first word (SUNSHINE: hundreds of unrelated firms) says nothing about a rename.
+  const all = ftsBig([first], 0, 60).filter((r) => r.tokens[0] === first);
+  if (all.length >= 40) return null;
+  const rows = all.filter((r) => !!r.reg && (!start || r.reg <= start));
   return rows.sort((a, b) => (b.paid ?? 0) - (a.paid ?? 0))[0] ?? null;
 }
 

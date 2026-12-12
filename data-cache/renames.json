@@ -69,7 +69,7 @@
   "names": [
    "ICICI Life Insurance Limited"
   ],
-  "source": "ICICI Prudential Life Insurance Company Limited was renamed ICICI Life Insurance Limited with a fresh certificate of incorporation on 22 Sep 2026 (NSE filing)",
+  "source": "renamed ICICI Life Insurance Limited in September 2026 (NSE filing, 22 Sep 2026)",
   "url": "https://nsearchives.nseindia.com/corporate/ICICIPRULI_22092026223248_SE_Intimation_Sep_22_2026_signed.pdf"
  },
  "ICICI PRUDENTIAL LIFE INSURANCE": {
@@ -77,7 +77,7 @@
   "names": [
    "ICICI Life Insurance Limited"
   ],
-  "source": "ICICI Prudential Life Insurance Company Limited was renamed ICICI Life Insurance Limited with a fresh certificate of incorporation on 22 Sep 2026 (NSE filing)",
+  "source": "renamed ICICI Life Insurance Limited in September 2026 (NSE filing, 22 Sep 2026)",
   "url": "https://nsearchives.nseindia.com/corporate/ICICIPRULI_22092026223248_SE_Intimation_Sep_22_2026_signed.pdf"
  },
  "ICICI PRUDENTIAL LIFE": {
@@ -85,7 +85,7 @@
   "names": [
    "ICICI Life Insurance Limited"
   ],
-  "source": "ICICI Prudential Life Insurance Company Limited was renamed ICICI Life Insurance Limited with a fresh certificate of incorporation on 22 Sep 2026 (NSE filing)",
+  "source": "renamed ICICI Life Insurance Limited in September 2026 (NSE filing, 22 Sep 2026)",
   "url": "https://nsearchives.nseindia.com/corporate/ICICIPRULI_22092026223248_SE_Intimation_Sep_22_2026_signed.pdf"
  },
  "ALLSEC TECHNOLOGIES": {
@@ -93,7 +93,7 @@
   "names": [
    "Alldigi Tech Limited"
   ],
-  "source": "Quess Corp's subsidiary Allsec Technologies Ltd renamed itself Alldigi Tech Ltd in 2025 (CXOToday)",
+  "source": "renamed Alldigi Tech Limited in 2025 (CXOToday)",
   "url": "https://cxotoday.com/media-coverage/quess-corp-subsidiary-allsec-technologies-ltd-rebrands-itself-to-alldigi-tech-ltd/"
  },
  "ALLSEC": {
@@ -101,7 +101,63 @@
   "names": [
    "Alldigi Tech Limited"
   ],
-  "source": "Quess Corp's subsidiary Allsec Technologies Ltd renamed itself Alldigi Tech Ltd in 2025 (CXOToday)",
+  "source": "renamed Alldigi Tech Limited in 2025 (CXOToday)",
   "url": "https://cxotoday.com/media-coverage/quess-corp-subsidiary-allsec-technologies-ltd-rebrands-itself-to-alldigi-tech-ltd/"
+ },
+ "INFOSYS TECHNOLOGIES": {
+  "kind": "renamed",
+  "names": [
+   "Infosys Limited"
+  ],
+  "source": "renamed Infosys Limited in 2011 (Wikipedia: Infosys, former names)",
+  "url": "https://en.wikipedia.org/wiki/Infosys"
+ },
+ "ICICI ONESOURCE": {
+  "kind": "renamed",
+  "names": [
+   "Firstsource Solutions Limited"
+  ],
+  "source": "renamed Firstsource Solutions Limited in 2006 (Wikipedia: Firstsource)",
+  "url": "https://en.wikipedia.org/wiki/Firstsource"
+ },
+ "ICICI ONE SOURCE": {
+  "kind": "renamed",
+  "names": [
+   "Firstsource Solutions Limited"
+  ],
+  "source": "renamed Firstsource Solutions Limited in 2006 (Wikipedia: Firstsource)",
+  "url": "https://en.wikipedia.org/wiki/Firstsource"
+ },
+ "HDFC STANDARD LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "HDFC Life Insurance Company Limited"
+  ],
+  "source": "renamed HDFC Life Insurance Company Limited (The Hindu BusinessLine)",
+  "url": "https://www.thehindubusinessline.com/money-and-banking/hdfc-standard-life-insurance-is-now-hdfc-life-insurance/article26028196.ece"
+ },
+ "HDFC STANDARD LIFE INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "HDFC Life Insurance Company Limited"
+  ],
+  "source": "renamed HDFC Life Insurance Company Limited (The Hindu BusinessLine)",
+  "url": "https://www.thehindubusinessline.com/money-and-banking/hdfc-standard-life-insurance-is-now-hdfc-life-insurance/article26028196.ece"
+ },
+ "HDFC STANDARD LIFE": {
+  "kind": "renamed",
+  "names": [
+   "HDFC Life Insurance Company Limited"
+  ],
+  "source": "renamed HDFC Life Insurance Company Limited (The Hindu BusinessLine)",
+  "url": "https://www.thehindubusinessline.com/money-and-banking/hdfc-standard-life-insurance-is-now-hdfc-life-insurance/article26028196.ece"
+ },
+ "UTI BANK": {
+  "kind": "renamed",
+  "names": [
+   "Axis Bank Limited"
+  ],
+  "source": "renamed Axis Bank on 30 July 2007 (Wikipedia: Axis Bank)",
+  "url": "https://en.wikipedia.org/wiki/Axis_Bank"
  }
 }
