@@ -115,7 +115,7 @@ MCA company and LLP master data from the Ministry of Corporate Affairs' Corporat
 - Born-After never contacts the employer and stores nothing on the server; the list of checked letters stays in the browser until cleared. PDFs and photos are turned into text in the browser, and that text is sent to the server to be checked. When the rules cannot find the employer or the dates, the text also goes to a third-party language model (an OpenAI-compatible API), and a trade name goes to it to suggest the registered name. Each check that uses the model costs a model call.
 
 ## Architecture
-- `server.ts`: Bun HTTP server, `/api/check`, `/api/company`, `/api/stats`.
+- `server.ts`: Bun HTTP server, `/api/check`, `/api/company`, `/api/stats`, `/api/health` (shows the model the language-model API last said answered).
 - `server/`: letter extraction with spans (rules first, a language model only for what the rules miss), CIN decoding, name normalisation identical to the register's, exact, fuzzy (Jaro-Winkler and token-set, first word must match) and brand matching on bun:sqlite with FTS5.
 - `src/`: React, TypeScript, Vite, Tailwind, shadcn/ui. PDF text with pdf.js, photos with tesseract.js, both in the browser.
 - `tests/`: `bun test` on real register rows.

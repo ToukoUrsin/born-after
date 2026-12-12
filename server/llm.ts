@@ -5,6 +5,8 @@ import type { Extracted } from "../shared/types.ts";
 import { parseDate } from "./dates.ts";
 
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-6-luna";
+/** The model asked for, and the model the API last said answered (shown at /api/health). */
+export const modelSeen = { requested: MODEL, answered: null as string | null };
 const cache = new Map<string, Partial<Extracted> | null>();
 
 /** Set for a request that asked for rules only: nothing from it goes to the model. */
@@ -37,7 +39,8 @@ export async function llmExtract(text: string): Promise<Partial<Extracted> | nul
       signal: AbortSignal.timeout(attempt ? 15000 : 9000),
     });
     if (res.ok) {
-      const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+      const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
+      if (body.model) modelSeen.answered = body.model;
       const raw = body.choices?.[0]?.message?.content ?? "";
       const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
       out = {};
@@ -79,7 +82,8 @@ export async function llmLatin(name: string): Promise<string | null> {
       signal: AbortSignal.timeout(attempt ? 15000 : 9000),
     });
     if (res.ok) {
-      const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+      const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
+      if (body.model) modelSeen.answered = body.model;
       const raw = body.choices?.[0]?.message?.content ?? "";
       const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
       if (typeof j.name === "string" && /^[A-Za-z0-9 .,&'()-]{3,}$/.test(j.name.trim())) out = j.name.trim();
@@ -124,7 +128,8 @@ export async function llmFounded(name: string): Promise<{ year: number; how: str
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
-    const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
+      if (body.model) modelSeen.answered = body.model;
     const raw = body.choices?.[0]?.message?.content ?? "";
     const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
     if (Number.isInteger(j.year) && j.year > 1800 && j.year < 2100 && typeof j.how === "string") out = { year: j.year, how: j.how.trim().slice(0, 120) };
@@ -189,7 +194,8 @@ export async function llmFormer(name: string): Promise<{ what: string } | null> 
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
-    const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
+      if (body.model) modelSeen.answered = body.model;
     const raw = body.choices?.[0]?.message?.content ?? "";
     const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
     if (j.known === true && typeof j.what === "string" && j.what.trim()) out = { what: j.what.trim().slice(0, 140) };

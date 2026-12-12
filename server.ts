@@ -3,7 +3,7 @@ import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
-import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, rulesOnly } from "./server/llm.ts";
+import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
 import { fts, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated } from "./server/alias.ts";
 import { normName, nsq } from "./server/normalise.ts";
@@ -156,7 +156,7 @@ async function api(req: Request, url: URL): Promise<Response> {
     return json(out.map(publicCompany));
   }
   if (url.pathname === "/api/stats") return json(await stats());
-  if (url.pathname === "/api/health") return json({ ok: true });
+  if (url.pathname === "/api/health") return json({ ok: true, model: llmEnabled() ? modelSeen : null });
   return json({ error: "Not found" }, 404);
 }
 
