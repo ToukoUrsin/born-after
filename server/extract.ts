@@ -308,6 +308,9 @@ function placeOf(text: string): string | undefined {
 /** Common OCR slips in a scanned letter, fixed without changing the text's length (spans stay in place). */
 function ocrFix(text: string): string {
   return text
+    // "Te1eperformance G1obal": a 1 or 0 between letters is an l or an o.
+    // (Only in words written mostly in lower case: a GSTIN, CIN or PAN keeps its digits.)
+    .replace(/\b[A-Za-z0-9]*[a-z][A-Za-z0-9]*\b/g, (w) => (/[a-z].*[a-z].*[a-z]/.test(w) && !/\d{2}/.test(w) ? w.replace(/(?<=[A-Za-z])1(?=[A-Za-z])/g, "l").replace(/(?<=[A-Za-z])0(?=[A-Za-z])/g, "o").replace(/^([A-Z])1(?=[a-z])/, "$1l") : w))
     .replace(/\bL(?:irn|im)ited\b/g, (m) => (m.length === 8 ? "Limited " : m)).replace(/\bLIRNITED\b/g, "LIMITED ")
     .replace(/\b[0-9O]{1,4}\b/g, (m) => (/\d/.test(m) ? m.replace(/O/g, "0") : m))
     .replace(/\b[0-9Il|]{1,4}\b/g, (m) => (/\d/.test(m) && /^[0-9Il|]+$/.test(m) ? m.replace(/[Il|]/g, "1") : m));

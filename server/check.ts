@@ -276,7 +276,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     matchedBy = match ? (ex.alias ? "alias" : r.via ?? null) : null;
     // "Balaji Traders" with no legal form: a trade name many proprietorships share. A company that merely starts with
     // it (BALAJI TRADERS AND PACKERS PRIVATE LIMITED) is not a guess worth showing.
-    if (matchedBy === "brand" && !ex.alias && !ex.firm && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|&\s*(CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY|MANPOWER(\s+SERVICES)?|SERVICES)\s*$/i.test(ex.employer) && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer)) {
+    if (matchedBy === "brand" && !ex.alias && !ex.firm && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|&\s*(CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY|MANPOWER(\s+SERVICES)?|SERVICES|SWEETS|BAKERY|BAKERS|RESTAURANT|HOTEL|MOTORS|ELECTRICALS|ELECTRONICS|TEXTILES|JEWELLERS|MEDICALS?|PHARMACY|GARMENTS|FOODS|TRAVELS|TRANSPORT)\s*$/i.test(ex.employer) && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer)) {
       match = null; matchedBy = null;
     }
     sameName = r.sameName;
@@ -473,7 +473,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const bigRow = (() => {
     if (!ex.employer || match || !legalForm || look) return null;
     const w = normName(ex.employer).split(" ")[0] ?? "";
-    const id = w.length >= 4 ? bigFirstIds().get(w) : undefined;
+    const id = w.length >= 4 && !GENERIC.has(w) ? bigFirstIds().get(w) : undefined;
     const h = id ? byId(id) : null;
     // Only a distinctive word: SUNSHINE or PRIME open hundreds of unrelated names.
     if (h && ftsBig([w], 0, 60).filter((r) => r.tokens[0] === w).length >= 40) return null;
@@ -637,7 +637,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   // "Sai Enterprises" with no legal form, CIN or firm type: several registered entities carry the name, so the register
   // cannot say which one (if any) issued the letter.
   // A plain trade name ("Sharma Enterprises") is shared by many proprietorships, which are not on the register.
-  const tradeName = !!ex.employer && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|& (CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY)\s*$/i.test(ex.employer);
+  const tradeName = !!ex.employer && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|& (CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY|SWEETS|BAKERY|BAKERS|RESTAURANT|HOTEL|MOTORS|ELECTRICALS|ELECTRONICS|TEXTILES|JEWELLERS|MEDICALS?|PHARMACY|GARMENTS|FOODS|TRAVELS|TRANSPORT)\s*$/i.test(ex.employer);
   // "Wipro": WIPRO LIMITED is live and large; the other WIPRO entity is a dormant shell. One live large entity of the name settles it.
   const liveSame = sameName.filter((h) => h.status === "Active");
   const settled = !!match && liveSame.length === 1 && liveSame[0]!.rid === match.rid && (match.paid ?? 0) >= 1e8 && !tradeName;
