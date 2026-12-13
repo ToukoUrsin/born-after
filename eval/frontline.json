@@ -13,7 +13,6 @@
    "read": "Shree Balaji Enterprises",
    "verdict": "check",
    "codes": [
-    "amber:brand",
     "amber:namesake"
    ]
   },
@@ -35,7 +34,6 @@
    "read": "Sai Traders",
    "verdict": "check",
    "codes": [
-    "amber:brand",
     "amber:namesake"
    ]
   },
@@ -306,6 +304,7 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
+    "amber:other_state",
     "green:no_cin"
    ]
   },
@@ -360,7 +359,6 @@
    "read": "Patel Brothers",
    "verdict": "check",
    "codes": [
-    "amber:brand",
     "amber:namesake"
    ]
   },

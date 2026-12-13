@@ -151,9 +151,9 @@ describe("checks", () => {
     expect(r.verdict).toBe("check");
   });
 
-  test("start date in the future -> amber", () => {
+  test("start date in the future -> red", () => {
     const r = checkLetter({ id: "n2", fields: { employer: "Infosys Limited", start: "2031-01" } });
-    expect(r.flags.map((f) => f.level + ":" + f.code)).toContain("amber:start_future");
+    expect(r.flags.map((f) => f.level + ":" + f.code)).toContain("red:start_future");
   });
 
   test("hyphenated single letter finds the joined register name", () => {

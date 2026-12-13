@@ -399,7 +399,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({ level: "amber", code: "dates_order", text: `The end date ${fmtDate(ex.end)} is before the start date ${fmtDate(start)}. A typing slip or an edited letter: check both dates with the employer.`, source: "Letter text" });
   }
   if (start && start.iso > new Date().toISOString().slice(0, 10)) {
-    flags.push({ level: "amber", code: "start_future", text: `The start date ${fmtDate(start)} is in the future.`, source: "Letter text" });
+    flags.push({ level: "red", code: "start_future", text: `The start date ${fmtDate(start)} is in the future: no letter can vouch for a job that has not begun. An edited or made-up letter, or a typing slip.`, source: "Letter text" });
   } else if (ex.end && ex.end.iso > new Date().toISOString().slice(0, 10)) {
     // An experience or relieving letter describes a job that has ended; one dated to end later is a slip or an edited letter.
     flags.push({ level: "amber", code: "start_future", text: `The end date ${fmtDate(ex.end)} is in the future: an experience letter cannot vouch for months not yet worked. A typing slip or an edited letter: check the dates with the employer.`, source: "Letter text" });
@@ -657,7 +657,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       text: `"${ex.employer}" is a brand, not a registered name. Of the ${sameName.length} registered entities that start with it, ${match.name} is the only live ${/^L/.test(match.id) ? "listed company" : "company with ₹10 crore or more paid up"} that existed by the start date (registered ${fmtDate(match.reg)}). If the letter came from a group company, its CIN will show it.`,
       source: `${regRow(match)} ${SOURCE_LINE}`,
     });
-  } else if (match && matchedBy === "brand") {
+  } else if (match && matchedBy === "brand" && !ex.firm) {
     const fits = start && match.reg && match.reg <= start.latest;
     flags.push({
       level: "amber",
@@ -667,6 +667,10 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
+  // "Bluechip … Ltd" on the letter, BLUECHIP … PRIVATE LIMITED on the register: letters often drop "Private", but say so.
+  if (match && ex.employer && /\b(LIMITED|LTD)\b/i.test(ex.employer) && !/\b(PRIVATE|PVT|P)\b\.?/i.test(ex.employer) && /\bPRIVATE\b/.test(match.name) && (matchedBy === "exact" || matchedBy === "fuzzy")) {
+    flags.push({ level: "green", code: "near_name", text: `The letter calls the employer a public "Limited" company; the register's ${match.name} is a private one. Letters often drop "Private": if anything else looks off, ask for the CIN.`, source: `${regRow(match)} ${SOURCE_LINE}` });
+  }
   // A proprietorship or partnership firm is not on the company register: a company of the same name is another business.
   const noForm = !!ex.employer && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer);
   const byName = matchedBy === "exact" || matchedBy === "fuzzy" || matchedBy === "brand";
@@ -812,12 +816,12 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     // Telangana was carved out of Andhra Pradesh in June 2014, and Hyderabad companies registered around then are still
     // listed under Andhra Pradesh: the two count as one state here.
     const st = (s: string) => s.toLowerCase().replace(/^telangana$/, "andhra pradesh");
-    if (ex.place && match.state && st(ex.place) !== st(match.state) && matchedBy !== "brand" && match.paid != null && match.paid < 1e7 &&
+    if (ex.place && match.state && st(ex.place) !== st(match.state) && matchedBy !== "brand" && match.paid != null && match.paid < 1e8 &&
         !flags.some((f) => f.text.includes("the letter's address is in"))) {
       flags.push({
         level: "amber",
         code: "other_state",
-        text: `The letter's address is in ${ex.place}, but ${match.name} (${match.paid ? `${rupees(match.paid)} paid up` : "paid-up capital not recorded"}) is registered in ${match.state}. A small company of the same name in another state may be a different business: ask for the CIN or GST number.`,
+        text: `The letter's address is in ${ex.place}, but ${match.name} (${match.paid ? `${rupees(match.paid)} paid up` : "paid-up capital not recorded"}) is registered in ${match.state}. A company of the same name in another state, with under ₹10 crore paid up, may be a different business: ask for the CIN or GST number.`,
         source: regSource(match),
       });
     }
