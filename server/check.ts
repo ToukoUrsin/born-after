@@ -468,6 +468,17 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   }
   const legalForm = !!ex.employer && /\b(PRIVATE\s+LIMITED|PVT\.?\s*LTD|LIMITED|LTD|LLP)\b\.?/i.test(ex.employer);
   const older = ex.employer && !match && legalForm && !look ? olderKin(ex.employer, start?.latest) : null;
+  // The letter's first word is a large company's own first word ("Sodexo Food Solutions", "Infosys Technolgies"): point
+  // at that company, which existed by the start date, rather than at small namesakes.
+  const bigRow = (() => {
+    if (!ex.employer || match || !legalForm || look) return null;
+    const w = normName(ex.employer).split(" ")[0] ?? "";
+    const id = w.length >= 4 ? bigFirstIds().get(w) : undefined;
+    const h = id ? byId(id) : null;
+    // Only a distinctive word: SUNSHINE or PRIME open hundreds of unrelated names.
+    if (h && ftsBig([w], 0, 60).filter((r) => r.tokens[0] === w).length >= 40) return null;
+    return h && h.status === "Active" && h.reg && (!start || h.reg <= start.latest) ? h : null;
+  })();
   const outside = ex.employer && !match ? outsideRegister(ex.employer) : null;
   if (outside) {
     // Amber, not green: the register cannot vouch for it, so a forged letter in a statutory body's name must not land in "No conflict".
@@ -494,6 +505,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       code: "not_found",
       text: `The letter is from a ${ex.firm} firm, and those are not on the company register. Check the firm's GST or Shops and Establishments registration instead.`,
       source: `Letter text. ${SOURCE_LINE}`,
+    });
+  } else if (bigRow) {
+    flags.push({
+      level: "amber",
+      code: "not_found",
+      text: `No company of this exact name is on the register, but ${bigRow.name} (registered ${fmtDate(bigRow.reg) || "date not recorded"}), a large company with the same first word, existed by the start date. The letter may give a group company's or an old name, or misspell it: ask for the CIN, which stays the same after a rename.`,
+      source: `${regRow(bigRow)} ${SOURCE_LINE}`,
     });
   } else if (kin.length >= 2) {
     flags.push({

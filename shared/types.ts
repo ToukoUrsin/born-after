@@ -45,6 +45,8 @@ export interface Extracted {
   offer?: boolean;
   /** Other employers the text names; only `employer` is checked. */
   others?: string[];
+  /** Other jobs on the same letter, each with the dates that follow its name. */
+  otherJobs?: { employer: string; start: DateValue; end?: DateValue }[];
   /** The one Indian state the letter's address names, when it names exactly one. */
   place?: string;
 }

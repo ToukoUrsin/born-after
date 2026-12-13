@@ -384,6 +384,26 @@ export function extract(text: string): Extracted {
     ex.issued = dates[ii].value;
     spans.push({ field: "issued", start: dates[ii].start, end: dates[ii].end });
   }
+  // Two employers with their own dates ("Wipro Limited from 2010 to 2012 and later joined Zomato … from 2006 to 2009"):
+  // each employer takes the dates that follow its name, and the other jobs are kept to be checked too.
+  if (ex.employer && ex.others?.length && dates.length >= 2) {
+    const mainPos = Math.min(...spans.filter((s) => s.field === "employer").map((s) => s.start));
+    const marks = [{ name: ex.employer, pos: mainPos, main: true }, ...ex.others.map((o) => ({ name: o, pos: text.indexOf(o), main: false }))]
+      .filter((m) => m.pos >= 0).sort((a, b) => a.pos - b.pos);
+    const jobs: { name: string; main: boolean; start?: FoundDate; end?: FoundDate }[] = [];
+    marks.forEach((m, k) => {
+      const until = k + 1 < marks.length ? marks[k + 1]!.pos : text.length;
+      const inSeg = dates.filter((d) => d.start > m.pos && d.start < until && roleOf(text, d) !== "issue");
+      jobs.push({ name: m.name, main: m.main, start: inSeg[0], end: inSeg[1] });
+    });
+    const main = jobs.find((j) => j.main);
+    if (main?.start && main.start.value.iso !== ex.start?.iso) {
+      ex.start = main.start.value;
+      ex.end = main.end?.value;
+    }
+    const others = jobs.filter((j) => !j.main && j.start).map((j) => ({ employer: j.name, start: j.start!.value, ...(j.end ? { end: j.end.value } : {}) }));
+    if (others.length) ex.otherJobs = others;
+  }
   if (!ex.end && /\b(till|to|until)\s+(date|now|present|the\s+present)\b|\bcurrently\s+(working|employed)\b|\bis\s+working\b/i.test(text)) {
     ex.current = true;
   }

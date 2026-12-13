@@ -43,14 +43,14 @@
       "n": 145
     },
     "false_alarm": {
-      "value": 0.05,
+      "value": 0.048,
       "ci95": [
-        0.029,
-        0.074
+        0.026,
+        0.071
       ],
       "n": 378
     },
-    "false_alarm_employees": 0.025,
+    "false_alarm_employees": 0.022,
     "false_alarm_founders": 0.196
   },
   "plain_llm_strict": {

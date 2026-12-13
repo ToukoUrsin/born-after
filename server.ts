@@ -3,6 +3,7 @@ import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
+import { fmtDate } from "./server/dates.ts";
 import { acronymOf, hasDevanagari, hinglish, latinise, looksHinglish, originalOf } from "./server/indic.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
 import { bigFirstIds, byId, fts, ftsPrefix, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
@@ -77,6 +78,23 @@ function byRegister(name: string, start?: string): string {
   return name;
 }
 
+/** The other jobs a letter names are checked too; a register flag on one is added to the letter's result. */
+const ALSO = new Set(["born_after", "not_found", "cin_other", "cin_unknown", "just_born"]);
+function alsoCheckOthers(ex: Extracted, res: CheckResult): CheckResult {
+  if (!ex.otherJobs?.length) return res;
+  const add = ex.otherJobs.flatMap((j) => {
+    const cur = curated(j.employer);
+    const r = checkExtracted("other", { spans: [], via: "rules", employer: cur?.names[0] ?? j.employer, start: j.start, ...(j.end ? { end: j.end } : {}),
+      ...(cur ? { alias: { asWritten: j.employer, suggested: cur.names, curated: { kind: cur.kind, source: cur.source, url: cur.url } } } : {}) });
+    return r.flags.filter((f) => ALSO.has(f.code) && f.level !== "green").map((f) => ({ ...f, text: `The letter's other job, at ${j.employer} from ${fmtDate(j.start)}: ${f.text}` }));
+  });
+  const names = ex.otherJobs.map((j) => `${j.employer} (from ${fmtDate(j.start)})`).join(", ");
+  const flags = [...add, ...res.flags.map((f) => (f.code === "other_employer"
+    ? { ...f, level: "green" as const, text: `The text also names ${names}; that job was checked too${add.length ? ", see above" : ", with no register conflict"}.` }
+    : f))];
+  return { ...res, flags, verdict: verdictOf(flags) };
+}
+
 /** A name spelled in Latin letters from an Indian script may have matched a different company: its reds become amber. */
 function softenTranslit(ex: Extracted, res: CheckResult): CheckResult {
   if (!ex.latinFrom || !res.flags.some((f) => f.level === "red" && (f.code === "born_after" || f.code === "not_found"))) return res;
@@ -143,7 +161,8 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
           if (lt && !INDIC.test(lt)) ex = { ...ex, employer: byRegister(lt, ex.start?.latest), latinFrom: ex.employer };
         }
       }
-      const res = softenTranslit(ex, takenOver(await olderBusiness(checkExtracted(String(l.id), ex))));
+      const res0 = softenTranslit(ex, takenOver(await olderBusiness(checkExtracted(String(l.id), ex))));
+      const res = alsoCheckOthers(ex, res0);
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.
       const lookalike = res.flags.some((f) => f.code === "near_name") && !res.match;
       if (!ex.employer || !needsAlias(res, ex.employer)) return formerCompany(res);
