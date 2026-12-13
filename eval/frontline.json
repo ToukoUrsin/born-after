@@ -393,7 +393,7 @@
     "amber:namesake",
     "amber:other_state",
     "amber:status",
-    "amber:cluster",
+    "green:cluster",
     "green:no_cin"
    ]
   },

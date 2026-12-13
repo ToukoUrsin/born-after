@@ -91,6 +91,8 @@ export function findDates(text: string, allowBareYear = false): FoundDate[] {
   // Jun'17, Jan’19: an apostrophe marks a two-digit year (20xx up to next year, else 19xx).
   const yy = (s: string) => { const n = +s; const now = new Date().getUTCFullYear() % 100; return n <= now + 1 ? 2000 + n : 1900 + n; };
   run(new RegExp(String.raw`\b${MON}\.?\s*['’‘](\d{2})\b`, "gi"), (m) => makeDate(yy(m[2]), monthOf(m[1]), null, m[0]));
+  // 2008-11: ISO year and month
+  run(/\b((?:19|20)\d{2})-(0[1-9]|1[0-2])\b(?!-\d)/g, (m) => makeDate(+m[1], +m[2], null, m[0]));
   // 03/2015, 08-2018: month and year
   run(/(?<!\d[/.-])\b(0?[1-9]|1[0-2])[/.-]((?:19|20)\d{2})\b(?![/.-]\d)/g, (m) => makeDate(+m[2], +m[1], null, m[0]));
   // 2019 alone: only after a start/end word ("since 2019", "from 2016 to 2019") or when asked

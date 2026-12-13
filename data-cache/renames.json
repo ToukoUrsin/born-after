@@ -1706,5 +1706,13 @@
   ],
   "source": "Blinkit, called Grofers until December 2021, is run by Blink Commerce Private Limited (Bloomberg company profile)",
   "url": "https://www.bloomberg.com/profile/company/1879434D:IN"
+ },
+ "CADILA HEALTHCARE": {
+  "kind": "renamed",
+  "names": [
+   "Zydus Lifesciences Limited"
+  ],
+  "source": "Cadila Healthcare Ltd was renamed Zydus Lifesciences Ltd in 2022 (Wikipedia: Zydus Lifesciences)",
+  "url": "https://en.wikipedia.org/wiki/Zydus_Lifesciences"
  }
 }

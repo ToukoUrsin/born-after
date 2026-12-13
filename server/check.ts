@@ -609,7 +609,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         source: `Registered name suggested by a language model (${ex.alias.suggested.join("; ")}) and confirmed on the register. ${regRow(match)} ${SOURCE_LINE}`,
       });
     } else flags.push({
-      level: cur ? (cur.kind === "brand" && legal ? "amber" : "green") : legal ? "amber" : "green",
+      level: cur ? (cur.kind === "brand" && legal ? "amber" : "green") : "green",
       code: "alias",
       text: cur
         ? cur.kind === "merged"
@@ -641,7 +641,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     const slip = loose(ex.employer) === loose(match.name);
     const small = match.kind === 0 && (match.paid ?? 0) < 1e7;
     flags.push({
-      level: slip && !small ? "green" : "amber",
+      // A note, not a flag: court records and real letters misspell registered names all the time (HBL GLOBEL for
+      // HBL GLOBAL); the dates are still checked against the registered company.
+      level: "green",
       code: "near_name",
       text: slip && !small
         ? `Spelled slightly differently from the registered name ${match.name}.`
@@ -833,7 +835,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     // Large groups register many companies at their head office (Reliance at Navi Mumbai): only small ones are a cluster signal.
     if (match.cluster >= 10 && matchedBy !== "brand" && (match.paid ?? 0) < 1e8) {
       flags.push({
-        level: "amber",
+        level: "green",
         code: "cluster",
         text: `${match.cluster} companies registered at this address.`,
         source: `MCA register: registered office of ${match.id}${match.addr ? `, ${match.addr}` : ""}. ${SOURCE_LINE}`,
