@@ -72,7 +72,8 @@ export function findDates(text: string, allowBareYear = false): FoundDate[] {
   };
 
   // 29/02/2020, 29-02-2020, 29.02.2020 (Indian order: day first)
-  run(/\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b/g, (m) => makeDate(+m[3], +m[2], +m[1], m[0]));
+  run(/\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b/g, (m) => makeDate(+m[3], +m[2], +m[1], m[0]) ?? (+m[2] > 12 ? makeDate(+m[3], +m[1], +m[2], m[0]) : null));
+  // (A middle number over 12 cannot be a month: "12/25/2016" is month-first, US style.)
   // 2020-02-29
   run(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (m) => makeDate(+m[1], +m[2], +m[3], m[0]));
   // 29 February 2020, 29th Feb, 2020, 29-Feb-2020, 1st day of June 2015

@@ -201,7 +201,16 @@ export function latinise(text: string): Latinised {
   // "X से Y तक" is "from X to Y".
   text = text.replace(/([0-9०-९][^\n]{0,24}?)\s+से\s+([^\n]{1,28}?)\s+तक/g, "from $1 to $2");
   text = text.replace(/[\u0B80-\u0BFF][\u0B80-\u0BFF.]*/g, (w) => {
-    const bare = w.replace(/\.+$/, "");
+    let bare = w.replace(/\.+$/, "");
+    // Case endings glued to a word ("லிமிடெட்டில்" = at … Limited): drop them when the stem is a known word.
+    if (!TWORDS[bare] && !TMONTHS[bare]) {
+      let best = "";
+      for (const k of Object.keys(TWORDS)) {
+        const s = k.replace(/[.்]+$/, "");
+        if (s.length >= 3 && bare.startsWith(s) && bare.length - k.length <= 6 && /(?:ில்|இல்|ின்|இன்|க்கு|ை)$/.test(bare) && k.length > best.length) best = k;
+      }
+      if (best) { words.push({ from: bare, to: TWORDS[best]! }); return TWORDS[best]!; }
+    }
     const to = TMONTHS[bare] ?? TWORDS[w] ?? TWORDS[bare] ?? tamilWord(bare);
     words.push({ from: bare, to });
     return to + (TWORDS[w] !== undefined ? "" : w.slice(bare.length));

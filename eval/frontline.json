@@ -13,7 +13,8 @@
    "read": "Shree Balaji Enterprises",
    "verdict": "check",
    "codes": [
-    "amber:not_found"
+    "amber:brand",
+    "amber:namesake"
    ]
   },
   {
@@ -34,7 +35,8 @@
    "read": "Sai Traders",
    "verdict": "check",
    "codes": [
-    "amber:not_found"
+    "amber:brand",
+    "amber:namesake"
    ]
   },
   {
@@ -361,7 +363,8 @@
    "read": "Patel Brothers",
    "verdict": "check",
    "codes": [
-    "amber:not_found"
+    "amber:brand",
+    "amber:namesake"
    ]
   },
   {

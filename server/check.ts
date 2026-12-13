@@ -95,7 +95,8 @@ function lookalikeOf(employer: string): Hit | null {
   // The rest of the name must fit the big company too ("Infosis Technologies" / INFOSYS), so "Sharma Electronics" is not SHARDA CROPCHEM.
   const own = rest.filter((t) => !GENERIC.has(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t));
   for (const [w, id] of big) {
-    if (!oneOff(first, w)) continue;
+    // One letter off, or two for a long word ("Accenchure" for ACCENTURE), same first letter.
+    if (!oneOff(first, w) && !(first.length >= 8 && w.length >= 8 && first[0] === w[0] && Math.abs(first.length - w.length) <= 2 && lev(first, w) <= 2)) continue;
     const h = byId(id);
     if (!h || !own.every((t) => h.tokens.includes(t))) continue;
     // "Wiprro Limited" is a copy of WIPRO LIMITED, not of the larger WIPRO ENTERPRISES: prefer the bare brand's entity.
