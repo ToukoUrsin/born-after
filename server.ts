@@ -3,9 +3,9 @@ import path from "node:path";
 import type { CheckResult, Extracted, LetterInput } from "./shared/types.ts";
 import { checkExtracted, mergeFields, oneOff, verdictOf } from "./server/check.ts";
 import { extract } from "./server/extract.ts";
-import { hasDevanagari, hinglish, latinise, looksHinglish, originalOf } from "./server/indic.ts";
+import { acronymOf, hasDevanagari, hinglish, latinise, looksHinglish, originalOf } from "./server/indic.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
-import { bigFirstIds, fts, ftsPrefix, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
+import { bigFirstIds, byId, fts, ftsPrefix, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated, successorOf } from "./server/alias.ts";
 import { normName, nsq } from "./server/normalise.ts";
 
@@ -54,17 +54,38 @@ function byRegister(name: string, start?: string): string {
     const own = tail[0]!.toUpperCase();
     // A trimmed tail must start with a distinctive word: "Chennai Retail …" is not "Retail …".
     if (k > 0 && VOCAB.includes(own)) continue;
-    const cands = [own, ...new Set([...skelWord(tail[0]!), ...registerFirst(tail[0]!, tail.slice(1))])];
+    const acro = acronymOf(tail[0]!);
+    const cands = [own, ...(acro ? [acro] : []), ...new Set([...skelWord(tail[0]!), ...registerFirst(tail[0]!, tail.slice(1))])];
     let best: { t: string; s: number } | null = null;
     for (const w of cands) {
-      const t = [w === own ? tail[0]! : w[0] + w.slice(1).toLowerCase(), ...tail.slice(1)].join(" ");
+      const t = [w === own ? tail[0]! : w === acro ? w : w[0] + w.slice(1).toLowerCase(), ...tail.slice(1)].join(" ");
       if (resolveName(t, start).via !== "exact") continue;
-      const s = w === own ? 2 : dice(w, own);
+      const s = w === own ? 2 : w === acro ? 1.5 : dice(w, own);
       if (s >= 0.15 && (!best || s > best.s)) best = { t, s };
     }
     if (best) return best.t;
+    // "Asok Leland Limited": every word matches a large company's name by skeleton (ASHOK LEYLAND LIMITED).
+    const LEGALW = /^(PRIVATE|PVT|LIMITED|LTD|LLP|P)$/;
+    const mineSk = tail.map((t) => t.toUpperCase()).filter((t) => !LEGALW.test(t)).map(skel);
+    for (const w of skelWord(tail[0]!)) {
+      const row = byId(bigFirstIds().get(w)!);
+      if (!row) continue;
+      const theirs = row.tokens.filter((t) => !LEGALW.test(t)).map(skel);
+      if (theirs.length === mineSk.length && theirs.every((s, i) => s === mineSk[i])) return row.name;
+    }
   }
   return name;
+}
+
+/** A name spelled in Latin letters from an Indian script may have matched a different company: its reds become amber. */
+function softenTranslit(ex: Extracted, res: CheckResult): CheckResult {
+  if (!ex.latinFrom || !res.flags.some((f) => f.level === "red" && (f.code === "born_after" || f.code === "not_found"))) return res;
+  const flags = res.flags.map((f) =>
+    f.level === "red" && (f.code === "born_after" || f.code === "not_found")
+      ? { ...f, level: "amber" as const, text: `${f.text} The employer's name was written in an Indian script and spelled in English letters here ("${ex.employer}"), so the register row may be another company: check the spelling against the CIN.` }
+      : f,
+  );
+  return { ...res, flags, verdict: verdictOf(flags) };
 }
 
 const PORT = Number(process.env.PORT ?? 8080);
@@ -92,7 +113,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       if (l.text && looksHinglish(l.text) && (!ex.employer || !ex.start || /\b(humari|hamari|hamaari|kampni|mein)\b/i.test(ex.employer))) {
         const hx = extract(hinglish(l.text));
         const bad = !ex.employer || /\b(humari|hamari|hamaari|kampni|mein)\b/i.test(ex.employer);
-        ex = { ...ex, ...(bad && hx.employer ? { employer: byRegister(hx.employer, hx.start?.latest) } : {}), ...(!ex.start && hx.start ? { start: hx.start } : {}), ...(!ex.end && hx.end ? { end: hx.end } : {}), ...(!ex.designation && hx.designation ? { designation: hx.designation } : {}) };
+        ex = { ...ex, ...(bad && hx.employer ? { employer: hx.employer } : {}), ...(!ex.start && hx.start ? { start: hx.start } : {}), ...(!ex.end && hx.end ? { end: hx.end } : {}), ...(!ex.designation && hx.designation ? { designation: hx.designation } : {}) };
       }
       if ((!ex.employer || !ex.start) && l.text && hasDevanagari(l.text)) {
         const lt = latinise(l.text);
@@ -122,7 +143,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
           if (lt && !INDIC.test(lt)) ex = { ...ex, employer: byRegister(lt, ex.start?.latest), latinFrom: ex.employer };
         }
       }
-      const res = takenOver(await olderBusiness(checkExtracted(String(l.id), ex)));
+      const res = softenTranslit(ex, takenOver(await olderBusiness(checkExtracted(String(l.id), ex))));
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.
       const lookalike = res.flags.some((f) => f.code === "near_name") && !res.match;
       if (!ex.employer || !needsAlias(res, ex.employer)) return formerCompany(res);

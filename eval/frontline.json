@@ -13,8 +13,7 @@
    "read": "Shree Balaji Enterprises",
    "verdict": "check",
    "codes": [
-    "amber:brand",
-    "amber:namesake"
+    "amber:not_found"
    ]
   },
   {
@@ -24,8 +23,7 @@
    "read": "Shree Balaji Enterprises",
    "verdict": "check",
    "codes": [
-    "amber:brand",
-    "amber:namesake",
+    "amber:not_found",
     "green:no_cin"
    ]
   },
@@ -36,8 +34,7 @@
    "read": "Sai Traders",
    "verdict": "check",
    "codes": [
-    "amber:brand",
-    "amber:namesake"
+    "amber:not_found"
    ]
   },
   {
@@ -47,7 +44,7 @@
    "read": "Sai Traders",
    "verdict": "check",
    "codes": [
-    "amber:brand",
+    "amber:not_found",
     "green:no_cin"
    ]
   },
@@ -364,8 +361,7 @@
    "read": "Patel Brothers",
    "verdict": "check",
    "codes": [
-    "amber:brand",
-    "amber:namesake"
+    "amber:not_found"
    ]
   },
   {
@@ -375,7 +371,7 @@
    "read": "Patel Brothers",
    "verdict": "check",
    "codes": [
-    "amber:brand",
+    "amber:not_found",
     "green:no_cin"
    ]
   },

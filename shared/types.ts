@@ -41,6 +41,8 @@ export interface Extracted {
   firm?: "proprietorship" | "partnership";
   /** The employer as the letter wrote it in an Indian script (Devanagari, Tamil, Bengali …), when the name was spelled in Latin letters before matching. */
   latinFrom?: string;
+  /** The text reads as an offer or appointment letter. */
+  offer?: boolean;
   /** Other employers the text names; only `employer` is checked. */
   others?: string[];
   /** The one Indian state the letter's address names, when it names exactly one. */
@@ -77,6 +79,7 @@ export interface Flag {
   level: Level;
   code:
     | "no_employer"
+    | "not_experience"
     | "no_cin"
     | "cin_year"
     | "cin_unknown"

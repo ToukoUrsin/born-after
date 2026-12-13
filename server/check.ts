@@ -12,7 +12,7 @@ import { nameScore } from "./similarity.ts";
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "gstin_early", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "other_employer", "no_cin", "no_start", "no_employer",
+  "near_name", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "other_employer", "no_cin", "no_start", "no_employer", "not_experience",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -273,6 +273,11 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     const notCo = !ex.alias && !!outsideRegister(ex.employer) && r.via !== "exact";
     match = notCo ? null : r.match;
     matchedBy = match ? (ex.alias ? "alias" : r.via ?? null) : null;
+    // "Balaji Traders" with no legal form: a trade name many proprietorships share. A company that merely starts with
+    // it (BALAJI TRADERS AND PACKERS PRIVATE LIMITED) is not a guess worth showing.
+    if (matchedBy === "brand" && !ex.alias && !ex.firm && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|&\s*(CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY|MANPOWER(\s+SERVICES)?|SERVICES)\s*$/i.test(ex.employer) && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.employer)) {
+      match = null; matchedBy = null;
+    }
     sameName = r.sameName;
     candidates = r.candidates;
   }
@@ -305,6 +310,10 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
+  // An offer or appointment letter promises a job; it does not vouch for one that happened.
+  if (ex.offer) {
+    flags.push({ level: "amber", code: "not_experience", text: "This reads as an offer or appointment letter, not an experience or relieving letter: it shows a job was offered, not that it was done. Ask for the relieving letter or the UAN service history.", source: "Letter text" });
+  }
   if (!ex.employer && !cinHit) {
     flags.push({
       level: "amber",
@@ -460,7 +469,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const older = ex.employer && !match && legalForm && !look ? olderKin(ex.employer, start?.latest) : null;
   const outside = ex.employer && !match ? outsideRegister(ex.employer) : null;
   if (outside) {
-    flags.push({ level: "green", code: "outside_register", text: outsideText[outside], source: `Letter text. ${SOURCE_LINE}` });
+    // Amber, not green: the register cannot vouch for it, so a forged letter in a statutory body's name must not land in "No conflict".
+    flags.push({ level: "amber", code: "outside_register", text: outsideText[outside], source: `Letter text. ${SOURCE_LINE}` });
   } else if (ex.employer && match && ex.latinFrom && !flags.some((f) => f.code === "alias")) {
     flags.push({
       level: "green",
@@ -672,9 +682,12 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
           });
         } else {
           flags.push({
-            level: "red",
+            // A near-spelling match ("Sunrise Global Solutions" → SUNRISE GLOBAL SOLUTION) may be another firm: amber.
+            level: matchedBy === "fuzzy" ? "amber" : "red",
             code: "born_after",
-            text: matchedBy === "brand"
+            text: matchedBy === "fuzzy"
+              ? `The closest registered name, ${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. If it is the employer, the job is impossible; if not, the employer is not on the register under this spelling. Ask for the CIN.`
+              : matchedBy === "brand"
               ? legalForm
                 ? `No company named "${ex.employer}" is on the register, and no entity whose name starts with it existed at the start date ${fmtDate(start)}: ${sameName.length > 1 ? `the earliest of ${sameName.length}, ` : "the only one, "}${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later, and may be a different business. If the employer was renamed, its CIN will show it.`
                 : `No registered entity named "${ex.employer}" existed at the start date ${fmtDate(start)}: ${sameName.length > 1 ? `the earliest of ${sameName.length}, ` : "the only one, "}${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days later. If the employer was renamed, its CIN will show it.`
@@ -717,7 +730,10 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     }
 
     // 7b. A small company in another state than the letterhead: a same-name company elsewhere is not the employer.
-    if (ex.place && match.state && ex.place.toLowerCase() !== match.state.toLowerCase() && matchedBy !== "brand" && match.paid != null && match.paid < 1e7 &&
+    // Telangana was carved out of Andhra Pradesh in June 2014, and Hyderabad companies registered around then are still
+    // listed under Andhra Pradesh: the two count as one state here.
+    const st = (s: string) => s.toLowerCase().replace(/^telangana$/, "andhra pradesh");
+    if (ex.place && match.state && st(ex.place) !== st(match.state) && matchedBy !== "brand" && match.paid != null && match.paid < 1e7 &&
         !flags.some((f) => f.text.includes("the letter's address is in"))) {
       flags.push({
         level: "amber",

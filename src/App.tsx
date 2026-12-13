@@ -81,6 +81,7 @@ export default function App() {
   const [filter, setFilter] = useState<Verdict | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
   const [adding, setAdding] = useState(false);
+  const [notice, setNotice] = useState("");
   // Once you have checked letters of your own, the counters count those; the made-up sample batch folds away below them.
   const [showSample, setShowSample] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -129,6 +130,8 @@ export default function App() {
     };
     const fresh = new Set([...items.map(key), ...items.map(same)]);
     const batch = items.filter((i, n) => items.findIndex((j) => same(j) === same(i)) === n);
+    const merged = items.length - batch.length;
+    setNotice(merged ? `${merged + 1 > 2 ? "Some files" : "Two files"} read as the same letter (same employer and dates), so it is shown once.` : "");
     setMine((m) => [...batch, ...m.filter((i) => !fresh.has(key(i)) && !fresh.has(same(i)))].sort((a, b) => byVerdict(a.r, b.r)));
     setAdding(false);
     setFilter(null);
@@ -181,10 +184,11 @@ export default function App() {
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => window.confirm(`Remove all ${mine.length} checked letters from this browser?`) && setMine([])} aria-label="Clear your letters">
                   <Trash2 />
-                  <span className="hidden sm:inline">Clear</span>
+                  <span>Clear</span>
                 </Button>
               </div>
             </div>
+            {notice && <p className="text-muted-foreground mt-2 text-sm" role="status">{notice}</p>}
             <div className="mt-2">
               <Board items={show(mine)} onOpen={openItem} />
             </div>

@@ -167,6 +167,8 @@ export interface Latinised { text: string; words: { from: string; to: string }[]
 /** The letter with every Devanagari word put in Latin letters; digits and the danda too. */
 export function latinise(text: string): Latinised {
   const words: { from: string; to: string }[] = [];
+  // Zero-width joiners (Telugu "హెచ్‌సిఎల్") only steer glyph shapes.
+  text = text.replace(/[\u200c\u200d]/g, "");
   // Fixed phrases of a Hindi certificate, so the English rules find "certify that <person> worked with <employer>".
   text = text
     .replace(/(?:यह\s+)?प्रमाणित\s+किया\s+जाता\s+है\s+कि/g, "This is to certify that")
@@ -229,4 +231,19 @@ export function originalOf(latin: string, words: Latinised["words"]): string | u
     if (got.join(" ") === want.join(" ")) return words.slice(i, j).map((w) => w.from).join(" ");
   }
   return undefined;
+}
+
+/** A word spelled out letter by letter ("आईटीसी" → Aitisi → ITC, "एचसीएल" → Echsiel → HCL), or null. */
+const LETTERS: [string, string][] = [["dablyu", "W"], ["dabalyu", "W"], ["kyu", "Q"], ["eks", "X"], ["ech", "H"], ["hech", "H"], ["aich", "H"], ["vai", "Y"], ["vay", "Y"], ["jed", "Z"], ["zed", "Z"], ["ai", "I"], ["bi", "B"], ["si", "C"], ["sii", "C"], ["di", "D"], ["ef", "F"], ["ji", "G"], ["je", "J"], ["ke", "K"], ["el", "L"], ["em", "M"], ["en", "N"], ["pi", "P"], ["ar", "R"], ["aar", "R"], ["es", "S"], ["ti", "T"], ["yu", "U"], ["vi", "V"], ["wi", "V"], ["a", "A"], ["e", "E"], ["i", "E"], ["o", "O"]];
+export function acronymOf(latin: string): string | null {
+  const s = latin.toLowerCase().replace(/[^a-z]/g, "");
+  if (s.length < 3 || s.length > 18) return null;
+  const best: (string | null)[] = new Array(s.length + 1).fill(null);
+  best[0] = "";
+  for (let i = 0; i < s.length; i++) {
+    if (best[i] === null) continue;
+    for (const [n, l] of LETTERS) if (s.startsWith(n, i) && (best[i + n.length] === null || best[i + n.length]!.length > best[i]!.length + 1)) best[i + n.length] = best[i] + l;
+  }
+  const a = best[s.length];
+  return a && a.length >= 2 && a.length <= 5 ? a : null;
 }

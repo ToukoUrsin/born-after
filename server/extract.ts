@@ -30,6 +30,8 @@ function clean(name: string): string {
     // "Employer: Quess Corp Limited" on a form-style letter: the label is not part of the name.
     .replace(/^\s*(?:name\s+of\s+(?:the\s+)?(?:employer|company|organi[sz]ation)|(?:employer|company|organi[sz]ation)(?:'?s)?(?:\s+name)?|(?:work|employment|job)\s+history|(?:previous|last|current)\s+employer|experience)\s*[:\-–]\s*/i, "")
     .replace(/^\s*m\s*\/\s*s\.?\s*/i, "")
+    // "employed in our organisation Bajaj Finance Limited": the letter's word for itself before the name.
+    .replace(/^(?:our|this|the)\s+(?:esteemed\s+|reputed\s+)?(?:organi[sz]ation|company|firm|concern|establishment|group)\s*,?\s+(?:i\.?e\.?\s*,?\s*|namely\s+|viz\.?\s+|M\/s\.?\s+)?(?=[A-Z])/i, "")
     .replace(/^[\s"'“”‘’(]+|[\s"'“”‘’,;:)]+$/g, "")
     .replace(/\s*\((?:a\s+)?(?:sole\s+)?(?:proprietor|partnership|registered\s+firm)[^)]*\)?\s*$/i, "")
     .replace(/\s*\([^)]*$/, "")
@@ -94,7 +96,7 @@ function employerCandidates(text: string): Cand[] {
   for (const m of text.matchAll(new RegExp(String.raw`\b(?:certificate|letter)\s+(?:from|issued\s+by|of\s+service\s+(?:with|at))\s+${MS}`, "gi"))) {
     const at = m.index! + m[0].length;
     const n = nameAt(text.slice(at, at + 120));
-    if (n && hasSuffix(n.name)) push(text.slice(at, at + n.len), at, 2);
+    if (n && (hasSuffix(n.name) || /^[A-Z][a-z]+(?:\s+[A-Z][a-z&.]+){1,5}$/.test(n.name.trim()))) push(text.slice(at, at + n.len), at, 2);
   }
 
   // "served State Bank of India as Clerk", "joined Infosys Limited in 2012": the employer right after the verb.
@@ -138,20 +140,23 @@ function employerCandidates(text: string): Cand[] {
   for (const line of text.split("\n")) {
     const t = line.trim();
     // "Experience Letter" above the letterhead is a heading, not the first letterhead line.
-    if (t && seen === 0 && HEADINGS.test(t) && t.split(/\s+/).length <= 4 && !hasSuffix(t)) { pos += line.length + 1; continue; }
+    if (t && seen === 0 && headingLike(t) && t.split(/\s+/).length <= 4 && !hasSuffix(t)) { pos += line.length + 1; continue; }
     if (t && seen < 4) {
       seen++;
       const upper = t === t.toUpperCase() && /[A-Z]{3}/.test(t);
       // "S.R. Batliboi & Co. LLP (member firm of EY)", "ONGC Ltd (ONGC), Dehradun": the name ends at its legal form.
       const legal = t.match(/^(.{2,80}?\b(?:Private\s+Limited|Pvt\.?\s*Ltd\.?|Limited|Ltd\.?|LLP))(?=[\s,.(]|$)/i);
       // Without a legal form the name ends at the first comma or dash: the rest is the address.
-      const head = legal && !hasSuffix(t) ? legal[1] : !legal && seen === 1 ? t.split(/\s*,\s*|\s+[-–|]\s+/)[0].replace(/\.$/, "") : t;
+      const head0 = legal && !hasSuffix(t) ? legal[1] : !legal && seen === 1 ? t.split(/\s*,\s*|\s+[-–|]\s+/)[0].replace(/\.$/, "") : t;
+      // "State Bank of India. This is to certify that …": a letterhead run into the body on one line.
+      const runIn = !legal && seen === 1 ? head0.match(/^(.{3,60}?)\.\s+(?:This\s+is\s+to|To\s+whom|We\s+(?:hereby|certify)|It\s+is\s+certified)/i) : null;
+      const head = runIn ? runIn[1] : head0;
       // A sentence on the first line ("Ye pramanit kiya jata hai ki … Limited mein") is not a letterhead.
       if (head.split(/\s+/).filter((w) => /^[a-z]/.test(w) && !/^(and|of|the|for|&)$/.test(w)).length >= 3) { pos += line.length + 1; continue; }
       const bareHead = head.replace(/^m\s*\/\s*s\.?\s*/i, "").replace(/\s*\([^)]*\)?\s*$/, "");
       const upperHead = head === head.toUpperCase() && /[A-Z]{3}/.test(head);
       const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’]*(?:\s+[A-Za-z0-9&.'’()]+){0,5}$/.test(bareHead) && /[a-z]/.test(head) && !/:$/.test(head);
-      if (!HEADINGS.test(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || upperHead || titled) && seen === 1))) {
+      if (!headingLike(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || upperHead || titled) && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
       }
     }
@@ -300,7 +305,17 @@ function placeOf(text: string): string | undefined {
   return hits.length === 1 ? hits[0] : undefined;
 }
 
+/** Common OCR slips in a scanned letter, fixed without changing the text's length (spans stay in place). */
+function ocrFix(text: string): string {
+  return text
+    .replace(/\bL(?:irn|im)ited\b/g, (m) => (m.length === 8 ? "Limited " : m)).replace(/\bLIRNITED\b/g, "LIMITED ")
+    .replace(/\b[0-9O]{1,4}\b/g, (m) => (/\d/.test(m) ? m.replace(/O/g, "0") : m))
+    .replace(/\b[0-9Il|]{1,4}\b/g, (m) => (/\d/.test(m) && /^[0-9Il|]+$/.test(m) ? m.replace(/[Il|]/g, "1") : m));
+}
+const headingLike = (s: string) => HEADINGS.test(s.replace(/[1l|]/g, "i").replace(/0/g, "o").replace(/[1I]/g, "i"));
+
 export function extract(text: string): Extracted {
+  text = ocrFix(text);
   const spans: Span[] = [];
   const ex: Extracted = { spans, via: "rules" };
 
@@ -336,7 +351,7 @@ export function extract(text: string): Extracted {
     for (const c of chosen) spans.push({ field: "employer", start: c.start, end: c.end });
     // "worked with Genpact … then with Wipro BPO": a second employer in the same text is named, not checked.
     const first = (s: string) => s.toUpperCase().replace(/^FOR\s+|^M\/?S\.?\s+|^THE\s+/, "").replace(/^M\/?S\.?\s+|^THE\s+/, "").split(/[^A-Z0-9]+/).filter(Boolean)[0];
-    const others = [...new Set(employerCandidates(text).filter((c) => c.weight >= 2 && c.name.split(/\s+/).length <= 6 && !c.name.toUpperCase().includes(best.name.toUpperCase()) && first(c.name) !== first(best.name) && !chosen.some((k) => first(k.name) === first(c.name))).map((c) => c.name))];
+    const others = [...new Set(employerCandidates(text).filter((c) => c.weight >= 2 && !/^(the|our|this|your|its)\s/i.test(c.name) && /^[A-Z0-9]/.test(c.name) && c.name.split(/\s+/).length <= 6 && !c.name.toUpperCase().includes(best.name.toUpperCase()) && first(c.name) !== first(best.name) && !chosen.some((k) => first(k.name) === first(c.name))).map((c) => c.name))];
     if (others.length) ex.others = others.slice(0, 3);
   }
 
@@ -373,6 +388,8 @@ export function extract(text: string): Extracted {
     ex.current = true;
   }
 
+  if (/\b(we\s+are\s+(pleased|happy|delighted)\s+to\s+offer|offer\s+(letter|of\s+employment)|letter\s+of\s+(offer|appointment)|your\s+(date\s+of\s+joining|joining\s+date)\s+(will|shall)\s+be|you\s+will\s+(join|report)|annual\s+CTC|CTC\s+of)\b/i.test(text) &&
+      !/\b(relieved|relieving|experience\s+(letter|certificate)|worked\s+with\s+us|was\s+employed|served\s+(as|with))\b/i.test(text)) ex.offer = true;
   const des = designation(text);
   if (des) {
     ex.designation = des.value;

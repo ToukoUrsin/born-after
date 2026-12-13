@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { fileText, getRulesOnly, searchCompany, setRulesOnly } from "@/lib/api";
 import { UnsupportedFile } from "@/lib/docx";
 import { cn } from "@/lib/utils";
+import { splitLetters } from "@shared/split";
 
 let counter = 0;
 const nextId = () => `U${Date.now().toString(36)}${counter++}`;
@@ -74,7 +75,7 @@ export function AddLetters({ onSubmit }: { onSubmit: (letters: (LetterInput & { 
         />
       </TabsContent>
       <TabsContent value="paste">
-        <Paste busy={busy} onText={(text) => run(async () => [{ id: nextId(), text }])} />
+        <Paste busy={busy} onText={(text) => run(async () => splitLetters(text).map((t) => ({ id: nextId(), text: t })))} />
       </TabsContent>
       <TabsContent value="quick">
         <Quick busy={busy} onCheck={(employer, start) => run(async () => [{ id: nextId(), fields: { employer, start } }])} />
@@ -157,7 +158,7 @@ function Paste({ busy, onText }: { busy: boolean; onText: (t: string) => void })
       <Textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Paste the text of one experience letter"
+        placeholder="Paste one or more letters (put a line of --- between letters)"
         className="min-h-40"
         aria-label="Letter text"
       />
