@@ -39,7 +39,9 @@ export function LifeLine({ r, size = "sm" }: { r: CheckResult; size?: "sm" | "lg
 
   const cut = b != null && b > s ? Math.min(b, e) : null; // pre-birth part of the bar
   const restructure = r.flags.some((f) => f.code === "group_restructure");
-  const red = r.flags.some((f) => f.code === "born_after");
+  // Only a red born-after draws the red zigzag; an amber one (a brand older than its company) is drawn in amber.
+  const red = r.flags.some((f) => f.code === "born_after" && f.level === "red");
+  const amberBorn = r.flags.some((f) => f.code === "born_after" && f.level === "amber");
   const lg = size === "lg";
   const barH = lg ? "h-3.5" : "h-2.5";
   const tickList = ticks(lo, hi, lg ? 8 : 5);
@@ -66,7 +68,7 @@ export function LifeLine({ r, size = "sm" }: { r: CheckResult; size?: "sm" | "lg
         )}
         {cut != null && (
           <div
-            className={cn("absolute inset-y-0 left-0", red ? "bg-red" : restructure ? "bg-amber" : "bg-red")}
+            className={cn("absolute inset-y-0 left-0", red ? "bg-red" : restructure || amberBorn ? "bg-amber" : "bg-red")}
             style={{ width: `${((cut - s) / (e - s)) * 100}%` }}
           >
             {red && (

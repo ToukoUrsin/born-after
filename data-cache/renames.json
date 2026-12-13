@@ -1714,5 +1714,37 @@
   ],
   "source": "Cadila Healthcare Ltd was renamed Zydus Lifesciences Ltd in 2022 (Wikipedia: Zydus Lifesciences)",
   "url": "https://en.wikipedia.org/wiki/Zydus_Lifesciences"
+ },
+ "OYO": {
+  "kind": "brand",
+  "names": [
+   "Oravel Stays Limited"
+  ],
+  "source": "OYO began in 2012 as Oravel Stays, the company that still runs it (Wikipedia: OYO Rooms)",
+  "url": "https://en.wikipedia.org/wiki/OYO_Rooms"
+ },
+ "OYO ROOMS": {
+  "kind": "brand",
+  "names": [
+   "Oravel Stays Limited"
+  ],
+  "source": "OYO began in 2012 as Oravel Stays, the company that still runs it (Wikipedia: OYO Rooms)",
+  "url": "https://en.wikipedia.org/wiki/OYO_Rooms"
+ },
+ "OYO HOTELS": {
+  "kind": "brand",
+  "names": [
+   "Oravel Stays Limited"
+  ],
+  "source": "OYO began in 2012 as Oravel Stays, the company that still runs it (Wikipedia: OYO Rooms)",
+  "url": "https://en.wikipedia.org/wiki/OYO_Rooms"
+ },
+ "HATHWAY": {
+  "kind": "brand",
+  "names": [
+   "Hathway Cable and Datacom Limited"
+  ],
+  "source": "Hathway is Hathway Cable & Datacom Ltd (Wikipedia: Hathway)",
+  "url": "https://en.wikipedia.org/wiki/Hathway"
  }
 }

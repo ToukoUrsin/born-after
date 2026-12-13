@@ -240,7 +240,8 @@ function Quick({ busy, onCheck }: { busy: boolean; onCheck: (employer: string, s
       </label>
       <label className="flex flex-col gap-1.5 text-sm sm:w-44">
         Joining date
-        <Input inputMode="numeric" placeholder="15/06/2012, June 2012 or 2012" value={date} onChange={(e) => setDate(e.target.value)} aria-invalid={!!date && !isoOf(date)} />
+        <Input placeholder="15/06/2012, June 2012 or 2012" value={date} onChange={(e) => setDate(e.target.value)} aria-invalid={!!date && !isoOf(date)} />
+        {!!date.trim() && !isoOf(date) && <span className="text-amber text-xs">Write the date as 15/06/2012, June 2012 or 2012.</span>}
       </label>
       <Button type="submit" disabled={busy || name.trim().length < 2 || !isoOf(date)}>
         {busy && <Loader2 className="animate-spin" />} Check
