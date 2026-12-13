@@ -155,7 +155,7 @@ function employerCandidates(text: string): Cand[] {
       if (head.split(/\s+/).filter((w) => /^[a-z]/.test(w) && !/^(and|of|the|for|&)$/.test(w)).length >= 3) { pos += line.length + 1; continue; }
       const bareHead = head.replace(/^m\s*\/\s*s\.?\s*/i, "").replace(/\s*\([^)]*\)?\s*$/, "");
       const upperHead = head === head.toUpperCase() && /[A-Z]{3}/.test(head);
-      const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’-]*(?:\s+[A-Za-z0-9&.'’()-]+){0,5}$/.test(bareHead) && /[a-z]/.test(head) && !/:$/.test(head);
+      const titled = seen === 1 && firstPerson && /^[A-ZÀ-Þ][A-Za-zÀ-ÿ0-9&.'’-]*(?:\s+[A-Za-zÀ-ÿ0-9&.'’()-]+){0,5}$/.test(bareHead) && /[a-z]/.test(head) && !/:$/.test(head);
       if (!headingLike(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || upperHead || titled) && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
       }
@@ -323,7 +323,9 @@ export function extract(text: string): Extracted {
   // a two-column header: each column on its own line. Same length, so the highlighted spans still line up.
   text = text
     .replace(/([^\s])([ \t]{3,})(?=\S)/g, (_m, a: string, ws: string) => a + "\n" + ws.slice(1))
-    .replace(/([^\s])([ \t]+)(?=(?:Date|Dated|DATE|GSTIN|CIN)\s*[:.\-])/g, (_m, a: string, ws: string) => a + "\n" + ws.slice(1));
+    .replace(/([^\s])([ \t]+)(?=(?:Date|Dated|DATE|GSTIN|CIN)\s*[:.\-])/g, (_m, a: string, ws: string) => a + "\n" + ws.slice(1))
+    // Markup pasted with the text ("<b>Acme</b> Infotech"): the tags go, the words stay.
+    .replace(/<\/?[A-Za-z][^<>\n]{0,200}>/g, "");
   const spans: Span[] = [];
   const ex: Extracted = { spans, via: "rules" };
 

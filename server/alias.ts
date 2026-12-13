@@ -17,11 +17,12 @@ Answer JSON only: {"names": [string, ...]} (at most 5).`;
 export const aliasKey = (name: string) => name.trim().toUpperCase().replace(/\s+/g, " ");
 
 /** Hand-checked former and brand names with their public source (data-cache/renames.json). */
-export type Curated = { kind: "renamed" | "brand" | "successor"; names: string[]; source: string; url: string };
+/** until: the mapping holds only for jobs that started before this date (Tata Motors: the name passed to another company in October 2025). */
+export type Curated = { kind: "renamed" | "brand" | "successor"; names: string[]; source: string; url: string; until?: string };
 const RENAMES_FILE = process.env.RENAMES_FILE ?? "data-cache/renames.json";
 const renames: Record<string, Curated> = existsSync(RENAMES_FILE) ? JSON.parse(readFileSync(RENAMES_FILE, "utf8")) : {};
 const baseKey = (name: string) =>
-  name.toUpperCase().replace(/[.,()]/g, " ").replace(/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/g, " ").replace(/\s+/g, " ").trim();
+  name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`]/g, "'").toUpperCase().replace(/[.,()]/g, " ").replace(/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/g, " ").replace(/\s+/g, " ").trim();
 export function curated(name: string): Curated | undefined {
   const k = baseKey(name);
   if (k.startsWith("_")) return undefined;

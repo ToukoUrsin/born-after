@@ -534,7 +534,8 @@
    "Tata Motors Passenger Vehicles Limited"
   ],
   "source": "the Tata Motors Limited of before October 2025 (CIN L28920MH1945PLC004520) was renamed Tata Motors Passenger Vehicles Limited when the demerger took effect on 1 October 2025; the commercial vehicles company, TML Commercial Vehicles (2024), took the name Tata Motors Limited (Business Today, 24 Oct 2025)",
-  "url": "https://www.businesstoday.in/latest/corporate/story/tata-motors-demerger-tamo-is-now-tata-motors-passenger-vehicles-499428-2025-10-24"
+  "url": "https://www.businesstoday.in/latest/corporate/story/tata-motors-demerger-tamo-is-now-tata-motors-passenger-vehicles-499428-2025-10-24",
+  "until": "2025-10-01"
  },
  "IKYA HUMAN CAPITAL SOLUTIONS": {
   "kind": "renamed",
@@ -567,5 +568,101 @@
   ],
   "source": "renamed Hindustan Unilever Limited in June 2007 (Wikipedia: Hindustan Unilever)",
   "url": "https://en.wikipedia.org/wiki/Hindustan_Unilever"
+ },
+ "PANTALOONS FASHION & RETAIL": {
+  "kind": "renamed",
+  "names": [
+   "Aditya Birla Fashion and Retail Limited"
+  ],
+  "source": "renamed Aditya Birla Fashion and Retail Limited after the 2015 consolidation (Wikipedia: Aditya Birla Fashion and Retail)",
+  "url": "https://en.wikipedia.org/wiki/Aditya_Birla_Fashion_and_Retail"
+ },
+ "PANTALOONS FASHION AND RETAIL": {
+  "kind": "renamed",
+  "names": [
+   "Aditya Birla Fashion and Retail Limited"
+  ],
+  "source": "renamed Aditya Birla Fashion and Retail Limited after the 2015 consolidation (Wikipedia: Aditya Birla Fashion and Retail)",
+  "url": "https://en.wikipedia.org/wiki/Aditya_Birla_Fashion_and_Retail"
+ },
+ "PANTALOONS": {
+  "kind": "brand",
+  "names": [
+   "Aditya Birla Fashion and Retail Limited"
+  ],
+  "source": "Pantaloons is run by Aditya Birla Fashion and Retail Limited (Wikipedia: Aditya Birla Fashion and Retail)",
+  "url": "https://en.wikipedia.org/wiki/Aditya_Birla_Fashion_and_Retail"
+ },
+ "DOMINO'S PIZZA": {
+  "kind": "brand",
+  "names": [
+   "Jubilant FoodWorks Limited"
+  ],
+  "source": "Jubilant FoodWorks holds the master franchise for Domino's Pizza in India (Wikipedia: Jubilant FoodWorks)",
+  "url": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
+ },
+ "DOMINOS PIZZA": {
+  "kind": "brand",
+  "names": [
+   "Jubilant FoodWorks Limited"
+  ],
+  "source": "Jubilant FoodWorks holds the master franchise for Domino's Pizza in India (Wikipedia: Jubilant FoodWorks)",
+  "url": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
+ },
+ "DOMINO'S": {
+  "kind": "brand",
+  "names": [
+   "Jubilant FoodWorks Limited"
+  ],
+  "source": "Jubilant FoodWorks holds the master franchise for Domino's Pizza in India (Wikipedia: Jubilant FoodWorks)",
+  "url": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
+ },
+ "DOMINOS": {
+  "kind": "brand",
+  "names": [
+   "Jubilant FoodWorks Limited"
+  ],
+  "source": "Jubilant FoodWorks holds the master franchise for Domino's Pizza in India (Wikipedia: Jubilant FoodWorks)",
+  "url": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
+ },
+ "BURGER KING": {
+  "kind": "brand",
+  "names": [
+   "Restaurant Brands Asia Limited"
+  ],
+  "source": "Restaurant Brands Asia is the master franchisee for Burger King in India (Wikipedia: Restaurant Brands Asia)",
+  "url": "https://en.wikipedia.org/wiki/Burger_King_India"
+ },
+ "BURGER KING INDIA": {
+  "kind": "renamed",
+  "names": [
+   "Restaurant Brands Asia Limited"
+  ],
+  "source": "Burger King India Limited became Restaurant Brands Asia Limited in 2022; it is the master franchisee for Burger King in India (Wikipedia: Restaurant Brands Asia)",
+  "url": "https://en.wikipedia.org/wiki/Burger_King_India"
+ },
+ "CAFE COFFEE DAY": {
+  "kind": "brand",
+  "names": [
+   "Coffee Day Global Limited"
+  ],
+  "source": "Coffee Day Global is the parent of the Café Coffee Day chain (Wikipedia: Café Coffee Day)",
+  "url": "https://en.wikipedia.org/wiki/Caf%C3%A9_Coffee_Day"
+ },
+ "CCD": {
+  "kind": "brand",
+  "names": [
+   "Coffee Day Global Limited"
+  ],
+  "source": "Coffee Day Global is the parent of the Café Coffee Day chain (Wikipedia: Café Coffee Day)",
+  "url": "https://en.wikipedia.org/wiki/Caf%C3%A9_Coffee_Day"
+ },
+ "RELIANCE FRESH": {
+  "kind": "brand",
+  "names": [
+   "Reliance Retail Limited"
+  ],
+  "source": "Reliance Fresh is a division of Reliance Retail (Wikipedia: Reliance Retail, major divisions)",
+  "url": "https://en.wikipedia.org/wiki/Reliance_Retail"
  }
 }

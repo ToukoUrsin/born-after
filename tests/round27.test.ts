@@ -71,6 +71,15 @@ test("a CIN from before the company went public; a brand with its registered wor
   expect((await run("XpressBees Logistics Solutions Private Limited\nPune\n\nThis is to certify that Mr. A worked with us from 1 June 2016 to 31 May 2019.")).match?.name).toBe("BUSYBEES LOGISTICS SOLUTIONS PRIVATE LIMITED");
 });
 
+test("hand-checked brands beat tiny namesakes; markup in a name; an LLP fuzzy match before 2009", async () => {
+  expect((await run("Domino's Pizza\nNew Delhi\n\nThis is to certify that Mr. A worked with us from 1 June 2015 to 31 May 2017.")).match?.name).toBe("JUBILANT FOODWORKS LIMITED");
+  expect((await run("Café Coffee Day\nBengaluru\n\nThis is to certify that Mr. A worked with us from 1 June 2015 to 31 May 2017.")).match?.name).toBe("COFFEE DAY GLOBAL LIMITED");
+  expect((await run("Reliance Fresh Limited\nMumbai\n\nThis is to certify that Mr. A worked with us from 1 June 2009 to 31 May 2012.")).match?.name).toBe("RELIANCE RETAIL LIMITED");
+  expect((await run("Pantaloons Fashion & Retail Limited\nMumbai\n\nThis is to certify that Mr. A worked with us from 1 June 2012 to 31 May 2015.")).verdict).toBe("clear");
+  expect(codes(await run("Kapoor & Associates LLP\nDelhi\n\nThis is to certify that Mr. A worked with us from 1 June 2004 to 31 May 2007."))).toContain("red:llp_early");
+  expect((await run("Grofers\nGurgaon\n\nThis is to certify that Mr. A worked with us from 1 June 2016 to 31 May 2017.")).flags.some((f) => f.code === "just_born")).toBe(false);
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

@@ -128,7 +128,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       // A script or style block is code, not letter text. Blanks keep the length, so highlights still line up.
       const blank = (m: string) => " ".repeat(m.length);
       const l = raw.text
-        ? { ...raw, text: raw.text.replace(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, blank).replace(/<\/?[a-z][^<>]{0,200}>/gi, blank).replace(/&nbsp;/g, blank).replace(/&amp;/g, "&    ") }
+        ? { ...raw, text: raw.text.replace(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, blank).replace(/<\/?[a-z][^<>]{0,200}>/gi, "").replace(/&nbsp;/g, blank).replace(/&amp;/g, "&    ") }
         : raw;
       let ex = mergeFields(extract(l.text ?? ""), l.fields);
       if ((!ex.employer || !ex.start) && l.text && llmEnabled()) ex = mergeLlm(ex, await llmExtract(l.text));
@@ -257,6 +257,9 @@ const INDIC = /[\u0900-\u0DFF]/;
 const needsAlias = (r: CheckResult, written: string) =>
   !r.flags.some((f) => f.code === "outside_register") && (
   r.matchedBy === null || r.matchedBy === "brand" ||
+  // A hand-checked brand or rename beats a same-name register row ("Reliance Fresh Limited": a ₹1 lakh namesake).
+  (!!r.match && !!curated(written) && (!curated(written)!.until || !r.extracted.start || r.extracted.start.latest < curated(written)!.until!) &&
+    !curated(written)!.names.some((n) => nsq(n) === nsq(r.match!.name))) ||
   // IKYA HUMAN CAPITAL SOLUTIONS PRIVATE LIMITED was Quess Corp's name until 2015; a new company took it in 2021.
   (r.matchedBy === "exact" && conflict(r) && !!r.match?.reg) ||
   // A register row without a registration date is an old-name shell, not an employer the date can be checked against.
@@ -321,6 +324,7 @@ export async function api(req: Request, url: URL): Promise<Response> {
           .slice(0, MAX_LETTERS).map((l, i) => (l && typeof l === "object" && (l.id === undefined || l.id === null || l.id === "") ? { ...l, id: String(i + 1) } : l))
       : null;
     if (!letters) return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
+    if (Array.isArray(body.letters) && body.letters.length > MAX_LETTERS) return json({ error: `At most ${MAX_LETTERS} letters per request; this one has ${body.letters.length}. Send them in batches.` }, 400);
     // A letter is a page or two. A 300 KB paste is a whole file or mailbox: say so instead of trying to read it.
     const long = letters.findIndex((l) => typeof l?.text === "string" && l.text.length > MAX_TEXT);
     if (long >= 0) return json({ error: `Letter ${long + 1} is ${letters[long]!.text!.length.toLocaleString("en-IN")} characters, longer than any letter (${MAX_TEXT.toLocaleString("en-IN")} at most): paste one letter at a time.` }, 400);
@@ -337,7 +341,10 @@ export async function api(req: Request, url: URL): Promise<Response> {
     const qs = (url.searchParams.get("q") ?? "").slice(0, 120);
     if (!normName(qs)) return json([]);
     const r = resolveName(qs);
-    const list = r.match ? [r.match, ...r.sameName.filter((h) => h.rid !== r.match!.rid)] : r.candidates;
+    // A hand-checked brand or rename ("Blinkit" → BLINK COMMERCE) comes first.
+    const cur = curated(qs);
+    const curHits = cur ? cur.names.map((n) => resolveName(n).match).filter((h): h is NonNullable<typeof h> => !!h && h.status === "Active") : [];
+    const list = [...curHits, ...(r.match ? [r.match, ...r.sameName.filter((h) => h.rid !== r.match!.rid)] : r.candidates)];
     const more = list.length < 8 ? fts(normName(qs).split(" "), 8, true) : [];
     const seen = new Set<string>();
     const out = [...list, ...more].filter((h) => !seen.has(h.id) && seen.add(h.id)).slice(0, 8);

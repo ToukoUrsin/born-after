@@ -580,7 +580,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
   // An LLP could not exist in India before the LLP Act 2008 came into force on 31 March 2009.
   const llpForm = ex.cinKind === "LLPIN" || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
-  if (llpForm && !match && start && start.latest < LLP_ACT) {
+  if (llpForm && start && start.latest < LLP_ACT && (!match || !match.reg || match.reg > start.latest)) {
     const before = !ex.end || ex.end.latest < LLP_ACT;
     flags.push({
       level: before ? "red" : "amber",
@@ -777,7 +777,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
     // 6b. Just born: under five years old at the start date, with under ₹1 crore paid up. Fake-letter rackets register
     // small new companies (₹1 lakh, the usual minimum) to issue letters; real startups look the same, so it is amber.
-    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && !ex.alias?.curated && (match.paid != null ? match.paid < 1e7 : match.kind === 1 && -daysBetween(start.latest, match.reg) < 366) && !(/FTC\d{6}$/.test(match.id) && match.tokens[0] && bigFirstIds().has(match.tokens[0]) && bigFirstIds().get(match.tokens[0]) !== match.id)) {
+    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && !(ex.alias && (ex.alias.curated || normName(ex.alias.asWritten).split(" ")[0] !== match.tokens[0])) && (match.paid != null ? match.paid < 1e7 : match.kind === 1 && -daysBetween(start.latest, match.reg) < 366) && !(/FTC\d{6}$/.test(match.id) && match.tokens[0] && bigFirstIds().has(match.tokens[0]) && bigFirstIds().get(match.tokens[0]) !== match.id)) {
       // (A subsidiary of a foreign company whose brand runs a large Indian company, e.g. AMAZON DEVELOPMENT CENTRE, is not
       // the racket pattern even when its own paid-up capital is small.)
       const age = -daysBetween(start.latest, match.reg);

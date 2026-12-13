@@ -18,6 +18,12 @@ export const setRulesOnly = (on: boolean) => {
 };
 
 export async function checkLetters(letters: LetterInput[], rulesOnly = getRulesOnly()): Promise<CheckResult[]> {
+  // The server takes at most 200 letters per request: a bigger drop goes in batches.
+  if (letters.length > 200) {
+    const out: CheckResult[] = [];
+    for (let i = 0; i < letters.length; i += 200) out.push(...(await checkLetters(letters.slice(i, i + 200), rulesOnly)));
+    return out;
+  }
   const res = await fetch("/api/check", {
     method: "POST",
     headers: { "content-type": "application/json" },
