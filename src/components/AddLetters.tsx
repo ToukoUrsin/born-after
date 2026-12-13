@@ -12,11 +12,23 @@ import { cn } from "@/lib/utils";
 let counter = 0;
 const nextId = () => `U${Date.now().toString(36)}${counter++}`;
 
+/** Whether the server has a language model configured (/api/health reports model: null when it runs rules only). */
+let modelState: boolean | null = null;
+function useModelOn(): boolean {
+  const [on, setOn] = useState(modelState ?? false);
+  useEffect(() => {
+    if (modelState !== null) return;
+    fetch("/api/health").then((r) => r.json()).then((h: { model?: unknown }) => { modelState = !!h.model; setOn(modelState); }).catch(() => {});
+  }, []);
+  return on;
+}
+
 export function AddLetters({ onSubmit }: { onSubmit: (letters: (LetterInput & { name?: string })[]) => Promise<void> }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [rulesOnly, setRules] = useState(getRulesOnly);
+  const modelOn = useModelOn();
 
   const skipped = useRef<string[]>([]);
   const run = async (fn: () => Promise<(LetterInput & { name?: string })[]>) => {
@@ -72,23 +84,26 @@ export function AddLetters({ onSubmit }: { onSubmit: (letters: (LetterInput & { 
           {error || status}
         </p>
       )}
-      <label className="text-muted-foreground flex items-start gap-2 text-xs">
-        <input
-          type="checkbox"
-          checked={rulesOnly}
-          onChange={(e) => {
-            setRules(e.target.checked);
-            setRulesOnly(e.target.checked);
-          }}
-          className="accent-foreground mt-0.5 size-3.5"
-        />
-        <span>Rules only: send nothing to OpenAI. Letters the rules cannot read are left for a hand check.</span>
-      </label>
+      {modelOn && (
+        <label className="text-muted-foreground flex items-start gap-2 text-xs">
+          <input
+            type="checkbox"
+            checked={rulesOnly}
+            onChange={(e) => {
+              setRules(e.target.checked);
+              setRulesOnly(e.target.checked);
+            }}
+            className="accent-foreground mt-0.5 size-3.5"
+          />
+          <span>Rules only: send nothing to OpenAI. Letters the rules cannot read are left for a hand check.</span>
+        </label>
+      )}
     </Tabs>
   );
 }
 
 function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (f: File[]) => void }) {
+  const modelOn = useModelOn();
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   return (
@@ -110,7 +125,7 @@ function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (f: File[]) => vo
     >
       {busy ? <Loader2 className="text-muted-foreground size-5 animate-spin" /> : <FileUp className="text-muted-foreground size-5" />}
       <p className="text-sm">Drop experience letters here</p>
-      <p className="text-muted-foreground text-xs">PDF, photo or scan, Word .docx or .txt. Files are read in your browser; their text is sent to be checked and is not kept. If the rules cannot read a letter, its text also goes to OpenAI's API, unless you tick Rules only. Check with the candidate's consent, as for any background check.</p>
+      <p className="text-muted-foreground text-xs">PDF, photo or scan, Word .docx or .txt. Files are read in your browser; their text is sent to be checked and is not kept. {modelOn ? "If the rules cannot read a letter, its text also goes to OpenAI's API, unless you tick Rules only." : "It is checked by rules on this server and sent to no AI service."} Check with the candidate's consent, as for any background check.</p>
       <Button variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
         Choose files
       </Button>

@@ -23,6 +23,9 @@ function clean(name: string): string {
     const latin = name.match(/([A-Za-z][A-Za-z0-9 .,&'()\-]*)\s*$/);
     if (latin && latin[1].trim().length >= 3) name = latin[1];
   }
+  // "Big Bazaar, Pantaloon Retail (India) Limited": a brand, then the legal name; keep the legal name.
+  const parts = name.split(/,\s+/);
+  if (parts.length === 2 && hasSuffix(parts[1]!.replace(/[.\s]+$/, "")) && !hasSuffix(parts[0]!)) name = parts[1]!;
   return name
     // "Employer: Quess Corp Limited" on a form-style letter: the label is not part of the name.
     .replace(/^\s*(?:name\s+of\s+(?:the\s+)?(?:employer|company|organi[sz]ation)|(?:employer|company|organi[sz]ation)(?:'?s)?(?:\s+name)?|(?:work|employment|job)\s+history|(?:previous|last|current)\s+employer|experience)\s*[:\-–]\s*/i, "")
@@ -94,6 +97,13 @@ function employerCandidates(text: string): Cand[] {
     if (n && hasSuffix(n.name)) push(text.slice(at, at + n.len), at, 2);
   }
 
+  // "served State Bank of India as Clerk", "joined Infosys Limited in 2012": the employer right after the verb.
+  for (const m of text.matchAll(/\b(?:served|joined)\s+(?!as\b|us\b|our\b|with\b|in\b|at\b|the\s+(?:company|organi[sz]ation|firm)\b)(?=[A-Z])/g)) {
+    const at = m.index! + m[0].length;
+    const n = nameAt(text.slice(at, at + 120));
+    if (n) push(text.slice(at, at + n.len), at, 2);
+  }
+
   // "worked with Wipro …, and then with Cionix Technologies …": a later job in the same text.
   for (const m of text.matchAll(new RegExp(String.raw`\b(?:then|later|thereafter|subsequently|afterwards)\s+(?:(?:with|at|in)|joined)\s+${MS}`, "gi"))) {
     const at = m.index! + m[0].length;
@@ -127,6 +137,8 @@ function employerCandidates(text: string): Cand[] {
   let pos = 0, seen = 0;
   for (const line of text.split("\n")) {
     const t = line.trim();
+    // "Experience Letter" above the letterhead is a heading, not the first letterhead line.
+    if (t && seen === 0 && HEADINGS.test(t) && t.split(/\s+/).length <= 4 && !hasSuffix(t)) { pos += line.length + 1; continue; }
     if (t && seen < 4) {
       seen++;
       const upper = t === t.toUpperCase() && /[A-Z]{3}/.test(t);

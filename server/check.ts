@@ -234,6 +234,13 @@ export function mergeFields(ex: Extracted, f: LetterInput["fields"]): Extracted 
   return out;
 }
 
+const PLAIN = new Set(["PRIVATE", "PVT", "LIMITED", "LTD", "LLP", "INDIA", "THE", "AND", "OF", "COMPANY", "CO", "SERVICES", "SOLUTIONS", "TECHNOLOGIES", "TECHNOLOGY", "GLOBAL", "INDUSTRIES", "ENTERPRISES", "P"]);
+/** The letter's name and a register row share a distinctive word (IDEA in "Idea Cellular" and VODAFONE IDEA). */
+function sharesWord(name: string, h: Hit): boolean {
+  const mine = normName(name).split(" ").filter((t) => t.length >= 3 && !PLAIN.has(t));
+  return mine.some((t) => h.tokens.includes(t));
+}
+
 /** Run every register check on extracted letter fields. Deterministic, no I/O beyond the read-only register. */
 export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const t0 = performance.now();
@@ -270,14 +277,32 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     candidates = r.candidates;
   }
   let cinCompany: Hit | null = null;
+  let cinRenamed: { asWritten: string; row: Hit } | null = null;
   if (cinHit) {
     if (!ex.employer || sameEntityName(ex.employer, cinHit) || (match && match.rid === cinHit.rid)) {
       match = { ...cinHit, score: match?.rid === cinHit.rid ? match.score : ex.employer ? 1 : undefined };
       matchedBy = "cin";
       candidates = [];
+    } else if (ex.employer && !(match && matchedBy === "exact") && sharesWord(ex.employer, cinHit)) {
+      // "Idea Cellular Limited" with CIN L32100GJ1996PLC030976: the name is not on today's register, and the CIN's
+      // company (VODAFONE IDEA LIMITED) shares a distinctive word. A renamed company keeps its CIN, so this is the
+      // same company under a former name: the CIN's row is the employer.
+      cinRenamed = { asWritten: ex.employer, row: cinHit };
+      match = { ...cinHit, score: 1 };
+      matchedBy = "cin";
+      sameName = [];
+      candidates = [];
     } else {
       cinCompany = cinHit;
     }
+  }
+  if (cinRenamed) {
+    flags.push({
+      level: "amber",
+      code: "alias",
+      text: `The CIN on the letter is ${cinRenamed.row.name}'s (registered ${fmtDate(cinRenamed.row.reg) || "date not recorded"}). "${cinRenamed.asWritten}" is not on today's register; a renamed company keeps its CIN, so it is probably ${cinRenamed.row.name}'s former name. Its name history is on the MCA site (View Company Master Data).`,
+      source: `${regRow(cinRenamed.row)} ${SOURCE_LINE}`,
+    });
   }
 
   if (!ex.employer && !cinHit) {
@@ -665,7 +690,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
     // 6b. Just born: under five years old at the start date, with under ₹1 crore paid up. Fake-letter rackets register
     // small new companies (₹1 lakh, the usual minimum) to issue letters; real startups look the same, so it is amber.
-    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && !ex.alias?.curated && match.paid != null && match.paid < 1e7) {
+    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && !ex.alias?.curated && match.paid != null && match.paid < 1e7 && !(/FTC\d{6}$/.test(match.id) && match.tokens[0] && bigFirstIds().has(match.tokens[0]) && bigFirstIds().get(match.tokens[0]) !== match.id)) {
+      // (A subsidiary of a foreign company whose brand runs a large Indian company, e.g. AMAZON DEVELOPMENT CENTRE, is not
+      // the racket pattern even when its own paid-up capital is small.)
       const age = -daysBetween(start.latest, match.reg);
       if (age >= -GRACE_DAYS && age < JUST_BORN_DAYS) {
         const months = Math.max(0, Math.floor(age / 30.44));

@@ -10,7 +10,8 @@ const cell = (v: unknown) => {
 export function toCsv(rows: { r: CheckResult; name?: string }[]): string {
   const head = ["Employer on letter", "Verdict", "Registered entity", "CIN / LLPIN", "Registered", "Status today", "Job start", "Job end", "Flags", "Sources"];
   const lines = rows.map(({ r, name }) => {
-    const flags = r.flags.filter((f) => f.level !== "green");
+    // Every flag and note except the routine "no CIN" note: a green "not a company: verify with its HR" matters to the BGV team too.
+    const flags = r.flags.filter((f) => f.code !== "no_cin");
     return [
       r.extracted.alias?.asWritten ?? r.extracted.employer ?? name ?? "",
       SHORT_VERDICT[r.verdict],
