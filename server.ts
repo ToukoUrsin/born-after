@@ -177,7 +177,16 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
         }
       }
       const res0 = softenTranslit(ex, takenOver(await olderBusiness(checkExtracted(String(l.id), ex))));
-      const res = alsoCheckOthers(ex, res0);
+      let res = alsoCheckOthers(ex, res0);
+      // "Wipro Limted": the legal form misspelt. The name is matched with it corrected, and the slip itself is amber.
+      const slipFixed = ex.employer?.replace(/\b(Limted|Limitd|Limied|Limitted|Lmited|Limite|Pvt\.? Ltdd|Privte|Privat|Pivate|Prvate)\b/gi, (w) => (/^(pvt\.? ltdd)$/i.test(w) ? "Pvt Ltd" : /^l/i.test(w) ? "Limited" : "Private"));
+      if (!res.match && ex.employer && slipFixed && slipFixed !== ex.employer) {
+        const fixed = checkExtracted(String(l.id), { ...ex, employer: slipFixed });
+        if (fixed.match) {
+          const flags = [{ level: "amber" as const, code: "near_name" as const, text: `The letter misspells its own legal form ("${ex.employer}"); with it spelt right, ${fixed.match.name} is on the register. A real letterhead spells its own name right: ask for the CIN and check it is this company.`, source: "Letter text; MCA register row" }, ...fixed.flags];
+          res = { ...fixed, flags, verdict: verdictOf(flags) };
+        }
+      }
       // A one-letter-off copy of a big company's name is the lookalike trick, not a former name: keep that flag.
       const lookalike = res.flags.some((f) => f.code === "near_name") && !res.match;
       if (!ex.employer || !needsAlias(res, ex.employer)) return formerCompany(res);
@@ -266,7 +275,7 @@ const needsAlias = (r: CheckResult, written: string) =>
   !r.flags.some((f) => f.code === "outside_register") && (
   r.matchedBy === null || r.matchedBy === "brand" ||
   // A hand-checked brand or rename beats a same-name register row ("Reliance Fresh Limited": a ₹1 lakh namesake).
-  (!!r.match && !!curated(written) && (!curated(written)!.until || !r.extracted.start || r.extracted.start.latest < curated(written)!.until!) &&
+  (!!r.match && !!curated(written) && curated(written)!.kind !== "merged" && (!curated(written)!.until || !r.extracted.start || r.extracted.start.latest < curated(written)!.until!) &&
     !curated(written)!.names.some((n) => nsq(n) === nsq(r.match!.name))) ||
   // IKYA HUMAN CAPITAL SOLUTIONS PRIVATE LIMITED was Quess Corp's name until 2015; a new company took it in 2021.
   (r.matchedBy === "exact" && conflict(r) && !!r.match?.reg) ||
@@ -289,6 +298,8 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
     // ZENTRIX INFOTECH LLP): that is a different entity of the same name, not where the employer went.
     .filter((h) => !(h.nsq === nsq(ex.employer!) && LEGAL_FORM.test(ex.employer!) && (h.kind === 1) !== /\bLLP\b/i.test(ex.employer!)));
   const cur = curated(ex.employer!);
+  // A merged company still on the register under its old name (ICICI LIMITED, 1955) is matched as itself.
+  if (cur?.kind === "merged" && res.match && !conflict(res)) return res;
   // A hand-checked operator the register export does not list (Rivigo Services): its reds against a namesake become amber.
   if (!found.length) {
     if (!cur || !res.flags.some((f) => f.level === "red")) return res;

@@ -737,5 +737,966 @@
   ],
   "source": "the Rivigo logistics business was run by Rivigo Services Private Limited (Mahindra Logistics notice)",
   "url": "https://mahindralogistics.com/?p=9336"
+ },
+ "MAHINDRA BRITISH TELECOM": {
+  "kind": "renamed",
+  "names": [
+   "Tech Mahindra Limited"
+  ],
+  "source": "formerly Mahindra British Telecom (1986-2006); MBT was renamed Tech Mahindra in 2006 (Wikipedia: Tech Mahindra)",
+  "url": "https://en.wikipedia.org/wiki/Tech_Mahindra"
+ },
+ "SATYAM COMPUTER SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Tech Mahindra Limited"
+  ],
+  "source": "Satyam Computer Services was rebranded Mahindra Satyam in June 2009 and merged into Tech Mahindra in June 2013 (Wikipedia: Satyam Computer Services)",
+  "url": "https://en.wikipedia.org/wiki/Satyam_Computer_Services"
+ },
+ "MAHINDRA SATYAM": {
+  "kind": "merged",
+  "names": [
+   "Tech Mahindra Limited"
+  ],
+  "source": "Satyam Computer Services was rebranded Mahindra Satyam in June 2009 and merged into Tech Mahindra in June 2013 (Wikipedia: Satyam Computer Services)",
+  "url": "https://en.wikipedia.org/wiki/Satyam_Computer_Services"
+ },
+ "MASCOT SYSTEMS": {
+  "kind": "renamed",
+  "names": [
+   "Capgemini Technology Services India Limited"
+  ],
+  "source": "IGATE was originally incorporated as Mascot Systems Private Limited in 1993, later Mascot Systems Limited; Capgemini acquired IGATE in 2015 and IGATE has operated only under the Capgemini brand since 2016 (Wikipedia: IGATE); register CIN U85110PN1993PLC145950 dates from 1993",
+  "url": "https://en.wikipedia.org/wiki/IGATE"
+ },
+ "PATNI COMPUTER SYSTEMS": {
+  "kind": "merged",
+  "names": [
+   "Capgemini Technology Services India Limited"
+  ],
+  "source": "IGATE acquired Patni Computer Systems in 2011 and traded as IGATE Patni until May 2012; Capgemini acquired IGATE in 2015 and dropped the IGATE brand in 2016 (Wikipedia: IGATE)",
+  "url": "https://en.wikipedia.org/wiki/IGATE"
+ },
+ "IGATE PATNI": {
+  "kind": "merged",
+  "names": [
+   "Capgemini Technology Services India Limited"
+  ],
+  "source": "IGATE acquired Patni Computer Systems in 2011 and traded as IGATE Patni until May 2012; Capgemini acquired IGATE in 2015 and dropped the IGATE brand in 2016 (Wikipedia: IGATE)",
+  "url": "https://en.wikipedia.org/wiki/IGATE"
+ },
+ "IGATE COMPUTER SYSTEMS": {
+  "kind": "merged",
+  "names": [
+   "Capgemini Technology Services India Limited"
+  ],
+  "source": "IGATE Computer Systems Limited is described as the entity merged with IGATE Global Solutions Limited (IGATE Corporation Form 10-K for 2014, SEC); IGATE Global Solutions is now Capgemini Technology Services India Limited",
+  "url": "https://www.sec.gov/Archives/edgar/data/1024732/000119312515038673/d836970d10k.htm"
+ },
+ "KPIT CUMMINS INFOSYSTEMS": {
+  "kind": "renamed",
+  "names": [
+   "Birlasoft Limited"
+  ],
+  "source": "the company incorporated in 1990 became KPIT Cummins Infosystems Limited after the 2002 Cummins Infotech merger, later KPIT Technologies Limited, and was renamed Birlasoft Limited on 8 February 2019 after Birlasoft (India) merged into it; the engineering business went to KPIT Engineering, now a separate KPIT Technologies Limited (IIFL company summary)",
+  "url": "https://www.indiainfoline.com/company/birlasoft-ltd/summary"
+ },
+ "KPIT CUMMINS": {
+  "kind": "renamed",
+  "names": [
+   "Birlasoft Limited"
+  ],
+  "source": "the company incorporated in 1990 became KPIT Cummins Infosystems Limited after the 2002 Cummins Infotech merger, later KPIT Technologies Limited, and was renamed Birlasoft Limited on 8 February 2019 after Birlasoft (India) merged into it; the engineering business went to KPIT Engineering, now a separate KPIT Technologies Limited (IIFL company summary)",
+  "url": "https://www.indiainfoline.com/company/birlasoft-ltd/summary"
+ },
+ "BIRLASOFT INDIA": {
+  "kind": "merged",
+  "names": [
+   "Birlasoft Limited"
+  ],
+  "source": "Birlasoft (India) Limited was amalgamated into KPIT Technologies Limited under the 2018 composite scheme, and that company was renamed Birlasoft Limited on 8 February 2019 (IIFL company summary)",
+  "url": "https://www.indiainfoline.com/company/birlasoft-ltd/summary"
+ },
+ "NIIT TECHNOLOGIES": {
+  "kind": "renamed",
+  "names": [
+   "Coforge Limited"
+  ],
+  "source": "Coforge Limited, formerly NIIT Technologies Limited, incorporated in 1992; re-branded Coforge in 2020 (Wikipedia: Coforge)",
+  "url": "https://en.wikipedia.org/wiki/Coforge"
+ },
+ "I-FLEX SOLUTIONS": {
+  "kind": "renamed",
+  "names": [
+   "Oracle Financial Services Software Limited"
+  ],
+  "source": "formerly i-flex Solutions; Oracle changed the company name on 4 April 2008 (Wikipedia: Oracle Financial Services Software)",
+  "url": "https://en.wikipedia.org/wiki/Oracle_Financial_Services_Software"
+ },
+ "I FLEX SOLUTIONS": {
+  "kind": "renamed",
+  "names": [
+   "Oracle Financial Services Software Limited"
+  ],
+  "source": "formerly i-flex Solutions; Oracle changed the company name on 4 April 2008 (Wikipedia: Oracle Financial Services Software)",
+  "url": "https://en.wikipedia.org/wiki/Oracle_Financial_Services_Software"
+ },
+ "IFLEX SOLUTIONS": {
+  "kind": "renamed",
+  "names": [
+   "Oracle Financial Services Software Limited"
+  ],
+  "source": "formerly i-flex Solutions; Oracle changed the company name on 4 April 2008 (Wikipedia: Oracle Financial Services Software)",
+  "url": "https://en.wikipedia.org/wiki/Oracle_Financial_Services_Software"
+ },
+ "INFOTECH ENTERPRISES": {
+  "kind": "renamed",
+  "names": [
+   "Cyient Limited"
+  ],
+  "source": "Cyient, formerly Infotech Enterprises Limited (founded 1991 in Hyderabad), adopted the Cyient name in 2014 (Wikipedia: Cyient)",
+  "url": "https://en.wikipedia.org/wiki/Cyient"
+ },
+ "SASKEN COMMUNICATION TECHNOLOGIES": {
+  "kind": "renamed",
+  "names": [
+   "Sasken Technologies Limited"
+  ],
+  "source": "started as Silicon Automation Systems in 1989, renamed Sasken Communication Technologies Limited, and renamed Sasken Technologies Limited in February 2017 (Wikipedia: Sasken Technologies)",
+  "url": "https://en.wikipedia.org/wiki/Sasken_Technologies"
+ },
+ "SILICON AUTOMATION SYSTEMS": {
+  "kind": "renamed",
+  "names": [
+   "Sasken Technologies Limited"
+  ],
+  "source": "started as Silicon Automation Systems in 1989, renamed Sasken Communication Technologies Limited, and renamed Sasken Technologies Limited in February 2017 (Wikipedia: Sasken Technologies)",
+  "url": "https://en.wikipedia.org/wiki/Sasken_Technologies"
+ },
+ "MPHASIS BFL": {
+  "kind": "renamed",
+  "names": [
+   "Mphasis Limited"
+  ],
+  "source": "formed from the merger of MphasiS Corporation and BFL Software Limited; the company took the name MphasiS BFL Limited in 2000 and became MphasiS Limited with effect from 24 November 2006 (IIFL company summary)",
+  "url": "https://www.indiainfoline.com/company/mphasis-ltd/summary"
+ },
+ "BFL SOFTWARE": {
+  "kind": "renamed",
+  "names": [
+   "Mphasis Limited"
+  ],
+  "source": "formed from the merger of MphasiS Corporation and BFL Software Limited; the company took the name MphasiS BFL Limited in 2000 and became MphasiS Limited with effect from 24 November 2006 (IIFL company summary)",
+  "url": "https://www.indiainfoline.com/company/mphasis-ltd/summary"
+ },
+ "TATA INFOTECH": {
+  "kind": "merged",
+  "names": [
+   "Tata Consultancy Services Limited"
+  ],
+  "source": "Tata Infotech merged with TCS in a stock swap deal in 2005 (Wikipedia: Tata Consultancy Services)",
+  "url": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services"
+ },
+ "CITIGROUP GLOBAL SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Tata Consultancy Services Limited"
+  ],
+  "source": "TCS acquired the BPO company Citigroup Global Services in December 2008 (Wikipedia: Tata Consultancy Services); renamed TCS e-Serve Limited, which the register lists as amalgamated",
+  "url": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services"
+ },
+ "GE CAPITAL INTERNATIONAL SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Genpact India Private Limited"
+  ],
+  "source": "founded as GE Capital International Services (GECIS) in Gurgaon in 1997; it changed its name to Genpact in January 2005 (Wikipedia: Genpact)",
+  "url": "https://en.wikipedia.org/wiki/Genpact"
+ },
+ "GECIS": {
+  "kind": "merged",
+  "names": [
+   "Genpact India Private Limited"
+  ],
+  "source": "founded as GE Capital International Services (GECIS) in Gurgaon in 1997; it changed its name to Genpact in January 2005 (Wikipedia: Genpact)",
+  "url": "https://en.wikipedia.org/wiki/Genpact"
+ },
+ "SPECTRAMIND ESERVICES": {
+  "kind": "merged",
+  "names": [
+   "Wipro Limited"
+  ],
+  "source": "Wipro BPO Solutions Limited (formerly Spectramind e Services Private Limited, incorporated in New Delhi on 3 March 2000, renamed 13 April 2005) was amalgamated with Wipro Limited under a 2005 scheme (Wipro filing with the SEC)",
+  "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095013405013000/f10414exv99w3.htm"
+ },
+ "SPECTRAMIND E SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Wipro Limited"
+  ],
+  "source": "Wipro BPO Solutions Limited (formerly Spectramind e Services Private Limited, incorporated in New Delhi on 3 March 2000, renamed 13 April 2005) was amalgamated with Wipro Limited under a 2005 scheme (Wipro filing with the SEC)",
+  "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095013405013000/f10414exv99w3.htm"
+ },
+ "SPECTRAMIND E-SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Wipro Limited"
+  ],
+  "source": "Wipro BPO Solutions Limited (formerly Spectramind e Services Private Limited, incorporated in New Delhi on 3 March 2000, renamed 13 April 2005) was amalgamated with Wipro Limited under a 2005 scheme (Wipro filing with the SEC)",
+  "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095013405013000/f10414exv99w3.htm"
+ },
+ "WIPRO BPO SOLUTIONS": {
+  "kind": "merged",
+  "names": [
+   "Wipro Limited"
+  ],
+  "source": "Wipro BPO Solutions Limited (formerly Spectramind e Services Private Limited, incorporated in New Delhi on 3 March 2000, renamed 13 April 2005) was amalgamated with Wipro Limited under a 2005 scheme (Wipro filing with the SEC)",
+  "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095013405013000/f10414exv99w3.htm"
+ },
+ "TRANSWORKS INFORMATION SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Concentrix Services India Private Limited"
+  ],
+  "source": "Aditya Birla Group bought Minacs through its subsidiary TransWorks in 2006; the two merged in 2007 as Aditya Birla Minacs, were sold in 2014 and bought by Synnex in August 2016, when Minacs merged into Concentrix (Wikipedia: Minacs); register CIN U99999KA1995PTC052040, previously Minacs Limited, is now Concentrix Services India",
+  "url": "https://en.wikipedia.org/wiki/Minacs"
+ },
+ "ADITYA BIRLA MINACS WORLDWIDE": {
+  "kind": "merged",
+  "names": [
+   "Concentrix Services India Private Limited"
+  ],
+  "source": "Aditya Birla Group bought Minacs through its subsidiary TransWorks in 2006; the two merged in 2007 as Aditya Birla Minacs, were sold in 2014 and bought by Synnex in August 2016, when Minacs merged into Concentrix (Wikipedia: Minacs); register CIN U99999KA1995PTC052040, previously Minacs Limited, is now Concentrix Services India",
+  "url": "https://en.wikipedia.org/wiki/Minacs"
+ },
+ "ADITYA BIRLA MINACS": {
+  "kind": "merged",
+  "names": [
+   "Concentrix Services India Private Limited"
+  ],
+  "source": "Aditya Birla Group bought Minacs through its subsidiary TransWorks in 2006; the two merged in 2007 as Aditya Birla Minacs, were sold in 2014 and bought by Synnex in August 2016, when Minacs merged into Concentrix (Wikipedia: Minacs); register CIN U99999KA1995PTC052040, previously Minacs Limited, is now Concentrix Services India",
+  "url": "https://en.wikipedia.org/wiki/Minacs"
+ },
+ "MINACS": {
+  "kind": "merged",
+  "names": [
+   "Concentrix Services India Private Limited"
+  ],
+  "source": "Aditya Birla Group bought Minacs through its subsidiary TransWorks in 2006; the two merged in 2007 as Aditya Birla Minacs, were sold in 2014 and bought by Synnex in August 2016, when Minacs merged into Concentrix (Wikipedia: Minacs); register CIN U99999KA1995PTC052040, previously Minacs Limited, is now Concentrix Services India",
+  "url": "https://en.wikipedia.org/wiki/Minacs"
+ },
+ "HINDUJA TMT": {
+  "kind": "merged",
+  "names": [
+   "Hinduja Global Solutions Limited"
+  ],
+  "source": "Hinduja TMT demerged its ITES-BPO business into HTMT Global Solutions Ltd in 2007 (indiantelevision.com, 24 April 2007); HTMT Global Solutions is now Hinduja Global Solutions",
+  "url": "https://indiantelevision.com/technology/hinduja-tmt-restarts-trading-closes-at-rs-599/"
+ },
+ "GEOMETRIC": {
+  "kind": "merged",
+  "names": [
+   "HCL Technologies Limited"
+  ],
+  "source": "under the scheme effective 2 March 2017 the entire business of Geometric was transferred to HCL Technologies and Geometric merged into 3D PLM (CIMdata)",
+  "url": "https://www.cimdata.com/en/industry-summary-articles/item/7765-geometric-merges-into-3d-plm-software-solutions"
+ },
+ "STERIA INDIA": {
+  "kind": "renamed",
+  "names": [
+   "Sopra Steria India Limited"
+  ],
+  "source": "the LEI record of Sopra Steria India Limited lists Steria (India) Limited as its previous legal name (Bloomberg LEI)",
+  "url": "https://lei.bloomberg.com/leis/view/3358006JK7UX7IUSWR76"
+ },
+ "ICICI INFOTECH": {
+  "kind": "renamed",
+  "names": [
+   "3i Infotech Limited"
+  ],
+  "source": "established in 1993 as ICICI Infotech Ltd., a wholly owned ICICI subsidiary until 2002, now 3i Infotech (Wikipedia: 3i Infotech)",
+  "url": "https://en.wikipedia.org/wiki/3i_Infotech"
+ },
+ "ING VYSYA BANK": {
+  "kind": "merged",
+  "names": [
+   "Kotak Mahindra Bank Limited"
+  ],
+  "source": "ING Vysya Bank (est. 1930 as Vysya Bank) merged with Kotak Mahindra Bank in an all-stock amalgamation approved by RBI on 1 April 2015 (Wikipedia: ING Vysya Bank)",
+  "url": "https://en.wikipedia.org/wiki/ING_Vysya_Bank"
+ },
+ "KOTAK MAHINDRA FINANCE": {
+  "kind": "renamed",
+  "names": [
+   "Kotak Mahindra Bank Limited"
+  ],
+  "source": "Kotak Mahindra Finance got a banking licence in February 2003 and was renamed Kotak Mahindra Bank (Wikipedia: Kotak Mahindra Bank)",
+  "url": "https://en.wikipedia.org/wiki/Kotak_Mahindra_Bank"
+ },
+ "CENTURION BANK OF PUNJAB": {
+  "kind": "merged",
+  "names": [
+   "HDFC Bank Limited"
+  ],
+  "source": "Centurion Bank and Bank of Punjab merged in 2005 as Centurion Bank of Punjab, which acquired Lord Krishna Bank in 2007 and was acquired by HDFC Bank on 23 May 2008 (Wikipedia: Centurion Bank of Punjab)",
+  "url": "https://en.wikipedia.org/wiki/Centurion_Bank_of_Punjab"
+ },
+ "CENTURION BANK": {
+  "kind": "merged",
+  "names": [
+   "HDFC Bank Limited"
+  ],
+  "source": "Centurion Bank and Bank of Punjab merged in 2005 as Centurion Bank of Punjab, which acquired Lord Krishna Bank in 2007 and was acquired by HDFC Bank on 23 May 2008 (Wikipedia: Centurion Bank of Punjab)",
+  "url": "https://en.wikipedia.org/wiki/Centurion_Bank_of_Punjab"
+ },
+ "BANK OF PUNJAB": {
+  "kind": "merged",
+  "names": [
+   "HDFC Bank Limited"
+  ],
+  "source": "Centurion Bank and Bank of Punjab merged in 2005 as Centurion Bank of Punjab, which acquired Lord Krishna Bank in 2007 and was acquired by HDFC Bank on 23 May 2008 (Wikipedia: Centurion Bank of Punjab)",
+  "url": "https://en.wikipedia.org/wiki/Centurion_Bank_of_Punjab"
+ },
+ "LORD KRISHNA BANK": {
+  "kind": "merged",
+  "names": [
+   "HDFC Bank Limited"
+  ],
+  "source": "Centurion Bank and Bank of Punjab merged in 2005 as Centurion Bank of Punjab, which acquired Lord Krishna Bank in 2007 and was acquired by HDFC Bank on 23 May 2008 (Wikipedia: Centurion Bank of Punjab)",
+  "url": "https://en.wikipedia.org/wiki/Centurion_Bank_of_Punjab"
+ },
+ "TIMES BANK": {
+  "kind": "merged",
+  "names": [
+   "HDFC Bank Limited"
+  ],
+  "source": "Times Bank was merged with HDFC Bank in 2000 (Wikipedia: Times Bank)",
+  "url": "https://en.wikipedia.org/wiki/Times_Bank"
+ },
+ "HOUSING DEVELOPMENT FINANCE CORPORATION": {
+  "kind": "merged",
+  "names": [
+   "HDFC Bank Limited"
+  ],
+  "source": "the merger of HDFC Ltd with HDFC Bank was completed on 1 July 2023 (Wikipedia: HDFC Bank)",
+  "url": "https://en.wikipedia.org/wiki/HDFC_Bank"
+ },
+ "BANK OF RAJASTHAN": {
+  "kind": "merged",
+  "names": [
+   "ICICI Bank Limited"
+  ],
+  "source": "The Bank of Rajasthan merged with ICICI Bank in 2010 (Wikipedia: Bank of Rajasthan)",
+  "url": "https://en.wikipedia.org/wiki/Bank_of_Rajasthan"
+ },
+ "BANK OF MADURA": {
+  "kind": "merged",
+  "names": [
+   "ICICI Bank Limited"
+  ],
+  "source": "ICICI Bank acquired the Bank of Madura in an all-stock deal in 2001 (Wikipedia: ICICI Bank)",
+  "url": "https://en.wikipedia.org/wiki/ICICI_Bank"
+ },
+ "ICICI": {
+  "kind": "merged",
+  "names": [
+   "ICICI Bank Limited"
+  ],
+  "source": "the parent ICICI Ltd. merged into its subsidiary ICICI Bank in a reverse merger in 2002 (Wikipedia: ICICI Bank)",
+  "url": "https://en.wikipedia.org/wiki/ICICI_Bank"
+ },
+ "SANGLI BANK": {
+  "kind": "merged",
+  "names": [
+   "ICICI Bank Limited"
+  ],
+  "source": "the amalgamation of Sangli Bank with ICICI Bank took effect on 19 April 2007 and its branches became ICICI Bank branches (Oneindia)",
+  "url": "https://www.oneindia.com/2007/04/19/sangli-bank-merged-with-icici-bank-1177130033.html"
+ },
+ "DEVELOPMENT CREDIT BANK": {
+  "kind": "renamed",
+  "names": [
+   "DCB Bank Limited"
+  ],
+  "source": "Development Credit Bank (from 1995) was renamed DCB Bank Ltd. with RBI approval in 2013-14 (Wikipedia: DCB Bank)",
+  "url": "https://en.wikipedia.org/wiki/DCB_Bank"
+ },
+ "CATHOLIC SYRIAN BANK": {
+  "kind": "renamed",
+  "names": [
+   "CSB Bank Limited"
+  ],
+  "source": "CSB Bank, formerly Catholic Syrian Bank Limited (Wikipedia: CSB Bank)",
+  "url": "https://en.wikipedia.org/wiki/CSB_Bank"
+ },
+ "IDFC BANK": {
+  "kind": "renamed",
+  "names": [
+   "IDFC First Bank Limited"
+  ],
+  "source": "IDFC Bank changed its name to IDFC First Bank when the Capital First merger completed in December 2018 (Wikipedia: IDFC First Bank)",
+  "url": "https://en.wikipedia.org/wiki/IDFC_First_Bank"
+ },
+ "CAPITAL FIRST": {
+  "kind": "merged",
+  "names": [
+   "IDFC First Bank Limited"
+  ],
+  "source": "Capital First merged with IDFC Bank in December 2018, which was renamed IDFC First Bank (Wikipedia: IDFC First Bank)",
+  "url": "https://en.wikipedia.org/wiki/IDFC_First_Bank"
+ },
+ "IDFC": {
+  "kind": "merged",
+  "names": [
+   "IDFC First Bank Limited"
+  ],
+  "source": "IDFC Limited merged into IDFC First Bank on 1 October 2024 (Wikipedia: IDFC First Bank)",
+  "url": "https://en.wikipedia.org/wiki/IDFC_First_Bank"
+ },
+ "AU FINANCIERS INDIA": {
+  "kind": "renamed",
+  "names": [
+   "AU Small Finance Bank Limited"
+  ],
+  "source": "founded in 1996 as AU Financiers (India) Ltd, now AU Small Finance Bank (Wikipedia: AU Small Finance Bank)",
+  "url": "https://en.wikipedia.org/wiki/AU_Small_Finance_Bank"
+ },
+ "FINCARE SMALL FINANCE BANK": {
+  "kind": "merged",
+  "names": [
+   "AU Small Finance Bank Limited"
+  ],
+  "source": "RBI sanctioned the amalgamation of Fincare Small Finance Bank with AU Small Finance Bank effective 1 April 2024 (RBI press release, 4 March 2024)",
+  "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57445"
+ },
+ "BAJAJ AUTO FINANCE": {
+  "kind": "renamed",
+  "names": [
+   "Bajaj Finance Limited"
+  ],
+  "source": "incorporated as Bajaj Auto Finance Limited on 25 March 1987; registered name changed to Bajaj Finance Limited in 2010 (Wikipedia: Bajaj Finance)",
+  "url": "https://en.wikipedia.org/wiki/Bajaj_Finance"
+ },
+ "CHOLAMANDALAM DBS FINANCE": {
+  "kind": "renamed",
+  "names": [
+   "Cholamandalam Investment and Finance Company Limited"
+  ],
+  "source": "after DBS Bank took a 37.5% stake in 2005 the company was renamed Cholamandalam DBS Finance; DBS sold its stake back in 2010 (Wikipedia: Cholamandalam Investment and Finance Company)",
+  "url": "https://en.wikipedia.org/wiki/Cholamandalam_Investment_and_Finance_Company"
+ },
+ "MAGMA FINCORP": {
+  "kind": "renamed",
+  "names": [
+   "Poonawalla Fincorp Limited"
+  ],
+  "source": "Magma Fincorp Limited was renamed Poonawalla Fincorp Limited in July 2021 after Rising Sun Holdings took control (Free Press Journal)",
+  "url": "https://www.freepressjournal.in/business/magma-fincorp-renamed-poonawalla-fincorp-post-majority-stake-acquisition-by-adar-poonawallas-rising-sun-holdings"
+ },
+ "DEWAN HOUSING FINANCE CORPORATION": {
+  "kind": "renamed",
+  "names": [
+   "Piramal Finance Limited"
+  ],
+  "source": "Piramal acquired DHFL in September 2021 and PCHFL was reverse-merged into DHFL, which was renamed Piramal Capital & Housing Finance Limited in November 2021 and Piramal Finance Limited in 2025 (Wikipedia: Piramal Finance)",
+  "url": "https://en.wikipedia.org/wiki/Dewan_Housing_Finance_Corporation"
+ },
+ "DHFL": {
+  "kind": "renamed",
+  "names": [
+   "Piramal Finance Limited"
+  ],
+  "source": "Piramal acquired DHFL in September 2021 and PCHFL was reverse-merged into DHFL, which was renamed Piramal Capital & Housing Finance Limited in November 2021 and Piramal Finance Limited in 2025 (Wikipedia: Piramal Finance)",
+  "url": "https://en.wikipedia.org/wiki/Dewan_Housing_Finance_Corporation"
+ },
+ "PIRAMAL CAPITAL & HOUSING FINANCE": {
+  "kind": "renamed",
+  "names": [
+   "Piramal Finance Limited"
+  ],
+  "source": "Piramal acquired DHFL in September 2021 and PCHFL was reverse-merged into DHFL, which was renamed Piramal Capital & Housing Finance Limited in November 2021 and Piramal Finance Limited in 2025 (Wikipedia: Piramal Finance)",
+  "url": "https://en.wikipedia.org/wiki/Dewan_Housing_Finance_Corporation"
+ },
+ "PIRAMAL CAPITAL AND HOUSING FINANCE": {
+  "kind": "renamed",
+  "names": [
+   "Piramal Finance Limited"
+  ],
+  "source": "Piramal acquired DHFL in September 2021 and PCHFL was reverse-merged into DHFL, which was renamed Piramal Capital & Housing Finance Limited in November 2021 and Piramal Finance Limited in 2025 (Wikipedia: Piramal Finance)",
+  "url": "https://en.wikipedia.org/wiki/Dewan_Housing_Finance_Corporation"
+ },
+ "SHRIRAM CITY UNION FINANCE": {
+  "kind": "merged",
+  "names": [
+   "Shriram Finance Limited"
+  ],
+  "source": "Shriram Finance was formed in 2022 by merging Shriram City Union Finance and Shriram Capital into Shriram Transport Finance (Wikipedia: Shriram Group)",
+  "url": "https://en.wikipedia.org/wiki/Shriram_Finance"
+ },
+ "SKS MICROFINANCE": {
+  "kind": "merged",
+  "names": [
+   "IndusInd Bank Ltd."
+  ],
+  "source": "SKS Microfinance was renamed Bharat Financial Inclusion Ltd. in 2016, which merged with IndusInd Bank (Wikipedia: Bharat Financial Inclusion)",
+  "url": "https://en.wikipedia.org/wiki/Bharat_Financial_Inclusion"
+ },
+ "GRUH FINANCE": {
+  "kind": "merged",
+  "names": [
+   "Bandhan Bank Limited"
+  ],
+  "source": "in 2019 Bandhan Bank merged GRUH Finance into its operations (Wikipedia: Bandhan Bank)",
+  "url": "https://en.wikipedia.org/wiki/Bandhan_Bank"
+ },
+ "FULLERTON INDIA CREDIT COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "SMFG India Credit Company Limited"
+  ],
+  "source": "effective 11 May 2023 Fullerton India Credit Company Limited is SMFG India Credit Company Limited (PR Newswire)",
+  "url": "https://www.prnewswire.com/in/news-releases/smfg-india-credit-co-ltd-formerly-fullerton-india-credit-co-ltd-reports-inr-8-945-mn-profit-before-tax-pbt-in-fy23--clocks-10x-growth-in-fy23-over-fy22--301839733.html"
+ },
+ "FULLERTON INDIA": {
+  "kind": "renamed",
+  "names": [
+   "SMFG India Credit Company Limited"
+  ],
+  "source": "effective 11 May 2023 Fullerton India Credit Company Limited is SMFG India Credit Company Limited (PR Newswire)",
+  "url": "https://www.prnewswire.com/in/news-releases/smfg-india-credit-co-ltd-formerly-fullerton-india-credit-co-ltd-reports-inr-8-945-mn-profit-before-tax-pbt-in-fy23--clocks-10x-growth-in-fy23-over-fy22--301839733.html"
+ },
+ "FULLERTON INDIA HOME FINANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "SMFG India Home Finance Company Limited"
+  ],
+  "source": "effective 15 May 2023 Fullerton India Home Finance Company Limited is SMFG India Home Finance Company Limited (PR Newswire)",
+  "url": "https://www.prnewswire.com/in/news-releases/smfg-india-credit-co-ltd-formerly-fullerton-india-credit-co-ltd-reports-inr-8-945-mn-profit-before-tax-pbt-in-fy23--clocks-10x-growth-in-fy23-over-fy22--301839733.html"
+ },
+ "L&T FINANCE HOLDINGS": {
+  "kind": "renamed",
+  "names": [
+   "L&T Finance Limited"
+  ],
+  "source": "L&T Finance Holdings Limited (L&TFH) became L&T Finance Limited (LTF); stock name and symbol changed from 23 April 2024 (Zerodha bulletin)",
+  "url": "https://zerodha.com/marketintel/bulletin/376306/change-in-stock-name-and-symbol-for-lt-finance-holdings-limited"
+ },
+ "ADITYA BIRLA FINANCE": {
+  "kind": "merged",
+  "names": [
+   "Aditya Birla Capital Limited"
+  ],
+  "source": "Aditya Birla Finance Ltd was amalgamated into its parent Aditya Birla Capital, effective 1 April 2025 (Aditya Birla Group press release)",
+  "url": "https://www.adityabirla.com/media/press-releases/aditya-birla-capital-limited-completes-amalgamation-of-aditya-birla-finance-limited-creates-a-unified-larger-operating-nbfc/"
+ },
+ "EQUITAS HOLDINGS": {
+  "kind": "merged",
+  "names": [
+   "Equitas Small Finance Bank Limited"
+  ],
+  "source": "the boards approved the amalgamation of Equitas Holdings into Equitas Small Finance Bank in March 2022 (Business Today); the register lists Equitas Holdings as amalgamated",
+  "url": "https://www.businesstoday.in/amp/latest/corporate/story/equitas-sfb-equitas-holdings-boards-approve-scheme-of-amalgamation-326751-2022-03-21"
+ },
+ "UJJIVAN FINANCIAL SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Ujjivan Small Finance Bank Limited"
+  ],
+  "source": "Ujjivan Financial Services was amalgamated into Ujjivan Small Finance Bank in a reverse merger in 2024 (Wikipedia: Ujjivan Small Finance Bank)",
+  "url": "https://en.wikipedia.org/wiki/Ujjivan_Small_Finance_Bank"
+ },
+ "CAPITAL LOCAL AREA BANK": {
+  "kind": "renamed",
+  "names": [
+   "Capital Small Finance Bank Limited"
+  ],
+  "source": "Capital Small Finance Bank, formerly Capital Local Area Bank, operating under the new name from 24 April 2016 (Wikipedia: Capital Small Finance Bank)",
+  "url": "https://en.wikipedia.org/wiki/Capital_Small_Finance_Bank"
+ },
+ "UNITED WESTERN BANK": {
+  "kind": "merged",
+  "names": [
+   "IDBI Bank Limited"
+  ],
+  "source": "IDBI acquired United Western Bank in a 2006 rescue merger (Wikipedia: United Western Bank)",
+  "url": "https://en.wikipedia.org/wiki/United_Western_Bank"
+ },
+ "MAX NEW YORK LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Axis Max Life Insurance Limited"
+  ],
+  "source": "formerly Max New York Life Insurance Company Limited (renamed Max Life in 2012) and Max Life Insurance Company Limited, rebranded Axis Max Life Insurance on 13 December 2024 (Wikipedia: Axis Max Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Axis_Max_Life_Insurance"
+ },
+ "MAX NEW YORK LIFE INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Axis Max Life Insurance Limited"
+  ],
+  "source": "formerly Max New York Life Insurance Company Limited (renamed Max Life in 2012) and Max Life Insurance Company Limited, rebranded Axis Max Life Insurance on 13 December 2024 (Wikipedia: Axis Max Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Axis_Max_Life_Insurance"
+ },
+ "MAX NEW YORK LIFE": {
+  "kind": "renamed",
+  "names": [
+   "Axis Max Life Insurance Limited"
+  ],
+  "source": "formerly Max New York Life Insurance Company Limited (renamed Max Life in 2012) and Max Life Insurance Company Limited, rebranded Axis Max Life Insurance on 13 December 2024 (Wikipedia: Axis Max Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Axis_Max_Life_Insurance"
+ },
+ "MAX LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Axis Max Life Insurance Limited"
+  ],
+  "source": "formerly Max New York Life Insurance Company Limited (renamed Max Life in 2012) and Max Life Insurance Company Limited, rebranded Axis Max Life Insurance on 13 December 2024 (Wikipedia: Axis Max Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Axis_Max_Life_Insurance"
+ },
+ "MAX LIFE INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Axis Max Life Insurance Limited"
+  ],
+  "source": "formerly Max New York Life Insurance Company Limited (renamed Max Life in 2012) and Max Life Insurance Company Limited, rebranded Axis Max Life Insurance on 13 December 2024 (Wikipedia: Axis Max Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Axis_Max_Life_Insurance"
+ },
+ "ING VYSYA LIFE INSURANCE COMPANY": {
+  "kind": "merged",
+  "names": [
+   "HDFC Life Insurance Company Limited"
+  ],
+  "source": "ING Vysya Life Insurance Company was renamed Exide Life Insurance Company Limited in May 2014 and merged with HDFC Life in 2022 (Wikipedia: Exide Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Exide_Life_Insurance"
+ },
+ "ING VYSYA LIFE INSURANCE": {
+  "kind": "merged",
+  "names": [
+   "HDFC Life Insurance Company Limited"
+  ],
+  "source": "ING Vysya Life Insurance Company was renamed Exide Life Insurance Company Limited in May 2014 and merged with HDFC Life in 2022 (Wikipedia: Exide Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Exide_Life_Insurance"
+ },
+ "EXIDE LIFE INSURANCE COMPANY": {
+  "kind": "merged",
+  "names": [
+   "HDFC Life Insurance Company Limited"
+  ],
+  "source": "ING Vysya Life Insurance Company was renamed Exide Life Insurance Company Limited in May 2014 and merged with HDFC Life in 2022 (Wikipedia: Exide Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Exide_Life_Insurance"
+ },
+ "EXIDE LIFE INSURANCE": {
+  "kind": "merged",
+  "names": [
+   "HDFC Life Insurance Company Limited"
+  ],
+  "source": "ING Vysya Life Insurance Company was renamed Exide Life Insurance Company Limited in May 2014 and merged with HDFC Life in 2022 (Wikipedia: Exide Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Exide_Life_Insurance"
+ },
+ "BHARTI AXA GENERAL INSURANCE COMPANY": {
+  "kind": "merged",
+  "names": [
+   "ICICI Lombard General Insurance Company Limited"
+  ],
+  "source": "ICICI Lombard acquired Bharti AXA General Insurance through a share swap in August 2020 and merged the businesses (Wikipedia: ICICI Lombard)",
+  "url": "https://en.wikipedia.org/wiki/ICICI_Lombard"
+ },
+ "BHARTI AXA GENERAL INSURANCE": {
+  "kind": "merged",
+  "names": [
+   "ICICI Lombard General Insurance Company Limited"
+  ],
+  "source": "ICICI Lombard acquired Bharti AXA General Insurance through a share swap in August 2020 and merged the businesses (Wikipedia: ICICI Lombard)",
+  "url": "https://en.wikipedia.org/wiki/ICICI_Lombard"
+ },
+ "ROYAL SUNDARAM ALLIANCE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Royal Sundaram General Insurance Co. Limited"
+  ],
+  "source": "formerly known as Royal Sundaram Alliance Insurance Company Limited (Wikipedia: Royal Sundaram General Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Royal_Sundaram_General_Insurance"
+ },
+ "IDBI FEDERAL LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Ageas Federal Life InsuranceCompany Limited"
+  ],
+  "source": "started in 2008 as IDBI Federal Life Insurance and renamed Ageas Federal Life Insurance in 2020 (Wikipedia: Ageas Federal Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Ageas_Federal_Life_Insurance"
+ },
+ "IDBI FEDERAL LIFE INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Ageas Federal Life InsuranceCompany Limited"
+  ],
+  "source": "started in 2008 as IDBI Federal Life Insurance and renamed Ageas Federal Life Insurance in 2020 (Wikipedia: Ageas Federal Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Ageas_Federal_Life_Insurance"
+ },
+ "AEGON RELIGARE LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Bandhan Life Insurance Limited"
+  ],
+  "source": "Aegon Religare Life Insurance became Aegon Life Insurance in 2015 and was rebranded Bandhan Life on 19 April 2024 (Wikipedia: Bandhan Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Bandhan_Life_Insurance"
+ },
+ "AEGON LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Bandhan Life Insurance Limited"
+  ],
+  "source": "Aegon Religare Life Insurance became Aegon Life Insurance in 2015 and was rebranded Bandhan Life on 19 April 2024 (Wikipedia: Bandhan Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Bandhan_Life_Insurance"
+ },
+ "CANARA HSBC ORIENTAL BANK OF COMMERCE LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Canara HSBC Life Insurance Company Limited"
+  ],
+  "source": "Canara HSBC OBC Life Insurance was renamed Canara HSBC Life Insurance on 15 June 2022 after PNB exited (Wikipedia: Canara HSBC Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Canara_HSBC_Life_Insurance"
+ },
+ "CANARA HSBC OBC LIFE INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Canara HSBC Life Insurance Company Limited"
+  ],
+  "source": "Canara HSBC OBC Life Insurance was renamed Canara HSBC Life Insurance on 15 June 2022 after PNB exited (Wikipedia: Canara HSBC Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Canara_HSBC_Life_Insurance"
+ },
+ "MAX BUPA HEALTH INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Niva Bupa Health Insurance Company Limited"
+  ],
+  "source": "founded as Max Bupa Health Insurance in 2008; formerly Max Bupa Health Insurance Company Limited (Wikipedia: Niva Bupa)",
+  "url": "https://en.wikipedia.org/wiki/Niva_Bupa"
+ },
+ "MAX BUPA HEALTH INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Niva Bupa Health Insurance Company Limited"
+  ],
+  "source": "founded as Max Bupa Health Insurance in 2008; formerly Max Bupa Health Insurance Company Limited (Wikipedia: Niva Bupa)",
+  "url": "https://en.wikipedia.org/wiki/Niva_Bupa"
+ },
+ "MAX BUPA": {
+  "kind": "renamed",
+  "names": [
+   "Niva Bupa Health Insurance Company Limited"
+  ],
+  "source": "founded as Max Bupa Health Insurance in 2008; formerly Max Bupa Health Insurance Company Limited (Wikipedia: Niva Bupa)",
+  "url": "https://en.wikipedia.org/wiki/Niva_Bupa"
+ },
+ "APOLLO MUNICH HEALTH INSURANCE COMPANY": {
+  "kind": "merged",
+  "names": [
+   "HDFC ERGO General Insurance Company Limited"
+  ],
+  "source": "HDFC ERGO Health Insurance (earlier Apollo Munich Health Insurance) merged with HDFC ERGO General Insurance in 2020 (Wikipedia: HDFC ERGO General Insurance Company)",
+  "url": "https://en.wikipedia.org/wiki/HDFC_ERGO_General_Insurance_Company"
+ },
+ "APOLLO MUNICH HEALTH INSURANCE": {
+  "kind": "merged",
+  "names": [
+   "HDFC ERGO General Insurance Company Limited"
+  ],
+  "source": "HDFC ERGO Health Insurance (earlier Apollo Munich Health Insurance) merged with HDFC ERGO General Insurance in 2020 (Wikipedia: HDFC ERGO General Insurance Company)",
+  "url": "https://en.wikipedia.org/wiki/HDFC_ERGO_General_Insurance_Company"
+ },
+ "HDFC ERGO HEALTH INSURANCE": {
+  "kind": "merged",
+  "names": [
+   "HDFC ERGO General Insurance Company Limited"
+  ],
+  "source": "HDFC ERGO Health Insurance (earlier Apollo Munich Health Insurance) merged with HDFC ERGO General Insurance in 2020 (Wikipedia: HDFC ERGO General Insurance Company)",
+  "url": "https://en.wikipedia.org/wiki/HDFC_ERGO_General_Insurance_Company"
+ },
+ "RELIGARE HEALTH INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Care Health Insurance Limited"
+  ],
+  "source": "the name of Religare Health Insurance Company Ltd was changed to Care Health Insurance Ltd with effect from 19 August 2020 (Medical Dialogues)",
+  "url": "https://medicaldialogues.in/news/industry/pharma/religare-renames-health-insurance-subsidiary-as-care-health-insurance-68823"
+ },
+ "RELIGARE HEALTH INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Care Health Insurance Limited"
+  ],
+  "source": "the name of Religare Health Insurance Company Ltd was changed to Care Health Insurance Ltd with effect from 19 August 2020 (Medical Dialogues)",
+  "url": "https://medicaldialogues.in/news/industry/pharma/religare-renames-health-insurance-subsidiary-as-care-health-insurance-68823"
+ },
+ "FUTURE GENERALI INDIA LIFE INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Generali Central Life Insurance Company Limited"
+  ],
+  "source": "Generali Central Life Insurance, formerly Future Generali India Life Insurance Company Limited (Wikipedia: Generali Central Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Generali_Central_Life_Insurance"
+ },
+ "FUTURE GENERALI INDIA LIFE INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Generali Central Life Insurance Company Limited"
+  ],
+  "source": "Generali Central Life Insurance, formerly Future Generali India Life Insurance Company Limited (Wikipedia: Generali Central Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Generali_Central_Life_Insurance"
+ },
+ "KOTAK MAHINDRA OLD MUTUAL LIFE INSURANCE": {
+  "kind": "renamed",
+  "names": [
+   "Kotak Mahindra Life Insurance Company Limited"
+  ],
+  "source": "Kotak Life Insurance, formerly Kotak Mahindra Old Mutual Life Insurance Limited; Kotak bought out Old Mutual in 2017 (Wikipedia: Kotak Life Insurance)",
+  "url": "https://en.wikipedia.org/wiki/Kotak_Life_Insurance"
+ },
+ "KOTAK MAHINDRA GENERAL INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Zurich Kotak General Insurance Company (India) Limited"
+  ],
+  "source": "the legal name changed from Kotak Mahindra General Insurance Company to Zurich Kotak General Insurance Company (India) after Zurich took a majority stake in June 2024 (afaqs!, 3 September 2024)",
+  "url": "https://www.afaqs.com/news/brands/kotak-general-insurance-rebrands-after-zurich-insurances-major-stake-acquisition"
+ },
+ "MAGMA HDI GENERAL INSURANCE COMPANY": {
+  "kind": "renamed",
+  "names": [
+   "Magma General Insurance Limited"
+  ],
+  "source": "Magma General Insurance Limited (erstwhile Magma HDI General Insurance Company Limited) (Magma General Insurance website)",
+  "url": "https://www.magmainsurance.com/overview/"
+ },
+ "SPICE COMMUNICATIONS": {
+  "kind": "merged",
+  "names": [
+   "Vodafone Idea Limited"
+  ],
+  "source": "in June 2008 Idea Cellular agreed to buy 40.8% of Spice Communications and merge Spice with itself through a share swap (Oneindia); Idea Cellular is now Vodafone Idea Limited",
+  "url": "https://www.oneindia.com/2008/06/25/idea-to-buy-408-stake-in-spice-comm-to-merge-spice-with-itself-1214409723.html"
+ },
+ "TELENOR INDIA COMMUNICATIONS": {
+  "kind": "merged",
+  "names": [
+   "Bharti Airtel Limited"
+  ],
+  "source": "Telenor (India) Communications Private Limited (formerly Telewings Communications Services; brand Uninor until 2015) merged into Bharti Airtel, approved by DoT on 14 May 2018 (Wikipedia: Telenor India)",
+  "url": "https://en.wikipedia.org/wiki/Telenor_India"
+ },
+ "TELEWINGS COMMUNICATIONS SERVICES": {
+  "kind": "merged",
+  "names": [
+   "Bharti Airtel Limited"
+  ],
+  "source": "Telenor (India) Communications Private Limited (formerly Telewings Communications Services; brand Uninor until 2015) merged into Bharti Airtel, approved by DoT on 14 May 2018 (Wikipedia: Telenor India)",
+  "url": "https://en.wikipedia.org/wiki/Telenor_India"
+ },
+ "UNINOR": {
+  "kind": "merged",
+  "names": [
+   "Bharti Airtel Limited"
+  ],
+  "source": "Telenor (India) Communications Private Limited (formerly Telewings Communications Services; brand Uninor until 2015) merged into Bharti Airtel, approved by DoT on 14 May 2018 (Wikipedia: Telenor India)",
+  "url": "https://en.wikipedia.org/wiki/Telenor_India"
+ },
+ "RELIANCE INFOCOMM": {
+  "kind": "renamed",
+  "names": [
+   "Reliance Communications Limited"
+  ],
+  "source": "founded on 15 July 2004 as Reliance Infocomm Limited; became Reliance Communications Limited in 2006 (Wikipedia: Reliance Communications); register status of the successor is Under CIRP",
+  "url": "https://en.wikipedia.org/wiki/Reliance_Communications"
+ },
+ "SISTEMA SHYAM TELESERVICES": {
+  "kind": "merged",
+  "names": [
+   "Reliance Communications Limited"
+  ],
+  "source": "Reliance Communications acquired Sistema Shyam TeleServices (MTS India) in an all-stock merger completed on 31 October 2017 (Wikipedia: Reliance Communications); register status of the successor is Under CIRP",
+  "url": "https://en.wikipedia.org/wiki/Reliance_Communications"
+ },
+ "MTS INDIA": {
+  "kind": "merged",
+  "names": [
+   "Reliance Communications Limited"
+  ],
+  "source": "Reliance Communications acquired Sistema Shyam TeleServices (MTS India) in an all-stock merger completed on 31 October 2017 (Wikipedia: Reliance Communications); register status of the successor is Under CIRP",
+  "url": "https://en.wikipedia.org/wiki/Reliance_Communications"
+ },
+ "BHARTI INFRATEL": {
+  "kind": "merged",
+  "names": [
+   "Indus Towers Limited"
+  ],
+  "source": "Bharti Infratel merged with Indus Towers on 19 November 2020 (Wikipedia: Indus Towers); the register row is CIN L64201HR2006PLC073821 (Active)",
+  "url": "https://en.wikipedia.org/wiki/Indus_Towers"
+ },
+ "ADITYA BIRLA RETAIL": {
+  "kind": "renamed",
+  "names": [
+   "More Retail Private Limited"
+  ],
+  "source": "More Retail was previously known as Aditya Birla Retail Limited (founded 14 July 1988); Aditya Birla Group bought Trinethra Super Retail in 2007 and rebranded it More (Wikipedia: More (store))",
+  "url": "https://en.wikipedia.org/wiki/More_(store)"
+ },
+ "TRINETHRA SUPER RETAIL": {
+  "kind": "renamed",
+  "names": [
+   "More Retail Private Limited"
+  ],
+  "source": "More Retail was previously known as Aditya Birla Retail Limited (founded 14 July 1988); Aditya Birla Group bought Trinethra Super Retail in 2007 and rebranded it More (Wikipedia: More (store))",
+  "url": "https://en.wikipedia.org/wiki/More_(store)"
+ },
+ "ADITYA BIRLA NUVO": {
+  "kind": "merged",
+  "names": [
+   "Grasim Industries Ltd"
+  ],
+  "source": "shareholders approved the scheme of amalgamation of Aditya Birla Nuvo (ABNL) with Grasim in April 2017 (Aditya Birla Group press release)",
+  "url": "https://www.adityabirla.com/media/press-releases/amalgamation-of-aditya-birla-nuvo-with-grasim/"
+ },
+ "BHARTI WALMART": {
+  "kind": "renamed",
+  "names": [
+   "Wal-Mart India Private Limited"
+  ],
+  "source": "after the October 2013 split with Bharti Enterprises, Walmart renamed its Indian company Wal-Mart India Private Ltd; \"we have not set up a new company\" (Talk Business & Politics, 20 January 2014)",
+  "url": "https://talkbusiness.net/2014/01/wal-mart-india-files-registration-for-new-name/"
+ },
+ "BHARTI WAL-MART": {
+  "kind": "renamed",
+  "names": [
+   "Wal-Mart India Private Limited"
+  ],
+  "source": "after the October 2013 split with Bharti Enterprises, Walmart renamed its Indian company Wal-Mart India Private Ltd; \"we have not set up a new company\" (Talk Business & Politics, 20 January 2014)",
+  "url": "https://talkbusiness.net/2014/01/wal-mart-india-files-registration-for-new-name/"
+ },
+ "BHARTI WAL MART": {
+  "kind": "renamed",
+  "names": [
+   "Wal-Mart India Private Limited"
+  ],
+  "source": "after the October 2013 split with Bharti Enterprises, Walmart renamed its Indian company Wal-Mart India Private Ltd; \"we have not set up a new company\" (Talk Business & Politics, 20 January 2014)",
+  "url": "https://talkbusiness.net/2014/01/wal-mart-india-files-registration-for-new-name/"
+ },
+ "GATI": {
+  "kind": "merged",
+  "names": [
+   "Allcargo Logistics Limited",
+   "Allcargo Gati Limited"
+  ],
+  "source": "Gati, renamed Allcargo Gati in October 2023, merged into its parent Allcargo Logistics under an NCLT-approved scheme in November 2025 (HDFC Sky, 11 November 2025)",
+  "url": "https://hdfcsky.com/news/allcargo-gati-completes-merger-with-allcargo-logistics-following-nclt-approval"
+ },
+ "GROFERS": {
+  "kind": "brand",
+  "names": [
+   "Blink Commerce Private Limited"
+  ],
+  "source": "Blink Commerce Private Limited, also popularly known as Grofers (Tofler company page); Grofers rebranded as Blinkit on 13 December 2021",
+  "url": "https://www.tofler.in/blink-commerce-private-limited/company/U74140HR2015PTC055568"
  }
 }

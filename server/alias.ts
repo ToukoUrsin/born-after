@@ -18,7 +18,8 @@ export const aliasKey = (name: string) => name.trim().toUpperCase().replace(/\s+
 
 /** Hand-checked former and brand names with their public source (data-cache/renames.json). */
 /** until: the mapping holds only for jobs that started before this date (Tata Motors: the name passed to another company in October 2025). */
-export type Curated = { kind: "renamed" | "brand" | "successor"; names: string[]; source: string; url: string; until?: string };
+/** merged: the company joined another (Spectramind into Wipro); successor: the key is a newer company that took over the named one. */
+export type Curated = { kind: "renamed" | "brand" | "successor" | "merged"; names: string[]; source: string; url: string; until?: string };
 const RENAMES_FILE = process.env.RENAMES_FILE ?? "data-cache/renames.json";
 const renames: Record<string, Curated> = existsSync(RENAMES_FILE) ? JSON.parse(readFileSync(RENAMES_FILE, "utf8")) : {};
 const baseKey = (name: string) =>
@@ -31,7 +32,7 @@ export function curated(name: string): Curated | undefined {
   const words = k.split(" ");
   for (let n = words.length - 1; n >= 1; n--) {
     const c = renames[words.slice(0, n).join(" ")];
-    if (!c || c.kind === "successor") continue;
+    if (!c || c.kind === "successor" || c.kind === "merged") continue;
     const target = baseKey(c.names[0] ?? "").split(" ");
     return words.slice(n).every((w) => target.includes(w)) ? c : undefined;
   }

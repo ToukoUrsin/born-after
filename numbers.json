@@ -23,15 +23,15 @@
       "n": 145
     },
     "false_alarm": {
-      "value": 0.225,
+      "value": 0.222,
       "ci95": [
-        0.183,
-        0.27
+        0.18,
+        0.267
       ],
       "n": 378
     },
     "false_alarm_employees": 0.208,
-    "false_alarm_founders": 0.321
+    "false_alarm_founders": 0.304
   },
   "born_after_red_only": {
     "caught_fake": {

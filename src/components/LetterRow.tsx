@@ -76,7 +76,9 @@ export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: 
                 </span>
                 {born && r.match && r.extracted.start && (
                   <span className="text-red ml-2 font-medium">
-                    started {daysBetween(r.extracted.start.latest, r.match.reg)} days before {r.matchedBy === "brand" ? "any entity of this name" : "the company"} existed
+                    {r.matchedBy === "brand"
+                      ? `no entity of this name existed then (the first was registered in ${r.match.reg.slice(0, 4)})`
+                      : `started ${daysBetween(r.extracted.start.latest, r.match.reg)} days before the company existed`}
                   </span>
                 )}
               </div>

@@ -508,7 +508,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "green",
       code: "alias",
-      text: `The letter writes the employer in an Indian script ("${ex.latinFrom}"); it was spelled in English letters and found on the register as ${match.name}. Check the spelling matches if anything else looks off.`,
+      text: `The letter writes the employer in an Indian script ("${ex.latinFrom}"); it was spelled in English letters and found on the register as ${match.name.replace(/\.$/, "")}. Check the spelling matches if anything else looks off.`,
       source: `${regRow(match)} ${SOURCE_LINE}`,
     });
   } else if (ex.employer && !match && ex.latinFrom) {
@@ -610,7 +610,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       level: cur ? (cur.kind === "brand" && legal ? "amber" : "green") : legal ? "amber" : "green",
       code: "alias",
       text: cur
-        ? cur.kind === "renamed"
+        ? cur.kind === "merged"
+          ? `"${ex.alias.asWritten}": ${cur.source}. Its business is now part of ${match.name}, registered ${when}; the old company has left the register. Ask for the old company's CIN if anything else looks off.`
+          : cur.kind === "renamed"
           ? /^(renamed|the company|Zomato's|Infosys's|IBM)/i.test(cur.source) || /^renamed/i.test(cur.source)
             ? `"${ex.alias.asWritten}" was ${cur.source}. The register lists it as ${match.name}, registered ${when}.`
             : `"${ex.alias.asWritten}": ${cur.source}. The register lists it as ${match.name}, registered ${when}.`
@@ -738,6 +740,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
             text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. ${conversionNote(match, matchedBy, ex.alias?.asWritten ?? ex.employer, sameName)}`,
             source: regSource(match),
           });
+        } else if (matchedBy === "alias" && ex.alias?.curated?.kind === "merged") {
+          // The job began at the older company, which later merged into this one (ICICI into ICICI Bank): no conflict;
+          // the alias note says so.
         } else if (matchedBy === "alias" && ex.alias?.curated?.kind === "brand" && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
           // A brand can be older than the company that runs it now (Byju's coaching before THINK & LEARN): amber.
           flags.push({
