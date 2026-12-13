@@ -104,6 +104,12 @@ test("a Kannada shop letter; Blinkit Commerce; Zomato before its company is ambe
   expect((await run("Zomato\nGurgaon\n\nThis is to certify that Mr. A worked with us from 1 June 2008 to 31 May 2012.")).verdict).toBe("check");
 });
 
+test("a brand named beside its own company is not another employer; written month in quick check", async () => {
+  const b = await run("Bundl Technologies Private Limited (Swiggy)\nBengaluru\n\nThis is to certify that Mr. A worked with us at Swiggy from 1 June 2015 to 31 May 2018.");
+  expect(codes(b)).not.toContain("amber:other_employer");
+  expect((await run("", { employer: "Infosys Limited", start: "June 2012" })).extracted?.start?.iso).toStartWith("2012-06");
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

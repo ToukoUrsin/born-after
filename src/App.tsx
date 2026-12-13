@@ -170,6 +170,7 @@ export default function App() {
         )}
 
         <div className="mt-8">
+          {!mine.length && <p className="text-muted-foreground mb-2 text-xs">Made-up sample batch below; check your own letters to replace these counts.</p>}
           <Counters items={mine.length ? mine : (sample ?? [])} filter={filter} setFilter={setFilter} />
         </div>
 

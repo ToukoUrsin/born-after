@@ -14,8 +14,9 @@ let counter = 0;
 /** "15/06/2012", "15-06-2012", "15.06.2012" (day first, as written in India) or "2012-06-15" → ISO; null if not a real date. */
 function isoOf(s: string): string | null {
   const t = s.trim();
-  // A year alone or month/year is passed on as written; the server reads it as the latest date it can mean.
+  // A year alone, month/year or a written month ("June 2012", "1 June 2012") is passed on as written; the server reads it.
   if (/^(19|20)\d{2}$/.test(t) || /^(0?[1-9]|1[0-2])[\/.\-](19|20)\d{2}$/.test(t)) return t;
+  if (/^(\d{1,2}(st|nd|rd|th)?\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(\d{1,2}(st|nd|rd|th)?,?\s+)?(19|20)\d{2}$/i.test(t)) return t;
   const m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/) ?? null;
   const [y, mo, d] = m ? [+m[3]!, +m[2]!, +m[1]!] : (t.match(/^(\d{4})-(\d{2})-(\d{2})$/) ?? []).slice(1).map(Number);
   if (!y || !mo || !d || y < 1900 || y > 2100) return null;
@@ -239,7 +240,7 @@ function Quick({ busy, onCheck }: { busy: boolean; onCheck: (employer: string, s
       </label>
       <label className="flex flex-col gap-1.5 text-sm sm:w-44">
         Joining date
-        <Input inputMode="numeric" placeholder="dd/mm/yyyy, mm/yyyy or yyyy" value={date} onChange={(e) => setDate(e.target.value)} aria-invalid={!!date && !isoOf(date)} />
+        <Input inputMode="numeric" placeholder="15/06/2012, June 2012 or 2012" value={date} onChange={(e) => setDate(e.target.value)} aria-invalid={!!date && !isoOf(date)} />
       </label>
       <Button type="submit" disabled={busy || name.trim().length < 2 || !isoOf(date)}>
         {busy && <Loader2 className="animate-spin" />} Check

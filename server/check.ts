@@ -387,11 +387,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     }
   }
 
-  if (ex.others?.length) {
+  // "Bundl Technologies … (Swiggy)": a name that is the matched company's own (its brand) is not another employer.
+  const otherNames = (ex.others ?? []).filter((o) => !(match && match.tokens.includes(normName(o).split(" ")[0] ?? "")));
+  if (otherNames.length) {
     flags.push({
       level: "amber",
       code: "other_employer",
-      text: `The text also names ${ex.others.join(", ")}. Only ${ex.employer} was checked: paste the part about the other job as its own letter.`,
+      text: `The text also names ${otherNames.join(", ")}. Only ${ex.employer} was checked: paste the part about the other job as its own letter.`,
       source: "Letter text",
     });
   }
