@@ -288,21 +288,28 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
     // The model may hand back the letter's own name with another legal form ("Zentrix Infotech Private Limited" ->
     // ZENTRIX INFOTECH LLP): that is a different entity of the same name, not where the employer went.
     .filter((h) => !(h.nsq === nsq(ex.employer!) && LEGAL_FORM.test(ex.employer!) && (h.kind === 1) !== /\bLLP\b/i.test(ex.employer!)));
-  if (!found.length) return res;
+  const cur = curated(ex.employer!);
+  // A hand-checked operator the register export does not list (Rivigo Services): its reds against a namesake become amber.
+  if (!found.length) {
+    if (!cur || !res.flags.some((f) => f.level === "red")) return res;
+    const flags = res.flags.map((f) => (f.level === "red" && (f.code === "born_after" || f.code === "not_found") ? { ...f, level: "amber" as const } : f));
+    flags.unshift({ level: "amber", code: "alias", text: `"${ex.employer}" is run by ${cur.names.join(" or ")} (${cur.source}), which this register export does not list. A register row of the same name may be another business: ask for the CIN.`, source: cur.url });
+    return { ...res, flags, verdict: verdictOf(flags) };
+  }
   // A brand entity that existed at the start date beats suggested group companies that were all formed later.
   const fits = (h?: { reg?: string } | null) => !!h?.reg && !!ex.start && h.reg <= ex.start.latest;
   // The model lists the brand's main employer first ("HCL" -> HCL Technologies, not HCL Infosystems): take the first
   // suggestion that existed at the start date, else the register's best fit.
   const best = found.find((h) => fits(h)) ?? rankBrand(found, ex.start?.latest)[0];
-  if (res.matchedBy === "brand" && !conflict(res) && fits(res.match) && !fits(best)) return res;
+  if (!cur && res.matchedBy === "brand" && !conflict(res) && fits(res.match) && !fits(best)) return res;
   // A conflicting match is only replaced by an entity that existed earlier; otherwise the confirmed legal entity wins
   // over a company that merely shares the brand word.
-  if (conflict(res) && res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
-  const cur = curated(ex.employer!);
+  // (A hand-checked brand or rename is used even then: STARTEK ELECTRICALS is not Startek.)
+  if (!cur && conflict(res) && res.match && res.match.reg && best.reg && best.reg >= res.match.reg) return res;
   const reused = res.matchedBy === "exact" && conflict(res) && res.match && res.match.reg ? { name: res.match.name, id: res.match.id, reg: res.match.reg } : undefined;
   const next = await checkExtracted(id, { ...ex, employer: best.name, alias: { asWritten: ex.employer!, suggested: names, ...(reused ? { reused } : {}), ...(cur ? { curated: { kind: cur.kind, source: cur.source, url: cur.url } } : {}) } });
   // An exact match that is merely no longer active is only swapped for a live alias that does not raise a new conflict.
-  if (res.matchedBy === "exact" && !conflict(res) && conflict(next)) return res;
+  if (!cur && res.matchedBy === "exact" && !conflict(res) && conflict(next)) return res;
   return next;
 }
 

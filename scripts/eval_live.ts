@@ -1,3 +1,4 @@
+export {};
 // Re-runs every row of eval/rows.jsonl against the live app's /api/check (no register file needed) and compares
 // the result with the committed one. Run: bun scripts/eval_live.ts [base URL]
 const BASE = process.argv[2] ?? "https://hk-aarambh-the-hr-hackath.fly.dev";

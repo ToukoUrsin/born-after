@@ -387,6 +387,12 @@ export function extract(text: string): Extracted {
   let ei = roles.findIndex((r, i) => r === "end" && (si < 0 || i > si));
   // "relieved … with effect from 15/07/2019. You joined us on 02/01/2016": the end can come before the start in the text.
   if (ei < 0 && si >= 0) ei = roles.findIndex((r, i) => r === "end" && dates[i].value.latest >= dates[si].value.iso);
+  // "resigned on 15-06-2019 and was relieved with effect from 15-07-2019": the relieving date ends the job, not the resignation.
+  const relievedNear = (i: number) => /\b(relieved|relieving|last\s+working\s+day|lwd)\b[^.\n]{0,40}$/i.test(text.slice(Math.max(0, dates[i].start - 60), dates[i].start));
+  if (ei >= 0 && !relievedNear(ei)) {
+    const rel = roles.findIndex((r, i) => r === "end" && i !== ei && relievedNear(i) && (si < 0 || dates[i].value.latest >= dates[si].value.iso));
+    if (rel >= 0) ei = rel;
+  }
   const loose = dates.map((_, i) => i).filter((i) => roles[i] === null);
   if (si < 0 && loose.length) si = loose[0];
   if (ei < 0) {

@@ -88,6 +88,16 @@ test("a person's name before a big company in Telugu; Tamil Infosys; a labelled 
   expect(res.status).toBe(400);
 });
 
+test("LTIMindtree and its CIN, L&T Infotech, iGATE, KFC, Startek; the relieving date ends the job", async () => {
+  const L = (e: string, a: string, b: string, extra = "") => e + "\n" + extra + "Mumbai\n\nThis is to certify that Mr. A worked with us from " + a + " to " + b + ".";
+  expect((await run(L("LTIMindtree Limited", "1 June 2023", "31 May 2025", "CIN: L72900MH1996PLC104693\n"))).verdict).toBe("clear");
+  expect((await run(L("Larsen & Toubro Infotech Limited", "1 June 2015", "31 May 2018"))).match?.name).toBe("LTM LIMITED");
+  expect((await run(L("iGATE Global Solutions Limited", "1 June 2010", "31 May 2014"))).verdict).toBe("clear");
+  expect((await run(L("KFC", "1 June 2016", "31 May 2018"))).verdict).toBe("clear");
+  expect((await run(L("Startek", "1 June 2019", "31 May 2021"))).match?.name).toBe("AEGIS CUSTOMER SUPPORT SERVICES PRIVATE LIMITED");
+  expect((await run("Wipro Limited\nBangalore\n\nThis is to certify that Mr. A resigned on 15-06-2019 and was relieved with effect from 15-07-2019. He joined us on 02-01-2016.")).extracted?.end?.iso).toBe("2019-07-15");
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

@@ -672,5 +672,70 @@
   ],
   "source": "SIS Limited was formerly Security and Intelligence Services (India) (Wikipedia: SIS Limited)",
   "url": "https://en.wikipedia.org/wiki/SIS_Limited"
+ },
+ "LTIMINDTREE": {
+  "kind": "renamed",
+  "names": [
+   "LTM Limited"
+  ],
+  "source": "LTIMindtree Limited renamed LTM Limited in 2026, with no change to its CIN (Business Standard, 11 Feb 2026)",
+  "url": "https://www.business-standard.com/companies/news/ltimindtree-rebrands-to-ltm-limited-126021101202_1.html"
+ },
+ "LARSEN & TOUBRO INFOTECH": {
+  "kind": "renamed",
+  "names": [
+   "LTM Limited"
+  ],
+  "source": "Larsen & Toubro Infotech (CIN L72900MH1996PLC104693) became LTIMindtree in 2022 and LTM Limited in 2026 (Wikipedia: LTIMindtree)",
+  "url": "https://en.wikipedia.org/wiki/LTIMindtree"
+ },
+ "L&T INFOTECH": {
+  "kind": "renamed",
+  "names": [
+   "LTM Limited"
+  ],
+  "source": "Larsen & Toubro Infotech (CIN L72900MH1996PLC104693) became LTIMindtree in 2022 and LTM Limited in 2026 (Wikipedia: LTIMindtree)",
+  "url": "https://en.wikipedia.org/wiki/LTIMindtree"
+ },
+ "MINDTREE": {
+  "kind": "successor",
+  "names": [
+   "LTM Limited"
+  ],
+  "source": "Mindtree merged into Larsen & Toubro Infotech in 2022 to form LTIMindtree, now LTM Limited (Wikipedia: LTIMindtree)",
+  "url": "https://en.wikipedia.org/wiki/LTIMindtree"
+ },
+ "IGATE GLOBAL SOLUTIONS": {
+  "kind": "renamed",
+  "names": [
+   "Capgemini Technology Services India Limited"
+  ],
+  "source": "Capgemini Technology Services India Limited, formerly known as iGATE Global Solutions Limited (Capgemini India)",
+  "url": "https://www.capgemini.com/in-en/about-us/who-we-are/capgemini-technology-services-india-limited-formerly-known-as-igate-global-solutions-limited/"
+ },
+ "KFC": {
+  "kind": "brand",
+  "names": [
+   "Devyani International Limited",
+   "Sapphire Foods India Limited"
+  ],
+  "source": "KFC restaurants in India are run by its franchisees Devyani International and Sapphire Foods (Business Standard, 4 Jul 2025)",
+  "url": "https://www.business-standard.com/companies/news/yum-brands-india-merger-devyani-sapphire-kfc-pizza-hut-125070400765_1.html"
+ },
+ "RELIANCE TRENDS": {
+  "kind": "brand",
+  "names": [
+   "Reliance Retail Limited"
+  ],
+  "source": "Reliance Trends is a Reliance Retail business (relianceretail.com)",
+  "url": "https://relianceretail.com/reliance-trends.html"
+ },
+ "RIVIGO": {
+  "kind": "brand",
+  "names": [
+   "Rivigo Services Private Limited"
+  ],
+  "source": "the Rivigo logistics business was run by Rivigo Services Private Limited (Mahindra Logistics notice)",
+  "url": "https://mahindralogistics.com/?p=9336"
  }
 }
