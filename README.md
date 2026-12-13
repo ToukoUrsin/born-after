@@ -88,8 +88,8 @@ All 145 fakes and 378 tenures, current method (the first 17 fakes and 62 tenures
 
 | All | Fake employers flagged | Real tenures flagged (false alarms) |
 |---|---|---|
-| Born-After, any register flag | **60%** (95% CI 52%–68%) | 23% (19%–28%); employees 21% |
-| Born-After, red only | 12% (7%–17%) | 5% (3%–8%); employees 3% |
+| Born-After, any register flag | **60%** (95% CI 52%–68%) | 23% (19%–27%); employees 21% |
+| Born-After, red only | 12% (7%–17%) | 5% (3%–7%); employees 2% |
 | Plain language model, "is this claim likely false?" | 0% | 17% |
 | Plain language model, "should HR verify this by hand?" | 90% | 49% |
 
