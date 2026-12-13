@@ -169,6 +169,11 @@
       "end": 88
      },
      {
+      "field": "issued",
+      "start": 96,
+      "end": 106
+     },
+     {
       "field": "employer",
       "start": 193,
       "end": 222
@@ -214,6 +219,12 @@
      "latest": "2003-03-31",
      "precision": "day",
      "text": "31.03.2003"
+    },
+    "issued": {
+     "iso": "2003-04-13",
+     "latest": "2003-04-13",
+     "precision": "day",
+     "text": "13.04.2003"
     },
     "designation": "Systems Engineer",
     "signatory": "Sample Signer One",
@@ -274,6 +285,11 @@
       "end": 13
      },
      {
+      "field": "issued",
+      "start": 84,
+      "end": 95
+     },
+     {
       "field": "employer",
       "start": 151,
       "end": 164
@@ -317,6 +333,12 @@
      "latest": "2022-05-31",
      "precision": "day",
      "text": "31-May-2022"
+    },
+    "issued": {
+     "iso": "2022-06-12",
+     "latest": "2022-06-12",
+     "precision": "day",
+     "text": "12-Jun-2022"
     },
     "designation": "Accounts Executive",
     "signatory": "Sample Signer Two",
@@ -517,6 +539,11 @@
       "end": 92
      },
      {
+      "field": "issued",
+      "start": 121,
+      "end": 134
+     },
+     {
       "field": "designation",
       "start": 177,
       "end": 193
@@ -557,6 +584,12 @@
      "latest": "2019-06-28",
      "precision": "day",
      "text": "28th June 2019"
+    },
+    "issued": {
+     "iso": "2019-07-08",
+     "latest": "2019-07-08",
+     "precision": "day",
+     "text": "8th July 2019"
     },
     "designation": "Graphic Designer",
     "place": "Karnataka"
@@ -641,6 +674,11 @@
       "end": 32
      },
      {
+      "field": "issued",
+      "start": 78,
+      "end": 88
+     },
+     {
       "field": "employer",
       "start": 206,
       "end": 238
@@ -679,6 +717,12 @@
      "latest": "2020-10-15",
      "precision": "day",
      "text": "15/10/2020"
+    },
+    "issued": {
+     "iso": "2020-10-20",
+     "latest": "2020-10-20",
+     "precision": "day",
+     "text": "20/10/2020"
     },
     "signatory": "Sample Signer Four",
     "place": "Maharashtra"
@@ -782,6 +826,11 @@
       "end": 77
      },
      {
+      "field": "issued",
+      "start": 85,
+      "end": 97
+     },
+     {
       "field": "employer",
       "start": 184,
       "end": 198
@@ -816,6 +865,12 @@
      "latest": "2013-04-01",
      "precision": "day",
      "text": "Apr 1, 2013"
+    },
+    "issued": {
+     "iso": "2026-11-14",
+     "latest": "2026-11-14",
+     "precision": "day",
+     "text": "Nov 14, 2026"
     },
     "current": true,
     "designation": "Business Analyst",
@@ -926,6 +981,11 @@
       "end": 14
      },
      {
+      "field": "issued",
+      "start": 83,
+      "end": 93
+     },
+     {
       "field": "employer",
       "start": 149,
       "end": 163
@@ -969,6 +1029,12 @@
      "latest": "2016-01-29",
      "precision": "day",
      "text": "29.01.2016"
+    },
+    "issued": {
+     "iso": "2016-02-11",
+     "latest": "2016-02-11",
+     "precision": "day",
+     "text": "11.02.2016"
     },
     "designation": "Accounts Executive",
     "signatory": "Sample Signer Six",
@@ -1109,6 +1175,11 @@
       "end": 88
      },
      {
+      "field": "issued",
+      "start": 117,
+      "end": 128
+     },
+     {
       "field": "designation",
       "start": 171,
       "end": 197
@@ -1154,6 +1225,12 @@
      "latest": "2015-12-31",
      "precision": "day",
      "text": "31-Dec-2015"
+    },
+    "issued": {
+     "iso": "2016-01-09",
+     "latest": "2016-01-09",
+     "precision": "day",
+     "text": "09-Jan-2016"
     },
     "designation": "Customer Support Executive",
     "signatory": "Sample Signer Seven",
@@ -1311,6 +1388,11 @@
       "end": 38
      },
      {
+      "field": "issued",
+      "start": 71,
+      "end": 88
+     },
+     {
       "field": "employer",
       "start": 206,
       "end": 244
@@ -1350,6 +1432,12 @@
      "precision": "day",
      "text": "31 August 2022"
     },
+    "issued": {
+     "iso": "2022-09-12",
+     "latest": "2022-09-12",
+     "precision": "day",
+     "text": "12 September 2022"
+    },
     "signatory": "Sample Signer Eight"
    },
    "cinInfo": null,
@@ -1358,43 +1446,43 @@
    "cinCompany": null,
    "candidates": [
     {
-     "id": "ACY-9130",
-     "kind": 1,
-     "name": "NEXORA SOLUTIONS LLP",
-     "reg": "2026-06-02",
+     "id": "U62013TS2025PTC199625",
+     "kind": 0,
+     "name": "NEXORA BUSINESS SOLUTIONS PRIVATE LIMITED",
+     "reg": "2025-06-08",
      "status": "Active",
-     "state": "Gujarat",
-     "cls": "Community, personal and Social Services",
-     "paid": null,
-     "cluster": 1,
-     "addr": null,
-     "score": 0.828
-    },
-    {
-     "id": "ACT-5160",
-     "kind": 1,
-     "name": "NEXORA AI SOLUTIONS LLP",
-     "reg": "2025-12-15",
-     "status": "Active",
-     "state": "Karnataka",
+     "state": "Telangana",
      "cls": "Business Services",
-     "paid": null,
+     "paid": 100000,
      "cluster": 1,
      "addr": null,
-     "score": 0.772
+     "score": 0.763
     },
     {
-     "id": "ADC-2107",
-     "kind": 1,
-     "name": "NEXORA DISPLAY SOLUTIONS LLP",
-     "reg": "2026-09-15",
+     "id": "U62099AP2023PTC111282",
+     "kind": 0,
+     "name": "NEXORA DATA SOLUTIONS PRIVATE LIMITED",
+     "reg": "2023-05-30",
      "status": "Active",
-     "state": "Gujarat",
-     "cls": "Trading",
-     "paid": null,
+     "state": "Andhra Pradesh",
+     "cls": "Business Services",
+     "paid": 100000,
      "cluster": 1,
      "addr": null,
-     "score": 0.769
+     "score": 0.759
+    },
+    {
+     "id": "U62010PN2026PTC252801",
+     "kind": 0,
+     "name": "NEXORA PIXELCRAFT SOLUTIONS PRIVATE LIMITED",
+     "reg": "2026-02-28",
+     "status": "Active",
+     "state": "Maharashtra",
+     "cls": "Business Services",
+     "paid": 10000,
+     "cluster": 1,
+     "addr": null,
+     "score": 0.758
     }
    ],
    "siblings": [],
@@ -1403,7 +1491,7 @@
      "level": "red",
      "code": "not_found",
      "text": "Calls itself a registered company or LLP, but no such name is on the register.",
-     "source": "Closest register names: NEXORA SOLUTIONS LLP (ACY-9130); NEXORA AI SOLUTIONS LLP (ACT-5160); NEXORA DISPLAY SOLUTIONS LLP (ADC-2107). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
+     "source": "Closest register names: NEXORA BUSINESS SOLUTIONS PRIVATE LIMITED (U62013TS2025PTC199625); NEXORA DATA SOLUTIONS PRIVATE LIMITED (U62099AP2023PTC111282); NEXORA PIXELCRAFT SOLUTIONS PRIVATE LIMITED (U62010PN2026PTC252801). Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
      "level": "green",
@@ -1423,6 +1511,11 @@
       "field": "employer",
       "start": 0,
       "end": 42
+     },
+     {
+      "field": "issued",
+      "start": 75,
+      "end": 87
      },
      {
       "field": "employer",
@@ -1468,6 +1561,12 @@
      "latest": "2021-02-26",
      "precision": "day",
      "text": "26 February 2021"
+    },
+    "issued": {
+     "iso": "2021-03-06",
+     "latest": "2021-03-06",
+     "precision": "day",
+     "text": "6 March 2021"
     },
     "designation": "Business Analyst",
     "signatory": "Sample Signer Nine"
@@ -1550,6 +1649,11 @@
       "end": 78
      },
      {
+      "field": "issued",
+      "start": 107,
+      "end": 117
+     },
+     {
       "field": "designation",
       "start": 160,
       "end": 180
@@ -1595,6 +1699,12 @@
      "latest": "2020-03-31",
      "precision": "day",
      "text": "31/03/2020"
+    },
+    "issued": {
+     "iso": "2020-04-16",
+     "latest": "2020-04-16",
+     "precision": "day",
+     "text": "16/04/2020"
     },
     "designation": "Operations Executive",
     "signatory": "Sample Signer Eleven",
@@ -1762,6 +1872,11 @@
       "end": 90
      },
      {
+      "field": "issued",
+      "start": 98,
+      "end": 108
+     },
+     {
       "field": "employer",
       "start": 226,
       "end": 255
@@ -1802,6 +1917,12 @@
      "latest": "2014-09-30",
      "precision": "day",
      "text": "30/09/2014"
+    },
+    "issued": {
+     "iso": "2014-10-14",
+     "latest": "2014-10-14",
+     "precision": "day",
+     "text": "14/10/2014"
     },
     "signatory": "Sample Signer Twelve",
     "place": "Gujarat"
@@ -1934,6 +2055,11 @@
       "end": 30
      },
      {
+      "field": "issued",
+      "start": 88,
+      "end": 98
+     },
+     {
       "field": "employer",
       "start": 154,
       "end": 184
@@ -1977,6 +2103,12 @@
      "latest": "2023-04-30",
      "precision": "day",
      "text": "30-04-2023"
+    },
+    "issued": {
+     "iso": "2023-05-06",
+     "latest": "2023-05-06",
+     "precision": "day",
+     "text": "06-05-2023"
     },
     "designation": "Data Analyst",
     "signatory": "Sample Signer Ten"
@@ -2059,6 +2191,11 @@
       "end": 103
      },
      {
+      "field": "issued",
+      "start": 111,
+      "end": 127
+     },
+     {
       "field": "employer",
       "start": 214,
       "end": 249
@@ -2104,6 +2241,12 @@
      "latest": "2011-11-30",
      "precision": "day",
      "text": "30 November 2011"
+    },
+    "issued": {
+     "iso": "2011-12-19",
+     "latest": "2011-12-19",
+     "precision": "day",
+     "text": "19 December 2011"
     },
     "designation": "Data Analyst",
     "signatory": "Sample Signer One",
@@ -2176,6 +2319,11 @@
       "end": 94
      },
      {
+      "field": "issued",
+      "start": 127,
+      "end": 140
+     },
+     {
       "field": "employer",
       "start": 196,
       "end": 222
@@ -2221,6 +2369,12 @@
      "latest": "2012-05-31",
      "precision": "day",
      "text": "31st May 2012"
+    },
+    "issued": {
+     "iso": "2012-06-08",
+     "latest": "2012-06-08",
+     "precision": "day",
+     "text": "8th June 2012"
     },
     "designation": "Quality Analyst",
     "signatory": "Sample Signer Two",
@@ -2280,6 +2434,11 @@
       "end": 105
      },
      {
+      "field": "issued",
+      "start": 134,
+      "end": 145
+     },
+     {
       "field": "designation",
       "start": 188,
       "end": 200
@@ -2320,6 +2479,12 @@
      "latest": "2025-09-30",
      "precision": "day",
      "text": "30-Sep-2025"
+    },
+    "issued": {
+     "iso": "2025-10-11",
+     "latest": "2025-10-11",
+     "precision": "day",
+     "text": "11-Oct-2025"
     },
     "designation": "HR Executive",
     "place": "Andhra Pradesh"
@@ -2524,6 +2689,11 @@
       "end": 33
      },
      {
+      "field": "issued",
+      "start": 77,
+      "end": 87
+     },
+     {
       "field": "employer",
       "start": 205,
       "end": 238
@@ -2562,6 +2732,12 @@
      "latest": "2015-03-31",
      "precision": "day",
      "text": "31/03/2015"
+    },
+    "issued": {
+     "iso": "2015-04-07",
+     "latest": "2015-04-07",
+     "precision": "day",
+     "text": "07/04/2015"
     },
     "signatory": "Sample Signer Four",
     "place": "Karnataka"
@@ -2721,7 +2897,7 @@
     {
      "level": "amber",
      "code": "group_restructure",
-     "text": "A group company of the same name existed since 2008 — the employer may have restructured; ask which entity issued payroll.",
+     "text": "FLIPKART INTERNET PRIVATE LIMITED was incorporated 1 Oct 2012, after the start date, but FLIPKART ONLINE SERVICES PRIVATE LIMITED, a group company sharing its first word, existed since 14 Oct 2008. The employer may have restructured, or the letter may name a company that did not exist yet: ask which entity issued payroll, and its CIN.",
      "source": "MCA register row U51109KA2012PTC066107: FLIPKART INTERNET PRIVATE LIMITED, registered 2012-10-01, Active. Group company: MCA register row U72200KA2008PTC048012: FLIPKART ONLINE SERVICES PRIVATE LIMITED, registered 2008-10-14, Active. Source: MCA company & LLP master data, exported 11 Dec 2026 (registrations to 3 Dec 2026)"
     },
     {
@@ -2747,6 +2923,11 @@
       "field": "cin",
       "start": 57,
       "end": 78
+     },
+     {
+      "field": "issued",
+      "start": 86,
+      "end": 97
      },
      {
       "field": "employer",
@@ -2794,6 +2975,12 @@
      "latest": "2014-11-30",
      "precision": "day",
      "text": "30-Nov-2014"
+    },
+    "issued": {
+     "iso": "2014-12-12",
+     "latest": "2014-12-12",
+     "precision": "day",
+     "text": "12-Dec-2014"
     },
     "designation": "Sales Executive",
     "signatory": "Sample Signer Five",
@@ -2943,6 +3130,11 @@
       "end": 98
      },
      {
+      "field": "issued",
+      "start": 131,
+      "end": 145
+     },
+     {
       "field": "employer",
       "start": 201,
       "end": 234
@@ -2988,6 +3180,12 @@
      "latest": "2018-02-28",
      "precision": "day",
      "text": "28th February 2018"
+    },
+    "issued": {
+     "iso": "2018-03-07",
+     "latest": "2018-03-07",
+     "precision": "day",
+     "text": "7th March 2018"
     },
     "designation": "Data Analyst",
     "signatory": "Sample Signer Six",
@@ -3040,6 +3238,11 @@
       "end": 76
      },
      {
+      "field": "issued",
+      "start": 105,
+      "end": 115
+     },
+     {
       "field": "designation",
       "start": 158,
       "end": 175
@@ -3085,6 +3288,12 @@
      "latest": "2016-06-30",
      "precision": "day",
      "text": "30.06.2016"
+    },
+    "issued": {
+     "iso": "2016-07-07",
+     "latest": "2016-07-07",
+     "precision": "day",
+     "text": "07.07.2016"
     },
     "designation": "Process Associate",
     "signatory": "Sample Signer Seven",
@@ -3150,6 +3359,11 @@
       "end": 103
      },
      {
+      "field": "issued",
+      "start": 111,
+      "end": 121
+     },
+     {
       "field": "employer",
       "start": 239,
       "end": 279
@@ -3190,6 +3404,12 @@
      "latest": "2021-07-16",
      "precision": "day",
      "text": "16/07/2021"
+    },
+    "issued": {
+     "iso": "2021-08-05",
+     "latest": "2021-08-05",
+     "precision": "day",
+     "text": "05/08/2021"
     },
     "signatory": "Sample Signer Eight",
     "place": "Karnataka"
@@ -3338,6 +3558,11 @@
       "end": 86
      },
      {
+      "field": "issued",
+      "start": 94,
+      "end": 106
+     },
+     {
       "field": "employer",
       "start": 193,
       "end": 220
@@ -3383,6 +3608,12 @@
      "latest": "2023-01-31",
      "precision": "day",
      "text": "Jan 31, 2023"
+    },
+    "issued": {
+     "iso": "2023-02-20",
+     "latest": "2023-02-20",
+     "precision": "day",
+     "text": "Feb 20, 2023"
     },
     "designation": "Operations Executive",
     "signatory": "Sample Signer Nine",
@@ -3556,6 +3787,11 @@
       "end": 97
      },
      {
+      "field": "issued",
+      "start": 130,
+      "end": 142
+     },
+     {
       "field": "employer",
       "start": 198,
       "end": 230
@@ -3590,6 +3826,12 @@
      "latest": "2016-05-16",
      "precision": "day",
      "text": "May 16, 2016"
+    },
+    "issued": {
+     "iso": "2026-11-19",
+     "latest": "2026-11-19",
+     "precision": "day",
+     "text": "Nov 19, 2026"
     },
     "current": true,
     "designation": "Senior Analyst",
@@ -3716,6 +3958,11 @@
       "end": 96
      },
      {
+      "field": "issued",
+      "start": 125,
+      "end": 135
+     },
+     {
       "field": "designation",
       "start": 178,
       "end": 187
@@ -3761,6 +4008,12 @@
      "latest": "2019-12-31",
      "precision": "day",
      "text": "31.12.2019"
+    },
+    "issued": {
+     "iso": "2020-01-16",
+     "latest": "2020-01-16",
+     "precision": "day",
+     "text": "16.01.2020"
     },
     "designation": "Team Lead",
     "signatory": "Sample Signer Eleven",
@@ -3813,6 +4066,11 @@
       "end": 89
      },
      {
+      "field": "issued",
+      "start": 97,
+      "end": 108
+     },
+     {
       "field": "employer",
       "start": 226,
       "end": 252
@@ -3853,6 +4111,12 @@
      "latest": "2017-08-25",
      "precision": "day",
      "text": "25-Aug-2017"
+    },
+    "issued": {
+     "iso": "2017-09-01",
+     "latest": "2017-09-01",
+     "precision": "day",
+     "text": "01-Sep-2017"
     },
     "signatory": "Sample Signer Twelve",
     "place": "Karnataka"

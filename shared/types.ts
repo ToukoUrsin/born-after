@@ -23,6 +23,8 @@ export interface Extracted {
   employer?: string;
   cin?: string;
   cinKind?: "CIN" | "LLPIN";
+  /** Printed after a "CIN:" label but not a CIN ("L123"). */
+  cinBad?: string;
   /** GST identification number printed on the letter. */
   gstin?: string;
   start?: DateValue;
@@ -82,6 +84,8 @@ export interface Flag {
   code:
     | "no_employer"
     | "not_experience"
+    | "cin_malformed"
+    | "llp_early"
     | "no_cin"
     | "cin_year"
     | "cin_unknown"

@@ -62,9 +62,7 @@ describe("checks", () => {
     expect(r.match?.reg).toBe("2012-10-01");
     expect(codes(r)).toContain("amber:group_restructure");
     expect(codes(r).some((c) => c.startsWith("red"))).toBe(false);
-    expect(r.flags.find((f) => f.code === "group_restructure")!.text).toBe(
-      "A group company of the same name existed since 2008 — the employer may have restructured; ask which entity issued payroll.",
-    );
+    expect(r.flags.find((f) => f.code === "group_restructure")!.text).toContain("FLIPKART ONLINE SERVICES PRIVATE LIMITED, a group company sharing its first word, existed since 14 Oct 2008");
     expect(r.siblings.map((s) => s.name)).toContain("FLIPKART ONLINE SERVICES PRIVATE LIMITED");
     expect(r.verdict).toBe("check");
   });

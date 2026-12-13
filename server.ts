@@ -6,9 +6,10 @@ import { extract } from "./server/extract.ts";
 import { fmtDate } from "./server/dates.ts";
 import { acronymOf, hasDevanagari, hinglish, latinise, looksHinglish, originalOf } from "./server/indic.ts";
 import { llmEnabled, llmExtract, llmFounded, llmFormer, llmLatin, mergeLlm, modelSeen, rulesOnly } from "./server/llm.ts";
-import { bigFirstIds, byId, fts, ftsPrefix, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
+import { bigFirstIds, byId, fts, ftsBig, ftsPrefix, publicCompany, rankBrand, resolveName, stats } from "./server/register.ts";
 import { aliases, curated, successorOf } from "./server/alias.ts";
 import { normName, nsq } from "./server/normalise.ts";
+import { splitLetters } from "./shared/split.ts";
 
 // A name spelled in Latin letters from an Indian script ("Teliparphormens", "Bayokan", "Hundai") rarely matches the
 // register's English spelling. Its consonant skeleton (vowels, y and w dropped; ph = f, c/q = k, v = w) usually does:
@@ -68,11 +69,14 @@ function byRegister(name: string, start?: string): string {
     // "Asok Leland Limited": every word matches a large company's name by skeleton (ASHOK LEYLAND LIMITED).
     const LEGALW = /^(PRIVATE|PVT|LIMITED|LTD|LLP|P)$/;
     const mineSk = tail.map((t) => t.toUpperCase()).filter((t) => !LEGALW.test(t)).map(skel);
+    // The big row for a first word is one company (BAJAJ FINANCE); its live namesakes are tried too (BAJAJ AUTO).
     for (const w of skelWord(tail[0]!)) {
-      const row = byId(bigFirstIds().get(w)!);
-      if (!row) continue;
-      const theirs = row.tokens.filter((t) => !LEGALW.test(t)).map(skel);
-      if (theirs.length === mineSk.length && theirs.every((s, i) => s === mineSk[i])) return row.name;
+      const rows = [byId(bigFirstIds().get(w)!), ...ftsBig([w], 0, 60).filter((r) => r.tokens[0] === w && r.status === "Active")];
+      for (const row of rows) {
+        if (!row) continue;
+        const theirs = row.tokens.filter((t) => !LEGALW.test(t)).map(skel);
+        if (theirs.length === mineSk.length && theirs.every((s, i) => s === mineSk[i])) return row.name;
+      }
     }
   }
   return name;
@@ -302,8 +306,16 @@ export async function api(req: Request, url: URL): Promise<Response> {
       return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
     }
     // A letter sent without an id gets its place in the batch, so two such letters never share a result.
+    // Several letters in one text (a line of "---" between them, or repeated letter headings) are checked one by one,
+    // as in the web app: the second is "<id>.2", and so on.
     const letters = Array.isArray(body.letters)
-      ? body.letters.slice(0, MAX_LETTERS).map((l, i) => (l && typeof l === "object" && (l.id === undefined || l.id === null || l.id === "") ? { ...l, id: String(i + 1) } : l))
+      ? body.letters
+          .flatMap((l) => {
+            if (!l || typeof l !== "object" || typeof l.text !== "string" || l.fields) return [l];
+            const parts = splitLetters(l.text);
+            return parts.length > 1 ? parts.map((text, i) => ({ ...l, text, ...(i ? { id: `${l.id ?? ""}.${i + 1}` } : {}) })) : [l];
+          })
+          .slice(0, MAX_LETTERS).map((l, i) => (l && typeof l === "object" && (l.id === undefined || l.id === null || l.id === "") ? { ...l, id: String(i + 1) } : l))
       : null;
     if (!letters) return json({ error: "Body must be JSON: {letters:[{id,text}]}" }, 400);
     // A letter is a page or two. A 300 KB paste is a whole file or mailbox: say so instead of trying to read it.

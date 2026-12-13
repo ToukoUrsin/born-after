@@ -503,5 +503,29 @@
   ],
   "source": "DMart is run by Avenue Supermarts Limited (Wikipedia: DMart)",
   "url": "https://en.wikipedia.org/wiki/DMart"
+ },
+ "HTMT GLOBAL SOLUTIONS": {
+  "kind": "renamed",
+  "names": [
+   "Hinduja Global Solutions Limited"
+  ],
+  "source": "Tele Video Communications India Limited became HTMT Technologies Limited on 11 July 2006, HTMT Global Solutions Limited on 12 March 2007 and Hinduja Global Solutions Limited on 27 September 2008 (IIFL company summary; CIN L92199MH1995PLC084610)",
+  "url": "https://www.indiainfoline.com/company/hinduja-global-solutions-ltd/summary"
+ },
+ "HTMT TECHNOLOGIES": {
+  "kind": "renamed",
+  "names": [
+   "Hinduja Global Solutions Limited"
+  ],
+  "source": "Tele Video Communications India Limited became HTMT Technologies Limited on 11 July 2006, HTMT Global Solutions Limited on 12 March 2007 and Hinduja Global Solutions Limited on 27 September 2008 (IIFL company summary; CIN L92199MH1995PLC084610)",
+  "url": "https://www.indiainfoline.com/company/hinduja-global-solutions-ltd/summary"
+ },
+ "TELE VIDEO COMMUNICATIONS INDIA": {
+  "kind": "renamed",
+  "names": [
+   "Hinduja Global Solutions Limited"
+  ],
+  "source": "Tele Video Communications India Limited became HTMT Technologies Limited on 11 July 2006, HTMT Global Solutions Limited on 12 March 2007 and Hinduja Global Solutions Limited on 27 September 2008 (IIFL company summary; CIN L92199MH1995PLC084610)",
+  "url": "https://www.indiainfoline.com/company/hinduja-global-solutions-ltd/summary"
  }
 }

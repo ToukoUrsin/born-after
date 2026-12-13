@@ -155,7 +155,7 @@ function employerCandidates(text: string): Cand[] {
       if (head.split(/\s+/).filter((w) => /^[a-z]/.test(w) && !/^(and|of|the|for|&)$/.test(w)).length >= 3) { pos += line.length + 1; continue; }
       const bareHead = head.replace(/^m\s*\/\s*s\.?\s*/i, "").replace(/\s*\([^)]*\)?\s*$/, "");
       const upperHead = head === head.toUpperCase() && /[A-Z]{3}/.test(head);
-      const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’]*(?:\s+[A-Za-z0-9&.'’()]+){0,5}$/.test(bareHead) && /[a-z]/.test(head) && !/:$/.test(head);
+      const titled = seen === 1 && firstPerson && /^[A-Z][A-Za-z0-9&.'’-]*(?:\s+[A-Za-z0-9&.'’()-]+){0,5}$/.test(bareHead) && /[a-z]/.test(head) && !/:$/.test(head);
       if (!headingLike(head) && head.length <= 90 && !/\d{3,}/.test(head) && (hasSuffix(head) || ((upper || upperHead || titled) && seen === 1))) {
         push(head, pos + line.indexOf(t), 1);
       }
@@ -337,6 +337,12 @@ export function extract(text: string): Extracted {
       const s = llp.index! + llp[0].length - llp[1].length;
       spans.push({ field: "cin", start: s, end: s + llp[1].length });
     }
+  }
+
+  // "CIN: L123": a label with something that is not a CIN after it.
+  if (!ex.cin) {
+    const bad = text.match(/\bCIN\s*(?:No\.?|Number)?\s*[:\-–]\s*([A-Z0-9]{2,30})\b/i);
+    if (bad && /\d/.test(bad[1]!)) ex.cinBad = bad[1]!.toUpperCase();
   }
 
   // GSTIN (printed by most businesses, including proprietorships that have no CIN)

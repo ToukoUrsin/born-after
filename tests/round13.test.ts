@@ -29,9 +29,9 @@ test("the designation stops at the end of its line", () => {
 });
 
 test("a lookalike names the word that is one letter off", async () => {
-  const [r] = await rulesOnly.run(true, () => checkLetters([{ id: "1", text: "This is to certify that Mr Ravi worked with Nexgen Infotech Solutions Pvt Ltd from 1 March 2015 to 30 June 2019 as Process Associate." }]));
+  const [r] = await rulesOnly.run(true, () => checkLetters([{ id: "1", text: "This is to certify that Mr Ravi worked with Infosis Technologies Pvt Ltd from 1 March 2015 to 30 June 2019 as Process Associate." }]));
   const f = r!.flags.find((x) => x.code === "near_name");
-  expect(f?.text).toContain('its first word "Nexgen" is one letter off');
+  expect(f?.text).toContain('its first word "Infosis" is one letter off');
 });
 
 test("renamed listed employers resolve to their current register names", async () => {

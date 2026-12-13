@@ -24,7 +24,10 @@ async function checkTab(tabId, fallback) {
     });
     const body = await res.json();
     if (!res.ok) return show(tabId, { state: "error", message: body.error || "The check failed." });
-    return show(tabId, { state: "done", r: body[0], api: API });
+    // A selection holding several letters: show the one that needs most attention, and say how many there were.
+    const rank = { verify: 0, check: 1, clear: 2 };
+    const r = body.slice().sort((a, b) => (rank[a.verdict] ?? 1) - (rank[b.verdict] ?? 1))[0];
+    return show(tabId, { state: "done", r, n: body.length, api: API });
   } catch {
     return show(tabId, { state: "error", message: "Born-After could not be reached. Try again." });
   }
@@ -59,6 +62,7 @@ function panel(data) {
       '<div class="row"><b>' + esc(ex.employer || "No employer name found") + "</b><span>Start: " + esc(started) + "</span></div>" +
       (m ? '<div class="reg">Register: ' + esc(m.name) + " · " + esc(m.id) + " · registered " + esc(m.reg || "date not recorded") + " · " + esc(m.status) + "</div>" : "") +
       top.map((f) => '<p class="flag ' + f.level + '">' + esc(f.text) + "</p>").join("") +
+      (data.n > 1 ? '<p class="muted">The selection holds ' + data.n + " letters; this is the one that needs most attention. Paste them in Born-After to see each.</p>" : "") +
       '<a href="' + data.api + '/" target="_blank" rel="noopener">Open Born-After for the register row and the steps to check by hand</a>';
   }
   root.innerHTML =

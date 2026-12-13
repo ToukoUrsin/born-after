@@ -91,7 +91,6 @@
    "verdict": "check",
    "codes": [
     "amber:namesake",
-    "amber:namesake",
     "green:no_cin"
    ]
   },
@@ -112,7 +111,6 @@
    "read": "Gupta Traders",
    "verdict": "check",
    "codes": [
-    "amber:namesake",
     "amber:namesake",
     "green:no_cin"
    ]
@@ -286,7 +284,6 @@
    "read": "Hanuman Traders",
    "verdict": "check",
    "codes": [
-    "amber:namesake",
     "amber:namesake",
     "green:no_cin"
    ]

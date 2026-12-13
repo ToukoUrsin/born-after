@@ -50,7 +50,7 @@ const WORDS: Record<string, string> = {
   "बैंक": "Bank", "फाइनेंस": "Finance", "फाइनेंशियल": "Financial", "इंश्योरेंस": "Insurance", "बीमा": "Insurance", "कैपिटल": "Capital",
   "कंसल्टेंसी": "Consultancy", "कंसल्टेंट्स": "Consultants", "एसोसिएट्स": "Associates", "ब्रदर्स": "Brothers", "एंड": "&", "और": "and",
   "सिक्योरिटी": "Security", "सिक्युरिटी": "Security", "मैनपावर": "Manpower", "फार्मा": "Pharma", "हेल्थकेयर": "Healthcare", "हॉस्पिटल": "Hospital",
-  "रिलायंस": "Reliance", "इन्फोसिस": "Infosys", "विप्रो": "Wipro", "टाटा": "Tata", "महिंद्रा": "Mahindra", "बजाज": "Bajaj",
+  "रिलायंस": "Reliance", "इन्फोसिस": "Infosys", "विप्रो": "Wipro", "टाटा": "Tata", "महिंद्रा": "Mahindra", "बजाज": "Bajaj", "ऑटो": "Auto",
   "एचडीएफसी": "HDFC", "आईसीआईसीआई": "ICICI", "एक्सिस": "Axis", "जियो": "Jio", "एयरटेल": "Airtel", "अमेज़न": "Amazon", "अमेजन": "Amazon", "फ्लिपकार्ट": "Flipkart",
   "डीमार्ट": "DMart", "बिग": "Big", "बाज़ार": "Bazaar", "बाजार": "Bazaar", "स्विगी": "Swiggy", "ज़ोमैटो": "Zomato", "जोमैटो": "Zomato", "ओला": "Ola", "उबर": "Uber",
   "दिल्लीवरी": "Delhivery", "डेल्हीवरी": "Delhivery", "ब्लू": "Blue", "डार्ट": "Dart", "टीमलीज": "TeamLease", "क्वेस": "Quess", "जेनपैक्ट": "Genpact", "कॉन्सेंट्रिक्स": "Concentrix",
@@ -62,6 +62,9 @@ const WORDS: Record<string, string> = {
 const MONTHS: Record<string, string> = {
   "जनवरी": "January", "फरवरी": "February", "फ़रवरी": "February", "मार्च": "March", "अप्रैल": "April", "अप्रेल": "April", "मई": "May", "जून": "June",
   "जुलाई": "July", "अगस्त": "August", "सितंबर": "September", "सितम्बर": "September", "अक्टूबर": "October", "अक्तूबर": "October", "नवंबर": "November", "नवम्बर": "November", "दिसंबर": "December", "दिसम्बर": "December",
+  // Marathi spellings
+  "जानेवारी": "January", "फेब्रुवारी": "February", "एप्रिल": "April", "मे": "May", "जुलै": "July", "ऑगस्ट": "August",
+  "सप्टेंबर": "September", "ऑक्टोबर": "October", "नोव्हेंबर": "November", "डिसेंबर": "December",
 };
 
 const V: Record<string, string> = { "अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u", "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o", "ऍ": "e" };
@@ -198,8 +201,10 @@ export function latinise(text: string): Latinised {
     words.push({ from: bare, to });
     return to + w.slice(bare.length);
   });
-  // "X से Y तक" is "from X to Y".
+  // "X से Y तक" is "from X to Y"; Marathi "X ते Y पर्यंत" / "X पासून Y पर्यंत" too.
   text = text.replace(/([0-9०-९][^\n]{0,24}?)\s+से\s+([^\n]{1,28}?)\s+तक/g, "from $1 to $2");
+  text = text.replace(/([0-9०-९][^\n]{0,24}?)\s+(?:ते|पासून)\s+([^\n]{1,28}?)\s+पर्यंत/g, "from $1 to $2");
+  text = text.replace(/([0-9०-९][^\n]{0,24}?[0-9०-९]{4})\s+ते\s+([0-9०-९][^\n]{0,24}?[0-9०-९]{4})/g, "from $1 to $2");
   text = text.replace(/[\u0B80-\u0BFF][\u0B80-\u0BFF.]*/g, (w) => {
     let bare = w.replace(/\.+$/, "");
     // Case endings glued to a word ("லிமிடெட்டில்" = at … Limited): drop them when the stem is a known word.

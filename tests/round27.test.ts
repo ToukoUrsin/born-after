@@ -1,0 +1,51 @@
+import { expect, test } from "bun:test";
+import { api, checkLetters } from "../server.ts";
+import { rulesOnly } from "../server/llm.ts";
+
+const run = (text: string, fields?: { employer?: string; start?: string }) =>
+  rulesOnly.run(true, () => checkLetters([{ id: "1", text, ...(fields ? { fields } : {}) }])).then((r) => r[0]!);
+const codes = (r: { flags: { level: string; code: string }[] }) => r.flags.map((f) => `${f.level}:${f.code}`);
+
+test("a mixed-case hyphenated letterhead is read", async () => {
+  const r = await run("E-Beam Solutions\nBengaluru\n\nThis is to certify that Mr. Ravi Kumar worked with us as Software Engineer from 2 July 2012 to 30 June 2014.");
+  expect(r.extracted?.employer).toBe("E-Beam Solutions");
+  expect(r.match?.name).toBe("EBEAM SOLUTIONS INDIA PRIVATE LIMITED");
+});
+
+test("two letters in one API text are both checked", async () => {
+  const res = await api(new Request("http://x/api/check", { method: "POST", body: JSON.stringify({ rulesOnly: true, letters: [{ id: "a", text: "Wipro Limited\nBangalore\n\nMr. A worked with us from 1 June 2015 to 31 May 2018.\n---\nKiranakart Technologies Private Limited\nMumbai\n\nMr. A worked with us from 1 June 2016 to 31 May 2018." }] }) }), new URL("http://x/api/check"));
+  const rows = (await res.json()) as { id: string; verdict: string }[];
+  expect(rows.map((r) => r.id)).toEqual(["a", "a.2"]);
+  expect(rows[1]!.verdict).toBe("verify");
+});
+
+test("a brand older than the company behind it is amber, a common first word is no lookalike", async () => {
+  const b = await run("", { employer: "Byjus", start: "2010-06-01" });
+  expect(codes(b)).toContain("amber:born_after");
+  expect(b.verdict).toBe("check");
+  const n = await run("Nirmala Software Solutions Private Limited\nPune\n\nThis is to certify that Ms. A worked with us from 1 June 2016 to 31 May 2019.");
+  expect(codes(n)).not.toContain("amber:near_name");
+});
+
+test("a proprietorship's later namesake company is not shown as its match; one namesake note", async () => {
+  const r = await run("SRI LAKSHMI TRADERS\nProprietor: K. Rao\nVijayawada\n\nThis is to certify that Mr. B worked with us as Salesman from 1 June 2014 to 31 May 2018.");
+  expect(r.match).toBeNull();
+  expect(r.flags.find((f) => f.code === "namesake")?.text).toContain("not this employer");
+  const s = await run("Sri Sai Enterprises\nHyderabad\n\nThis is to certify that Mr. G worked with us from 1 June 2015 to 31 May 2018.");
+  expect(s.flags.filter((f) => f.code === "namesake").length).toBeLessThanOrEqual(1);
+});
+
+test("HTMT Global Solutions maps to Hinduja Global Solutions; Bajaj Auto in Devanagari; Marathi dates", async () => {
+  expect((await run("HTMT Global Solutions Limited\nBangalore\n\nThis is to certify that Mr. D worked with us from 15 September 2005 to 31 August 2008.")).verdict).toBe("clear");
+  const m = await run("बजाज ऑटो लिमिटेड\nपुणे\n\nप्रमाणित करण्यात येते की श्री राहुल यांनी आमच्या कंपनीत 1 एप्रिल 2010 ते 31 मार्च 2015 पर्यंत काम केले.");
+  expect(m.match?.name).toStartWith("BAJAJ AUTO LIMITED");
+  expect(m.extracted?.start?.iso).toBe("2010-04-01");
+  expect(m.extracted?.end?.iso).toBe("2015-03-31");
+});
+
+test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
+  const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
+  expect(codes(c)).toContain("amber:cin_malformed");
+  const l = await run("Greenleaf Advisory LLP\nMumbai\n\nThis is to certify that Mr. F worked with us from 1 June 2005 to 31 May 2008.");
+  expect(codes(l)).toContain("red:llp_early");
+});

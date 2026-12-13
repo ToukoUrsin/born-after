@@ -11,12 +11,14 @@ import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
-  "born_after", "gstin_early", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "other_employer", "no_cin", "no_start", "no_employer", "not_experience",
+  "born_after", "llp_early", "gstin_early", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
+  "near_name", "cin_malformed", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "other_employer", "no_cin", "no_start", "no_employer", "not_experience",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
 export const GRACE_DAYS = 31;
+/** The LLP Act 2008 came into force on 31 March 2009 (Act 6 of 2009). */
+const LLP_ACT = "2009-03-31";
 
 /** "Just born": a company younger than this at the start date (five years). */
 export const JUST_BORN_DAYS = 1826;
@@ -92,6 +94,8 @@ function lookalikeOf(employer: string): Hit | null {
   if (first.length < 6 || GENERIC.has(first)) return null;
   const big = bigFirstIds();
   if (big.has(first)) return null;
+  // A word that registered companies already start with ("Nirmala": a common name) is not a slip for another word.
+  if (ftsBig([first], 0, 10).filter((r) => r.tokens[0] === first).length >= 3) return null;
   // The rest of the name must fit the big company too ("Infosis Technologies" / INFOSYS), so "Sharma Electronics" is not SHARDA CROPCHEM.
   const own = rest.filter((t) => !GENERIC.has(t) && !/^(PRIVATE|PVT|LIMITED|LTD|LLP|CO|COMPANY|CORPORATION)$/.test(t));
   for (const [w, id] of big) {
@@ -404,7 +408,13 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   if (!ex.cin) {
     // Most real experience letters omit it, so on its own it is a note, not a flag.
     // A proprietorship or partnership firm has no CIN or LLPIN to print.
-    if (ex.via !== "form" && !ex.firm && (ex.employer || cinHit)) flags.push(
+    if (ex.cinBad) flags.push({
+      level: "amber",
+      code: "cin_malformed",
+      text: `The letter prints "${ex.cinBad}" as its CIN, but that is not a CIN: a real one has 21 characters (L or U, a five-digit industry code, the state, the year, the company type and a six-digit number). A typing slip or a made-up number: ask for the CIN and look it up on the MCA site.`,
+      source: `${LAW_CIN_FORMAT}.`,
+    });
+    else if (ex.via !== "form" && !ex.firm && (ex.employer || cinHit)) flags.push(
       isLlp
         ? { level: "green", code: "no_cin", text: "No LLPIN on the letter (LLP Act 2008 s.21 requires it on official correspondence). Ask for it if anything else looks off.", source: LAW_LLPIN }
         : { level: "green", code: "no_cin", text: "No CIN on the letter (Companies Act 2013 s.12(3)(c) requires it on business letters). Ask for it if anything else looks off.", source: LAW_CIN },
@@ -439,7 +449,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       : undefined;
 
   const guardText = (s: Hit) =>
-    `A group company of the same name existed since ${s.reg.slice(0, 4)} — the employer may have restructured; ask which entity issued payroll.`;
+    `${match?.name} was incorporated ${fmtDate(match?.reg ?? "")}, after the start date, but ${s.name}, a group company sharing its first word, existed since ${fmtDate(s.reg)}. The employer may have restructured, or the letter may name a company that did not exist yet: ask which entity issued payroll, and its CIN.`;
 
   // 3b. CIN year after the start year
   if (cinInfo && start) {
@@ -557,6 +567,20 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
+  // An LLP could not exist in India before the LLP Act 2008 came into force on 31 March 2009.
+  const llpForm = ex.cinKind === "LLPIN" || (!!ex.employer && /\bLLP\b/i.test(ex.employer));
+  if (llpForm && !match && start && start.latest < LLP_ACT) {
+    const before = !ex.end || ex.end.latest < LLP_ACT;
+    flags.push({
+      level: before ? "red" : "amber",
+      code: "llp_early",
+      text: before
+        ? `The letter calls the employer an LLP, but LLPs could only be formed in India from 31 March 2009, when the LLP Act 2008 came into force. This job ran from ${fmtDate(start)}${ex.end ? ` to ${fmtDate(ex.end)}` : ""}, before any LLP existed.`
+        : `The letter calls the employer an LLP, but this job started ${fmtDate(start)}, before LLPs could be formed in India (31 March 2009, LLP Act 2008). A firm that became an LLP later may use its new name: ask for the firm's registration from before 2009.`,
+      source: "LLP Act 2008 (Act 6 of 2009), in force from 31 March 2009 (indiacode.nic.in).",
+    });
+  }
+
   if (match && matchedBy === "alias" && ex.alias && nsq(ex.alias.asWritten) !== match.nsq) {
     // A letter that spells out a legal name the register does not carry is worth a question; a trade name is not.
     const legal = /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten);
@@ -656,7 +680,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     flags.push({
       level: "amber",
       code: "namesake",
-      text: `The letter is from a ${ex.firm}${ex.gstin && /^[PH]$/.test(ex.gstin[5] ?? "") ? ` (its GSTIN ${ex.gstin} is held by a person, not a company)` : ""}, and those are not on the company register. ${match.name} (${match.state || "state not recorded"}, registered ${fmtDate(match.reg) || "date not recorded"}) only shares the name. Check the firm's GST or Shops and Establishments registration instead.`,
+      text: `The letter is from a ${ex.firm}${ex.gstin && /^[PH]$/.test(ex.gstin[5] ?? "") ? ` (its GSTIN ${ex.gstin} is held by a person, not a company)` : ""}, and those are not on the company register. ${match.name} (${match.state || "state not recorded"}, registered ${fmtDate(match.reg) || "date not recorded"}) only shares the name${start && match.reg && match.reg > start.latest ? ", and was registered after this job began, so it is not this employer" : ""}. Check the firm's GST or Shops and Establishments registration instead.`,
       source: `Letter text; ${regRow(match)} ${SOURCE_LINE}`,
     });
   }
@@ -689,6 +713,14 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
             level: "amber",
             code: "born_after",
             text: `Incorporated ${fmtDate(match.reg)} — ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. ${conversionNote(match, matchedBy, ex.alias?.asWritten ?? ex.employer, sameName)}`,
+            source: regSource(match),
+          });
+        } else if (matchedBy === "alias" && ex.alias?.curated?.kind === "brand" && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
+          // A brand can be older than the company that runs it now (Byju's coaching before THINK & LEARN): amber.
+          flags.push({
+            level: "amber",
+            code: "born_after",
+            text: `"${ex.alias.asWritten}" is a brand of ${match.name}, which was incorporated ${fmtDate(match.reg)}, ${gap} days after the letter's start date ${fmtDate(start)}. A brand can be older than the company that runs it today (its founder may have run it alone, or through another company): ask which entity paid the salary, and its CIN. If it was this company, the job is impossible.`,
             source: regSource(match),
           });
         } else if (matchedBy === "alias" && ex.alias && ex.alias.curated?.kind !== "renamed" && /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
@@ -780,6 +812,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     const i = flags.findIndex((f) => f.code === "brand");
     if (i >= 0) flags.splice(i, 1);
   }
+  // One namesake note per letter (two rules can name the same register row).
+  const ns = flags.findIndex((f) => f.code === "namesake");
+  for (let i = flags.length - 1; ns >= 0 && i > ns; i--) if (flags[i]!.code === "namesake") flags.splice(i, 1);
   const order = { red: 0, amber: 1, green: 2 };
   const rank = (f: Flag) => CODE_ORDER.indexOf(f.code);
   flags.sort((a, b) => order[a.level] - order[b.level] || rank(a) - rank(b));
@@ -788,7 +823,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     id,
     extracted: ex,
     cinInfo,
-    match: match ? publicCompany(match) : null,
+    // A proprietorship's namesake company born after the job started is not the employer: no register match to show.
+    match: match && !(firmNamesake && start && match.reg && match.reg > start.latest) ? publicCompany(match) : null,
     matchedBy,
     cinCompany: cinCompany ? publicCompany(cinCompany) : null,
     candidates: candidates.map(publicCompany),
