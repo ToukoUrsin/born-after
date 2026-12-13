@@ -76,6 +76,20 @@ export function byId(id: string): Hit | null {
   return r ? toHit(r) : null;
 }
 
+/** A company's CIN after it went public or listed ("U93030DL2010PTC198141" → L93030DL2010PLC198141): the listing
+ * letter and the type code change; industry code, state, year and registration number stay. */
+export function byOldCin(cin: string): Hit | null {
+  const c = cin.toUpperCase();
+  if (!/^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/.test(c)) return null;
+  for (const l of ["L", "U"]) for (const t of ["PLC", "PTC", "OPC", "FLC", "FTC", "GOI", "SGC", "GAP", "GAT", "NPL", "ULL", "ULT", "GOV"]) {
+    const id = l + c.slice(1, 12) + t + c.slice(15);
+    if (id === c) continue;
+    const h = byId(id);
+    if (h) return h;
+  }
+  return null;
+}
+
 export function byNsq(n: string): Hit[] {
   return (q("SELECT * FROM co WHERE nsq = ? LIMIT 50").all(n) as Row[]).map(toHit);
 }

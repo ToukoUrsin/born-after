@@ -49,7 +49,7 @@ export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: 
                   {r.match ? (
                     <>
                       <span className="truncate">
-                        → {r.flags?.some((f) => f.code === "namesake" || f.code === "brand" || f.code === "other_state") ? "same name, maybe another firm: " : ""}
+                        → {r.flags?.some((f) => f.code === "namesake" || f.code === "brand" || f.code === "other_state") ? "same name, maybe another firm: " : r.matchedBy === "brand" && r.flags?.some((f) => f.code === "born_after" && f.level === "red") ? "only a later namesake: " : ""}
                         {r.match.name}
                       </span>
                       <span className="bg-secondary text-foreground/80 rounded px-1.5 py-0.5 font-mono text-[10.5px] tracking-tight">
@@ -72,7 +72,7 @@ export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: 
             <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-xs tabular-nums">
                 <span className="text-muted-foreground">
-                  Job {fmtDate(r.extracted.start)} – {r.extracted.end ? fmtDate(r.extracted.end) : r.extracted.current ? "today" : "?"}
+                  Job {fmtDate(r.extracted.start)} – {r.extracted.end ? fmtDate(r.extracted.end) : r.extracted.current ? "today" : "end not given"}
                 </span>
                 {born && r.match && r.extracted.start && (
                   <span className="text-red ml-2 font-medium">

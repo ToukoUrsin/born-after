@@ -105,7 +105,7 @@ function Detail({ r, text }: { r: CheckResult; text: string }) {
           {r.extracted.alias?.asWritten ?? r.extracted.employer ?? m?.name ?? "Employer not found"}
         </SheetTitle>
         <SheetDescription className="mt-1">
-          Job {fmtDate(r.extracted.start) || "?"} – {r.extracted.end ? fmtDate(r.extracted.end) : r.extracted.current ? "today" : "?"}
+          Job {fmtDate(r.extracted.start) || "?"} – {r.extracted.end ? fmtDate(r.extracted.end) : r.extracted.current ? "today" : "end not given"}
           {r.extracted.designation ? ` · ${r.extracted.designation}` : ""}
         </SheetDescription>
       </header>

@@ -85,6 +85,7 @@ export interface Flag {
     | "no_employer"
     | "not_experience"
     | "cin_malformed"
+    | "cin_earlier"
     | "llp_early"
     | "no_cin"
     | "cin_year"

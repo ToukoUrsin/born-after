@@ -64,6 +64,13 @@ test("two columns on one header line; a letterhead-only employer; Hindi initials
   expect((await run("एबीसी लॉजिस्टिक्स प्राइवेट लिमिटेड\nदिल्ली\n\nप्रमाणित किया जाता है कि श्री राहुल ने हमारी कंपनी में 1 अप्रैल 2012 से 31 मार्च 2015 तक काम किया।")).extracted?.employer).toStartWith("ABC");
 });
 
+test("a CIN from before the company went public; a brand with its registered words", async () => {
+  const z = await run("Zomato Media Private Limited\nCIN: U93030DL2010PTC198141\nGurgaon\n\nThis is to certify that Mr. A worked with us from 1 May 2014 to 31 January 2017.");
+  expect(z.verdict).toBe("clear");
+  expect(codes(z)).toContain("green:cin_earlier");
+  expect((await run("XpressBees Logistics Solutions Private Limited\nPune\n\nThis is to certify that Mr. A worked with us from 1 June 2016 to 31 May 2019.")).match?.name).toBe("BUSYBEES LOGISTICS SOLUTIONS PRIVATE LIMITED");
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

@@ -27,8 +27,10 @@ export function LifeLine({ r, size = "sm" }: { r: CheckResult; size?: "sm" | "lg
   }
 
   const s = yearOf(start.iso);
-  const e = Math.max(yearOf(endIso), s + 0.25);
   const b = reg ? yearOf(reg) : null;
+  // No end date and no "till date": the bar fades after a year (or at the birth date) instead of running to today.
+  const open = !r.extracted.end && !r.extracted.current;
+  const e = open ? Math.max(s + 1, (b ?? s) + 0.25) : Math.max(yearOf(endIso), s + 0.25);
   let lo = Math.min(s, b ?? s) - 0.6;
   const clipped = b != null && s - b > MAX_LEAD;
   if (clipped) lo = s - MAX_LEAD;
@@ -59,7 +61,7 @@ export function LifeLine({ r, size = "sm" }: { r: CheckResult; size?: "sm" | "lg
         style={{ left: x(s), width: `calc(${x(e)} - ${x(s)})` }}
       >
         <div className={cn("absolute inset-0", r.verdict === "clear" ? "bg-green/70" : "bg-foreground/55")} />
-        {!r.extracted.end && r.extracted.current && (
+        {!r.extracted.end && (r.extracted.current || open) && (
           <div className="absolute inset-y-0 right-0 w-6 bg-gradient-to-r from-transparent to-background/80" />
         )}
         {cut != null && (

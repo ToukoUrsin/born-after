@@ -6,13 +6,13 @@ import { decodeGstin } from "./gstin.ts";
 import { daysBetween, fmtDate, parseDate } from "./dates.ts";
 import { extract } from "./extract.ts";
 import { normName, nsq } from "./normalise.ts";
-import { ACCEPT, bigFirstIds, byId, fts, ftsBig, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
+import { ACCEPT, bigFirstIds, byId, byOldCin, fts, ftsBig, groupOf, publicCompany, resolveName, type Hit } from "./register.ts";
 import { nameScore } from "./similarity.ts";
 
 /** Most telling first within a level. */
 const CODE_ORDER: Flag["code"][] = [
   "born_after", "llp_early", "gstin_early", "cin_other", "cin_unknown", "cin_year", "group_restructure", "just_born", "not_found", "alias", "brand",
-  "near_name", "cin_malformed", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "other_employer", "no_cin", "no_start", "no_employer", "not_experience",
+  "near_name", "cin_malformed", "namesake", "gstin_invalid", "gstin_holder", "gstin_state", "dates_order", "other_state", "status", "cluster", "start_future", "outside_register", "gstin", "other_employer", "cin_earlier", "no_cin", "no_start", "no_employer", "not_experience",
 ];
 
 /** Days of slack before "start earlier than registration" is raised. */
@@ -262,7 +262,10 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const cinInfo = ex.cin && ex.cinKind === "CIN" ? decodeCin(ex.cin) : null;
 
   // 4. CIN on the register
-  const cinHit = ex.cin ? byId(ex.cin) : null;
+  const cinNow = ex.cin ? byId(ex.cin) : null;
+  // A CIN printed before the company went public or listed: same registration, new letter and type code.
+  const cinHit = cinNow ?? (ex.cin && ex.cinKind === "CIN" ? byOldCin(ex.cin) : null);
+  const cinEarlier = !cinNow && !!cinHit;
 
   // 5. Resolve the employer name
   let match: Hit | null = null;
@@ -431,7 +434,15 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       level: "red",
       code: "cin_other",
       text: `The ${ex.cinKind ?? "CIN"} on the letter belongs to ${cinCompany.name}, not ${ex.employer}.`,
-      source: `${regSource(cinCompany)} A renamed company keeps its CIN: check its name history on the MCA site.`,
+      source: `${regSource(cinCompany)} A renamed company keeps its registration number: check its name history on the MCA site.`,
+    });
+  }
+  if (cinEarlier && cinHit && !cinCompany) {
+    flags.push({
+      level: "green",
+      code: "cin_earlier",
+      text: `The CIN on the letter, ${ex.cin}, is ${cinHit.name}'s earlier CIN; today it is ${cinHit.id}. The registration number, state and year are the same: the first letter and the type code change when a private company becomes public or lists.`,
+      source: `${regSource(cinHit)} ${LAW_CIN_FORMAT}.`,
     });
   }
 

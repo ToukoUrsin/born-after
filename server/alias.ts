@@ -24,7 +24,17 @@ const baseKey = (name: string) =>
   name.toUpperCase().replace(/[.,()]/g, " ").replace(/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/g, " ").replace(/\s+/g, " ").trim();
 export function curated(name: string): Curated | undefined {
   const k = baseKey(name);
-  return k.startsWith("_") || renames[k]?.kind === "successor" ? undefined : renames[k];
+  if (k.startsWith("_")) return undefined;
+  if (renames[k]) return renames[k]!.kind === "successor" ? undefined : renames[k];
+  // "XpressBees Logistics Solutions": a listed brand plus words its registered name also has (BUSYBEES LOGISTICS SOLUTIONS).
+  const words = k.split(" ");
+  for (let n = words.length - 1; n >= 1; n--) {
+    const c = renames[words.slice(0, n).join(" ")];
+    if (!c || c.kind === "successor") continue;
+    const target = baseKey(c.names[0] ?? "").split(" ");
+    return words.slice(n).every((w) => target.includes(w)) ? c : undefined;
+  }
+  return undefined;
 }
 
 /** A company formed to take over an older company's business (Aegis Customer Support Services, 2017, from Aegis Ltd). */
