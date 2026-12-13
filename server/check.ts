@@ -522,7 +522,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
       code: "alias",
       text: cur
         ? cur.kind === "renamed"
-          ? `"${ex.alias.asWritten}" was ${cur.source}. The register lists it as ${match.name}, registered ${when}.`
+          ? /^(renamed|the company|Zomato's|Infosys's|IBM)/i.test(cur.source) || /^renamed/i.test(cur.source)
+            ? `"${ex.alias.asWritten}" was ${cur.source}. The register lists it as ${match.name}, registered ${when}.`
+            : `"${ex.alias.asWritten}": ${cur.source}. The register lists it as ${match.name}, registered ${when}.`
           : legal
           ? `No company is called "${ex.alias.asWritten}". ${cur.source}: ${match.name}, registered ${when}. Ask for the CIN.`
           : `"${ex.alias.asWritten}" is a brand of ${match.name}, registered ${when} (${cur.source}).`
@@ -555,7 +557,16 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     });
   }
 
-  if (match && matchedBy === "brand") {
+  const tier = (h: Hit) => (h.status === "Active" && !!start && !!h.reg && h.reg <= start.latest ? (/^L/.test(h.id) ? 2 : (h.paid ?? 0) >= 1e8 ? 1 : 0) : 0);
+  const bigBrand = !!match && matchedBy === "brand" && tier(match) > 0 && !sameName.some((h) => h.rid !== match.rid && tier(h) >= tier(match));
+  if (match && bigBrand) {
+    flags.push({
+      level: "green",
+      code: "brand",
+      text: `"${ex.employer}" is a brand, not a registered name. Of the ${sameName.length} registered entities that start with it, ${match.name} is the only live ${/^L/.test(match.id) ? "listed company" : "company with ₹10 crore or more paid up"} that existed by the start date (registered ${fmtDate(match.reg)}). If the letter came from a group company, its CIN will show it.`,
+      source: `${regRow(match)} ${SOURCE_LINE}`,
+    });
+  } else if (match && matchedBy === "brand") {
     const fits = start && match.reg && match.reg <= start.latest;
     flags.push({
       level: "amber",
@@ -573,7 +584,10 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   // cannot say which one (if any) issued the letter.
   // A plain trade name ("Sharma Enterprises") is shared by many proprietorships, which are not on the register.
   const tradeName = !!ex.employer && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|& (CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY)\s*$/i.test(ex.employer);
-  const genericNamesake = !!match && !firmNamesake && noForm && (matchedBy === "exact" || matchedBy === "fuzzy") && !ex.cin && (sameName.length >= 2 || tradeName);
+  // "Wipro": WIPRO LIMITED is live and large; the other WIPRO entity is a dormant shell. One live large entity of the name settles it.
+  const liveSame = sameName.filter((h) => h.status === "Active");
+  const settled = !!match && liveSame.length === 1 && liveSame[0]!.rid === match.rid && (match.paid ?? 0) >= 1e8 && !tradeName;
+  const genericNamesake = !!match && !firmNamesake && noForm && (matchedBy === "exact" || matchedBy === "fuzzy") && !ex.cin && !settled && (sameName.length >= 2 || tradeName);
   if (match && genericNamesake) {
     flags.push({
       level: "amber",
@@ -651,7 +665,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
     // 6b. Just born: under five years old at the start date, with under ₹1 crore paid up. Fake-letter rackets register
     // small new companies (₹1 lakh, the usual minimum) to issue letters; real startups look the same, so it is amber.
-    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && match.paid != null && match.paid < 1e7) {
+    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && !ex.alias?.curated && match.paid != null && match.paid < 1e7) {
       const age = -daysBetween(start.latest, match.reg);
       if (age >= -GRACE_DAYS && age < JUST_BORN_DAYS) {
         const months = Math.max(0, Math.floor(age / 30.44));

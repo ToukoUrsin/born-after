@@ -14,9 +14,11 @@ import { normName, nsq } from "./server/normalise.ts";
 // the first word is swapped for the large company's word with the same skeleton, and the person's words before the name
 // ("Shri Ravi Avaru … Biocon Limited") are dropped when a shorter tail is on the register. Only exact register matches count.
 // Tamil writes t/d, k/g, p/b with one letter each, and Bengali writes v as b, so those pairs share a skeleton letter.
-const skel = (w: string) => w.toUpperCase().replace(/C(?=[EIY])/g, "S").replace(/PH/g, "F").replace(/TH/g, "T").replace(/SH/g, "S").replace(/[CQG]/g, "K").replace(/D/g, "T").replace(/[BV]/g, "P").replace(/Z/g, "S").replace(/(?!^)[AEIOUYWH]/g, "").replace(/^[AEIOU]/, "A").replace(/(.)\1+/g, "$1");
+const skel = (w: string) => w.toUpperCase().replace(/^U(?=[AEIOU])/, "W").replace(/C(?=[EIY])/g, "S").replace(/PH/g, "F").replace(/TH/g, "T").replace(/SH/g, "S").replace(/[CQG]/g, "K").replace(/D/g, "T").replace(/[BV]/g, "P").replace(/Z/g, "S").replace(/(?!^)[AEIOUYWH]/g, "").replace(/^[AEIOU]/, "A").replace(/(.)\1+/g, "$1");
 const VOCAB = "MOTOR MOTORS INDIA GLOBAL SERVICES SOLUTIONS TECHNOLOGIES TECHNOLOGY FINANCE FINANCIAL LOGISTICS RETAIL SYSTEMS SOFTWARE INFOTECH CONSULTANCY PHARMA PHARMACEUTICALS HEALTHCARE INDUSTRIES ENTERPRISES TRADERS BANK INSURANCE CAPITAL BUSINESS PROCESS OUTSOURCING COMMUNICATIONS ENGINEERING CONSTRUCTION FOODS ELECTRONICS ELECTRICALS AUTOMOTIVE TEXTILES STEEL POWER ENERGY TELECOM MEDIA DIGITAL LABS INTERNATIONAL NATIONAL CORPORATION COMPANY PRIVATE LIMITED TRANSPORT EXPRESS COURIER HOSPITALS HOTELS MARKETING".split(" ");
 const vocabBySkel = new Map(VOCAB.map((w) => [skel(w), w] as const));
+// Transliterations whose skeleton differs from the English word ("Solyushans": sh for t).
+for (const [alt, w] of [["SOLYUSHANS", "SOLUTIONS"], ["SOLUSHANS", "SOLUTIONS"], ["SOLUSHAN", "SOLUTIONS"], ["KANSALTENSI", "CONSULTANCY"], ["TEKNOLAJIS", "TECHNOLOGIES"], ["PRAIBHET", "PRIVATE"], ["PRAIWET", "PRIVATE"]] as const) vocabBySkel.set(skel(alt), w);
 const fixWord = (t: string) => { const v = vocabBySkel.get(skel(t)); return v && skel(t).length >= 3 ? v[0] + v.slice(1).toLowerCase() : t; };
 let bigSkel: Map<string, string[]> | null = null;
 function skelWord(w: string): string[] {
@@ -90,7 +92,7 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
       if (l.text && looksHinglish(l.text) && (!ex.employer || !ex.start || /\b(humari|hamari|hamaari|kampni|mein)\b/i.test(ex.employer))) {
         const hx = extract(hinglish(l.text));
         const bad = !ex.employer || /\b(humari|hamari|hamaari|kampni|mein)\b/i.test(ex.employer);
-        ex = { ...ex, ...(bad && hx.employer ? { employer: hx.employer } : {}), ...(!ex.start && hx.start ? { start: hx.start } : {}), ...(!ex.end && hx.end ? { end: hx.end } : {}), ...(!ex.designation && hx.designation ? { designation: hx.designation } : {}) };
+        ex = { ...ex, ...(bad && hx.employer ? { employer: byRegister(hx.employer, hx.start?.latest) } : {}), ...(!ex.start && hx.start ? { start: hx.start } : {}), ...(!ex.end && hx.end ? { end: hx.end } : {}), ...(!ex.designation && hx.designation ? { designation: hx.designation } : {}) };
       }
       if ((!ex.employer || !ex.start) && l.text && hasDevanagari(l.text)) {
         const lt = latinise(l.text);
@@ -101,7 +103,8 @@ export async function checkLetters(letters: LetterInput[]): Promise<CheckResult[
           const raw0 = lx.employer;
           lx.employer = byRegister(lx.employer, lx.start?.latest);
           add.employer = lx.employer;
-          const orig = originalOf(lx.employer.replace(/^M\/s\.?\s+/i, ""), lt.words) ?? originalOf(raw0.replace(/^M\/s\.?\s+/i, ""), lt.words);
+          const n = lx.employer.split(/\s+/).length;
+          const orig = originalOf(lx.employer.replace(/^M\/s\.?\s+/i, ""), lt.words) ?? originalOf(raw0.replace(/^M\/s\.?\s+/i, "").split(/\s+/).slice(-n).join(" "), lt.words);
           if (orig && hasDevanagari(orig)) add.latinFrom = orig;
           if (lx.firm && !ex.firm) add.firm = lx.firm;
         }

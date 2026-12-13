@@ -271,8 +271,11 @@ export function brandRows(words: string[]): Hit[] {
 export function rankBrand(rows: Hit[], start?: string): Hit[] {
   const fits = (h: Hit) => (start && h.reg && h.reg <= start ? 0 : 1);
   const active = (h: Hit) => (h.status === "Active" ? 0 : 1);
+  // A live company with ₹100 crore or more paid up that existed by the start date is the brand's operating company
+  // (BLUE DART EXPRESS, listed, not a small BLUE DART FINANCE registered earlier); a listed company first, then ₹10 crore or more paid up.
+  const big = (h: Hit) => (fits(h) === 0 && h.status === "Active" ? (/^L/.test(h.id) ? 0 : (h.paid ?? 0) >= 1e8 ? 1 : 2) : 2);
   return [...rows].sort(
-    (a, b) => fits(a) - fits(b) || (fits(a) === 0 ? active(a) - active(b) : 0) || (a.reg || "9").localeCompare(b.reg || "9"),
+    (a, b) => big(a) - big(b) || (big(a) < 2 ? (b.paid ?? 0) - (a.paid ?? 0) : 0) || fits(a) - fits(b) || (fits(a) === 0 ? active(a) - active(b) : 0) || (a.reg || "9").localeCompare(b.reg || "9"),
   );
 }
 

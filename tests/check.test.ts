@@ -106,7 +106,8 @@ describe("checks", () => {
     const r = checkLetter({ id: "b", fields: { employer: "Flipkart", start: "2010-06-01" } });
     expect(r.matchedBy).toBe("brand");
     expect(r.match?.name).toBe("FLIPKART ONLINE SERVICES PRIVATE LIMITED");
-    expect(codes(r)).toContain("amber:brand");
+    // The only live company of the brand with ₹10 crore or more paid up that existed by the start date: a green note.
+    expect(codes(r)).toContain("green:brand");
     expect(codes(r)).not.toContain("red:born_after");
   });
 

@@ -27,6 +27,7 @@ function toDevanagari(w: string): string {
 export function hinglish(text: string): string {
   return text
     .replace(/\b(?:ye|yah|yeh)\s+pramanit\s+(?:kiya\s+jata\s+hai|karte\s+hain)\s+ki\b/gi, "This is to certify that")
+    .replace(/\b(?:[Hh]umari|[Hh]amari|[Hh]amaari)\s+(?:[Cc]ompany|[Kk]ampni|[Ff]irm|[Ss]anstha)\s+([A-Z][^\n]{1,80}?)\s+(?:mein|me|main)\b/g, "worked with $1,")
     .replace(/\b(?:[Hh]umari|[Hh]amari|[Hh]amaari)\s+(?:[Cc]ompany|[Kk]ampni|[Ff]irm|[Ss]anstha)\s+(?=[A-Z])/g, "worked with ")
     .replace(/\b(?:humari|hamari|hamaari)\s+(?:company|kampni|firm|sanstha)\s+(?:mein|me|main)\b/gi, "in our company")
     .replace(/\b(?:humare|hamare)\s+(?:yahan|yaha|saath)\b/gi, "with us")
@@ -154,7 +155,7 @@ function tamilWord(w: string): string {
 function latinMonth(t: string): string | undefined {
   const s = t.toLowerCase().replace(/[^a-z]/g, "");
   const M: [RegExp, string][] = [
-    [/^jan[ae]?v?a?ri$/, "January"], [/^(ph|f)[ae]?b?ra?v?a?ri$|^(ph|f)ebruari$/, "February"], [/^marc?h$|^marchi$/, "March"], [/^e?pr[ie]l$|^epril$/, "April"],
+    [/^jan[aeu]?[vwy]?a?ri$/, "January"], [/^(ph|f)[aeiu]?b?r[aeu]?[vwy]?a?ri$|^(ph|f)ebruari$/, "February"], [/^marc?h$|^marchi$/, "March"], [/^e?pr[ie]l$|^epril$/, "April"],
     [/^m[ea]i?$/, "May"], [/^ju[un]n?$/, "June"], [/^jul[ae]i?$/, "July"], [/^a?ga[as]?st$|^aagast$/, "August"], [/^s[ei]p?t[ae]m?bar$|^sitambar$/, "September"],
     [/^a?kt[ou]bar$/, "October"], [/^nav[ae]m?bar$/, "November"], [/^d[ie]s[ae]m?bar$|^disembar$/, "December"],
   ];

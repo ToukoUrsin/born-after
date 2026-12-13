@@ -57,6 +57,8 @@ export function spelledYears(text: string): string {
 
 export function findDates(text: string, allowBareYear = false): FoundDate[] {
   text = spelledYears(text);
+  // A scan read by OCR may give l, I or | for 1 and O for 0 inside a date ("3l/12/2018").
+  text = text.replace(/\b[0-9lIO|]{1,2}[/.-][0-9lIO|]{1,2}[/.-][0-9lIO|]{4}\b/g, (m) => (/\d/.test(m) ? m.replace(/[lI|]/g, "1").replace(/O/g, "0") : m));
   const out: FoundDate[] = [];
   const taken: [number, number][] = [];
   const free = (a: number, b: number) => taken.every(([x, y]) => b <= x || a >= y);
