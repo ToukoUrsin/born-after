@@ -190,7 +190,16 @@ export default function App() {
             </div>
             {notice && <p className="text-muted-foreground mt-2 text-sm" role="status">{notice}</p>}
             <div className="mt-2">
-              <Board items={show(mine)} onOpen={openItem} />
+              {filter && show(mine).length === 0 ? (
+                <p className="text-muted-foreground py-6 text-sm">
+                  None of your letters is in this group.{" "}
+                  <button type="button" className="text-foreground underline underline-offset-2" onClick={() => setFilter(null)}>
+                    Show all
+                  </button>
+                </p>
+              ) : (
+                <Board items={show(mine)} onOpen={openItem} />
+              )}
             </div>
           </section>
         )}

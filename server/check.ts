@@ -815,7 +815,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     // 7b. A small company in another state than the letterhead: a same-name company elsewhere is not the employer.
     // Telangana was carved out of Andhra Pradesh in June 2014, and Hyderabad companies registered around then are still
     // listed under Andhra Pradesh: the two count as one state here.
-    const st = (s: string) => s.toLowerCase().replace(/^telangana$/, "andhra pradesh");
+    // Delhi-registered companies run offices across the NCR (Gurugram in Haryana, Noida in Uttar Pradesh): one region here.
+    const st = (s: string) => s.toLowerCase().replace(/^telangana$/, "andhra pradesh").replace(/^(delhi|haryana|uttar pradesh)$/, "ncr");
     if (ex.place && match.state && st(ex.place) !== st(match.state) && matchedBy !== "brand" && match.paid != null && match.paid < 1e8 &&
         !flags.some((f) => f.text.includes("the letter's address is in"))) {
       flags.push({
