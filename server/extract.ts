@@ -319,6 +319,11 @@ const headingLike = (s: string) => HEADINGS.test(s.replace(/[1l|]/g, "i").replac
 
 export function extract(text: string): Extracted {
   text = ocrFix(text);
+  // Two columns on one line ("SRI GANESH KIRANA STORES      Date: 12/03/2015", "GSTIN: … Date: …"), as pdf.js gives
+  // a two-column header: each column on its own line. Same length, so the highlighted spans still line up.
+  text = text
+    .replace(/([^\s])([ \t]{3,})(?=\S)/g, (_m, a: string, ws: string) => a + "\n" + ws.slice(1))
+    .replace(/([^\s])([ \t]+)(?=(?:Date|Dated|DATE|GSTIN|CIN)\s*[:.\-])/g, (_m, a: string, ws: string) => a + "\n" + ws.slice(1));
   const spans: Span[] = [];
   const ex: Extracted = { spans, via: "rules" };
 
@@ -353,7 +358,7 @@ export function extract(text: string): Extracted {
   }
 
   // Employer
-  const chosen = pickEmployer(employerCandidates(text));
+  const chosen = pickEmployer(employerCandidates(text).filter((c) => !/^(our|us|we|my|the|this|its|their|your|his|her)$/i.test(c.name.trim())));
   if (chosen.length) {
     const best = chosen.reduce((a, b) => (hasSuffix(b.name) && !hasSuffix(a.name) ? b : a));
     ex.employer = best.name;

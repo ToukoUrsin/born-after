@@ -56,6 +56,14 @@ test("renames in any spelling; a month-old LLP is just born; a tiny namesake of 
   expect(codes(await run("Amazon India\nHyderabad, Telangana\n\nThis is to certify that Mr. A worked with us from 1 June 2014 to 31 May 2017."))).toContain("amber:namesake");
 });
 
+test("two columns on one header line; a letterhead-only employer; Hindi initials", async () => {
+  const g = await run("SRI GANESH KIRANA STORES\nMG Road, Bengaluru\nGSTIN: 29AAAPZ9999Z1ZH      Date: 12/03/2015\n\nTo whom it may concern\n\nThis is to certify that Ravi worked in our shop as Helper from 1 June 2012 to 28 February 2015.\n\nProprietor");
+  expect(codes(g)).toContain("red:gstin_early");
+  expect((await run("SRI GANESH KIRANA STORES      Date: 12/03/2015\nMG Road, Bengaluru\n\nThis is to certify that Ravi worked in our shop as Helper from 1 June 2012 to 28 February 2015.")).extracted?.employer).toBe("SRI GANESH KIRANA STORES");
+  expect((await run("State Bank of India\nBranch: Patna Main\nPatna, Bihar\n\nThis is to certify that Shri Ravi Kumar worked as a Clerk in our branch from 1 June 2010 to 31 May 2015.")).extracted?.employer).toBe("State Bank of India");
+  expect((await run("एबीसी लॉजिस्टिक्स प्राइवेट लिमिटेड\nदिल्ली\n\nप्रमाणित किया जाता है कि श्री राहुल ने हमारी कंपनी में 1 अप्रैल 2012 से 31 मार्च 2015 तक काम किया।")).extracted?.employer).toStartWith("ABC");
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

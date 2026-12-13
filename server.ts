@@ -57,7 +57,9 @@ function byRegister(name: string, start?: string): string {
     // A trimmed tail must start with a distinctive word: "Chennai Retail …" is not "Retail …".
     if (k > 0 && VOCAB.includes(own)) continue;
     const acro = acronymOf(tail[0]!);
-    const cands = [own, ...(acro ? [acro] : []), ...new Set([...skelWord(tail[0]!), ...registerFirst(tail[0]!, tail.slice(1))])];
+    // A word spelled out letter by letter ("एबीसी" = A-B-C) is initials, not a word to match by sound.
+    const initials = !!acro && acro.length >= 3;
+    const cands = [own, ...(acro ? [acro] : []), ...(initials ? [] : new Set([...skelWord(tail[0]!), ...registerFirst(tail[0]!, tail.slice(1))]))];
     let best: { t: string; s: number } | null = null;
     for (const w of cands) {
       const t = [w === own ? tail[0]! : w === acro ? w : w[0] + w.slice(1).toLowerCase(), ...tail.slice(1)].join(" ");
@@ -66,6 +68,7 @@ function byRegister(name: string, start?: string): string {
       if (s >= 0.15 && (!best || s > best.s)) best = { t, s };
     }
     if (best) return best.t;
+    if (initials) return [acro, ...tail.slice(1)].join(" ");
     // "Asok Leland Limited": every word matches a large company's name by skeleton (ASHOK LEYLAND LIMITED).
     const LEGALW = /^(PRIVATE|PVT|LIMITED|LTD|LLP|P)$/;
     const mineSk = tail.map((t) => t.toUpperCase()).filter((t) => !LEGALW.test(t)).map(skel);

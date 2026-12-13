@@ -248,7 +248,7 @@ export function originalOf(latin: string, words: Latinised["words"]): string | u
 }
 
 /** A word spelled out letter by letter ("आईटीसी" → Aitisi → ITC, "एचसीएल" → Echsiel → HCL), or null. */
-const LETTERS: [string, string][] = [["dablyu", "W"], ["dabalyu", "W"], ["kyu", "Q"], ["eks", "X"], ["ech", "H"], ["hech", "H"], ["aich", "H"], ["vai", "Y"], ["vay", "Y"], ["jed", "Z"], ["zed", "Z"], ["ai", "I"], ["bi", "B"], ["si", "C"], ["sii", "C"], ["di", "D"], ["ef", "F"], ["ji", "G"], ["je", "J"], ["ke", "K"], ["el", "L"], ["em", "M"], ["en", "N"], ["pi", "P"], ["ar", "R"], ["aar", "R"], ["es", "S"], ["ti", "T"], ["yu", "U"], ["vi", "V"], ["wi", "V"], ["a", "A"], ["e", "E"], ["i", "E"], ["o", "O"]];
+const LETTERS: [string, string][] = [["dablyu", "W"], ["dabalyu", "W"], ["kyu", "Q"], ["eks", "X"], ["ech", "H"], ["hech", "H"], ["aich", "H"], ["vai", "Y"], ["vay", "Y"], ["jed", "Z"], ["zed", "Z"], ["ai", "I"], ["bi", "B"], ["si", "C"], ["sii", "C"], ["di", "D"], ["ef", "F"], ["ji", "G"], ["je", "J"], ["ke", "K"], ["el", "L"], ["em", "M"], ["en", "N"], ["pi", "P"], ["ar", "R"], ["aar", "R"], ["es", "S"], ["ti", "T"], ["yu", "U"], ["vi", "V"], ["wi", "V"], ["a", "A"], ["e", "A"], ["i", "E"], ["o", "O"]];
 export function acronymOf(latin: string): string | null {
   const s = latin.toLowerCase().replace(/[^a-z]/g, "");
   if (s.length < 3 || s.length > 18) return null;
