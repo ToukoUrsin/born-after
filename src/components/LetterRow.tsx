@@ -61,7 +61,7 @@ export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: 
                   )}
                 </div>
               </div>
-              <span className="text-muted-foreground hidden shrink-0 items-center gap-1 text-xs sm:flex">
+              <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs">
                 {SHORT_VERDICT[r.verdict]}
                 <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>

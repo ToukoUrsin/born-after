@@ -98,6 +98,12 @@ test("LTIMindtree and its CIN, L&T Infotech, iGATE, KFC, Startek; the relieving 
   expect((await run("Wipro Limited\nBangalore\n\nThis is to certify that Mr. A resigned on 15-06-2019 and was relieved with effect from 15-07-2019. He joined us on 02-01-2016.")).extracted?.end?.iso).toBe("2019-07-15");
 });
 
+test("a Kannada shop letter; Blinkit Commerce; Zomato before its company is amber", async () => {
+  expect((await run("ಶ್ರೀ ಗಣೇಶ್ ಸ್ಟೋರ್ಸ್\nಬೆಂಗಳೂರು\n\nಶ್ರೀ ರಾಮು ಅವರು ನಮ್ಮ ಅಂಗಡಿಯಲ್ಲಿ 1 ಜೂನ್ 2015 ರಿಂದ 31 ಮೇ 2018 ರವರೆಗೆ ಕೆಲಸ ಮಾಡಿದ್ದಾರೆ.")).extracted?.employer).toBe("Ganesh Stores");
+  expect((await run("Blinkit Commerce Private Limited\nGurgaon\n\nThis is to certify that Mr. A worked with us from 1 June 2016 to 31 May 2018.")).match?.name).toBe("BLINK COMMERCE PRIVATE LIMITED");
+  expect((await run("Zomato\nGurgaon\n\nThis is to certify that Mr. A worked with us from 1 June 2008 to 31 May 2012.")).verdict).toBe("check");
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

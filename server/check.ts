@@ -747,12 +747,12 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         } else if (matchedBy === "alias" && ex.alias?.curated?.kind === "merged") {
           // The job began at the older company, which later merged into this one (ICICI into ICICI Bank): no conflict;
           // the alias note says so.
-        } else if (matchedBy === "alias" && ex.alias?.curated?.kind === "brand" && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
+        } else if (matchedBy === "alias" && (ex.alias?.curated?.kind === "brand" || ex.alias?.curated?.kind === "renamed") && !/\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
           // A brand can be older than the company that runs it now (Byju's coaching before THINK & LEARN): amber.
           flags.push({
             level: "amber",
             code: "born_after",
-            text: `"${ex.alias.asWritten}" is a brand of ${match.name}, which was incorporated ${fmtDate(match.reg)}, ${gap} days after the letter's start date ${fmtDate(start)}. A brand can be older than the company that runs it today (its founder may have run it alone, or through another company): ask which entity paid the salary, and its CIN. If it was this company, the job is impossible.`,
+            text: `"${ex.alias.asWritten}" is ${ex.alias.curated?.kind === "renamed" ? "an earlier name of" : "a brand of"} ${match.name}, which was incorporated ${fmtDate(match.reg)}, ${gap} days after the letter's start date ${fmtDate(start)}. A brand can be older than the company that runs it today (its founder may have run it alone, or through another company): ask which entity paid the salary, and its CIN. If it was this company, the job is impossible.`,
             source: regSource(match),
           });
         } else if (matchedBy === "alias" && ex.alias && ex.alias.curated?.kind !== "renamed" && /\b(PRIVATE|PVT|LIMITED|LTD|LLP)\b/i.test(ex.alias.asWritten)) {
