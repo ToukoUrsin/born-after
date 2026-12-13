@@ -43,6 +43,19 @@ test("HTMT Global Solutions maps to Hinduja Global Solutions; Bajaj Auto in Deva
   expect(m.extracted?.end?.iso).toBe("2015-03-31");
 });
 
+test("Tata Motors before the 2025 demerger is today's Tata Motors Passenger Vehicles; a date is not a second employer", async () => {
+  expect((await run("Tata Motors Limited\nPune\n\nThis is to certify that Mr. A worked with us from 1 June 2015 to 31 May 2019.")).match?.id).toBe("L28920MH1945PLC004520");
+  expect((await run("Tata Motors Limited\nMumbai\n\nThis is to certify that Mr. A worked with us from 1 November 2025 to 30 November 2026.")).match?.id).toBe("L29102MH2024PLC427506");
+  expect(codes(await run("Ecom Express Private Limited, joined March 2011"))).not.toContain("amber:other_employer");
+});
+
+test("renames in any spelling; a month-old LLP is just born; a tiny namesake of a brand", async () => {
+  expect((await run("Ikya Human Capital Solutions Pvt. Ltd.\nBangalore\n\nThis is to certify that Mr. A worked with us from 1 June 2010 to 31 May 2013.")).match?.name).toBe("QUESS CORP LIMITED");
+  expect((await run("TVS Logistics Services Limited\nChennai\n\nThis is to certify that Mr. A worked with us from 1 June 2012 to 31 May 2016.")).match?.name).toBe("TVS SUPPLY CHAIN SOLUTIONS LIMITED");
+  expect(codes(await run("Cionix Innovations Services LLP\nBangalore\n\nThis is to certify that Mr. A worked with us from 1 June 2026 to 30 November 2026."))).toContain("amber:just_born");
+  expect(codes(await run("Amazon India\nHyderabad, Telangana\n\nThis is to certify that Mr. A worked with us from 1 June 2014 to 31 May 2017."))).toContain("amber:namesake");
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

@@ -49,7 +49,7 @@ export function LetterRow({ r, employer, onOpen }: { r: CheckResult; employer?: 
                   {r.match ? (
                     <>
                       <span className="truncate">
-                        → {r.flags?.some((f) => f.code === "namesake" || f.code === "brand") ? "same name, maybe another firm: " : ""}
+                        → {r.flags?.some((f) => f.code === "namesake" || f.code === "brand" || f.code === "other_state") ? "same name, maybe another firm: " : ""}
                         {r.match.name}
                       </span>
                       <span className="bg-secondary text-foreground/80 rounded px-1.5 py-0.5 font-mono text-[10.5px] tracking-tight">

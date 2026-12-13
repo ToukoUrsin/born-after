@@ -607,9 +607,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
           ? `No company is called "${ex.alias.asWritten}". ${cur.source}: ${match.name}, registered ${when}. Ask for the CIN.`
           : `"${ex.alias.asWritten}" is a brand of ${match.name}, registered ${when} (${cur.source}).`
         : ex.alias.reused
-        ? `The register's ${ex.alias.reused.name} (${ex.alias.reused.id}) was incorporated ${fmtDate(ex.alias.reused.reg)}, after the start date. A language model says "${ex.alias.asWritten}" was the former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}: a name freed by a rename can be taken by a new company. Ask for the CIN to see which one it was.`
+        ? `The register's ${ex.alias.reused.name} (${ex.alias.reused.id}) was incorporated ${fmtDate(ex.alias.reused.reg)}, after the start date. A stored language-model answer says "${ex.alias.asWritten}" was the former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}: a name freed by a rename can be taken by a new company. Ask for the CIN to see which one it was.`
         : legal
-        ? `No company called "${ex.alias.asWritten}" is on the register today. A language model reads it as ${match.name} (a former name, a trade name or a misspelling); it could also be another company of the same name: ask for the CIN.`
+        ? `No company called "${ex.alias.asWritten}" is on the register today. A stored language-model answer (no letter text is sent to a model for it) reads it as ${match.name} (a former name, a trade name or a misspelling); it could also be another company of the same name: ask for the CIN.`
         : `"${ex.alias.asWritten}" is a trade or former name of ${match.name}, registered ${fmtDate(match.reg) || "date not recorded"}.`,
       source: cur
         ? `${cur.url}. ${regRow(match)} ${SOURCE_LINE}`
@@ -674,6 +674,18 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         ? `${sameName.length} registered entities are called ${match.name.replace(/\s+(PRIVATE\s+)?LIMITED\.?$|\s+LLP\.?$/i, "")}, and the letter gives no legal form or CIN, so the register cannot tell which one this is, or whether it is a proprietorship. Ask for the CIN or GST number.`
         : `Names like "${ex.employer}" are common among proprietorships and partnership firms, which are not on the company register. The register's ${match.name} (${match.state || "state not recorded"}, registered ${fmtDate(match.reg) || "date not recorded"}) may be a different business, and the letter gives no legal form or CIN: ask for the CIN or GST number.`,
       source: `Register rows: ${sameName.slice(0, 4).map((c) => `${c.name} (${c.id}, ${c.state || "state not recorded"}, ${c.reg || "no date"})`).join("; ")}. ${SOURCE_LINE}`,
+    });
+  }
+  // "Amazon India" on a letter: the exact name is a tiny company elsewhere, while the brand runs through large ones.
+  const brandWord = normName(ex.employer ?? "").split(" ")[0] ?? "";
+  const bigOfWord = brandWord ? bigFirstIds().get(brandWord) : undefined;
+  const bigOther = !!match && noForm && matchedBy === "exact" && !ex.cin && (match.paid ?? 0) < 1e6 && !!bigOfWord && bigOfWord !== match.id ? byId(bigOfWord) : null;
+  if (match && bigOther && !genericNamesake && !firmNamesake) {
+    flags.push({
+      level: "amber",
+      code: "namesake",
+      text: `${match.name} (${match.state || "state not recorded"}, ${match.paid != null ? `${rupees(match.paid)} paid up` : "paid-up capital not recorded"}) only shares the name: "${firstWord(ex.employer ?? "")}" is the brand of large companies such as ${bigOther.name}. The letter gives no legal form or CIN: ask for the CIN to see which company issued it.`,
+      source: `${regRow(match)} ${regRow(bigOther)} ${SOURCE_LINE}`,
     });
   }
   if (match && firmNamesake) {
@@ -754,7 +766,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
 
     // 6b. Just born: under five years old at the start date, with under ₹1 crore paid up. Fake-letter rackets register
     // small new companies (₹1 lakh, the usual minimum) to issue letters; real startups look the same, so it is amber.
-    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && !ex.alias?.curated && match.paid != null && match.paid < 1e7 && !(/FTC\d{6}$/.test(match.id) && match.tokens[0] && bigFirstIds().has(match.tokens[0]) && bigFirstIds().get(match.tokens[0]) !== match.id)) {
+    if (start && match.reg && matchedBy !== "brand" && !genericNamesake && !olderSibling && !ex.alias?.curated && (match.paid != null ? match.paid < 1e7 : match.kind === 1 && -daysBetween(start.latest, match.reg) < 366) && !(/FTC\d{6}$/.test(match.id) && match.tokens[0] && bigFirstIds().has(match.tokens[0]) && bigFirstIds().get(match.tokens[0]) !== match.id)) {
       // (A subsidiary of a foreign company whose brand runs a large Indian company, e.g. AMAZON DEVELOPMENT CENTRE, is not
       // the racket pattern even when its own paid-up capital is small.)
       const age = -daysBetween(start.latest, match.reg);
@@ -764,7 +776,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         flags.push({
           level: "amber",
           code: "just_born",
-          text: `${match.name} was ${old} old when the job started (incorporated ${fmtDate(match.reg)}) and has ${rupees(match.paid)} paid-up capital. Fake-letter rackets often use small new companies; so do real startups. Ask for payslips with PF deductions or the UAN service history.`,
+          text: `${match.name} was ${old} old when the job started (incorporated ${fmtDate(match.reg)}) and ${match.paid != null ? `has ${rupees(match.paid)} paid-up capital` : "is an LLP (the register shows no capital for LLPs)"}. Fake-letter rackets often use small new companies; so do real startups. Ask for payslips with PF deductions or the UAN service history.`,
           source: regSource(match),
         });
       }
@@ -812,6 +824,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     const i = flags.findIndex((f) => f.code === "brand");
     if (i >= 0) flags.splice(i, 1);
   }
+  const hideMatch = !!match && firmNamesake && !!start && !!match.reg && match.reg > start.latest;
   // One namesake note per letter (two rules can name the same register row).
   const ns = flags.findIndex((f) => f.code === "namesake");
   for (let i = flags.length - 1; ns >= 0 && i > ns; i--) if (flags[i]!.code === "namesake") flags.splice(i, 1);
@@ -824,8 +837,8 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
     extracted: ex,
     cinInfo,
     // A proprietorship's namesake company born after the job started is not the employer: no register match to show.
-    match: match && !(firmNamesake && start && match.reg && match.reg > start.latest) ? publicCompany(match) : null,
-    matchedBy,
+    match: hideMatch ? null : match ? publicCompany(match) : null,
+    matchedBy: hideMatch ? null : matchedBy,
     cinCompany: cinCompany ? publicCompany(cinCompany) : null,
     candidates: candidates.map(publicCompany),
     siblings: others.slice(0, 12).map(publicCompany),

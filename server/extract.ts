@@ -360,7 +360,7 @@ export function extract(text: string): Extracted {
     for (const c of chosen) spans.push({ field: "employer", start: c.start, end: c.end });
     // "worked with Genpact … then with Wipro BPO": a second employer in the same text is named, not checked.
     const first = (s: string) => s.toUpperCase().replace(/^FOR\s+|^M\/?S\.?\s+|^THE\s+/, "").replace(/^M\/?S\.?\s+|^THE\s+/, "").split(/[^A-Z0-9]+/).filter(Boolean)[0];
-    const others = [...new Set(employerCandidates(text).filter((c) => c.weight >= 2 && !/^(the|our|this|your|its)\s/i.test(c.name) && /^[A-Z0-9]/.test(c.name) && c.name.split(/\s+/).length <= 6 && !c.name.toUpperCase().includes(best.name.toUpperCase()) && first(c.name) !== first(best.name) && !chosen.some((k) => first(k.name) === first(c.name))).map((c) => c.name))];
+    const others = [...new Set(employerCandidates(text).filter((c) => c.weight >= 2 && !/^(the|our|this|your|its)\s/i.test(c.name) && /^[A-Z0-9]/.test(c.name) && !/^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\-']+\d|^\d/i.test(c.name) && c.name.split(/\s+/).length <= 6 && !c.name.toUpperCase().includes(best.name.toUpperCase()) && first(c.name) !== first(best.name) && !chosen.some((k) => first(k.name) === first(c.name))).map((c) => c.name))];
     if (others.length) ex.others = others.slice(0, 3);
   }
 

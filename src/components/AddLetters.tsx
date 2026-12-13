@@ -11,6 +11,15 @@ import { cn } from "@/lib/utils";
 import { splitLetters } from "@shared/split";
 
 let counter = 0;
+/** "15/06/2012", "15-06-2012", "15.06.2012" (day first, as written in India) or "2012-06-15" → ISO; null if not a real date. */
+function isoOf(s: string): string | null {
+  const t = s.trim();
+  const m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/) ?? null;
+  const [y, mo, d] = m ? [+m[3]!, +m[2]!, +m[1]!] : (t.match(/^(\d{4})-(\d{2})-(\d{2})$/) ?? []).slice(1).map(Number);
+  if (!y || !mo || !d || y < 1900 || y > 2100) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d ? dt.toISOString().slice(0, 10) : null;
+}
 const nextId = () => `U${Date.now().toString(36)}${counter++}`;
 
 /** Whether the server has a language model configured (/api/health reports model: null when it runs rules only). */
@@ -191,7 +200,7 @@ function Quick({ busy, onCheck }: { busy: boolean; onCheck: (employer: string, s
       className="flex flex-col gap-3 sm:flex-row sm:items-end"
       onSubmit={(e) => {
         e.preventDefault();
-        onCheck(name, date);
+        onCheck(name, isoOf(date)!);
       }}
     >
       <label className="relative flex flex-1 flex-col gap-1.5 text-sm">
@@ -228,9 +237,9 @@ function Quick({ busy, onCheck }: { busy: boolean; onCheck: (employer: string, s
       </label>
       <label className="flex flex-col gap-1.5 text-sm sm:w-44">
         Joining date
-        <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} max="2026-12-31" min="1900-01-01" />
+        <Input inputMode="numeric" placeholder="dd/mm/yyyy" value={date} onChange={(e) => setDate(e.target.value)} aria-invalid={!!date && !isoOf(date)} />
       </label>
-      <Button type="submit" disabled={busy || name.trim().length < 2 || !date}>
+      <Button type="submit" disabled={busy || name.trim().length < 2 || !isoOf(date)}>
         {busy && <Loader2 className="animate-spin" />} Check
       </Button>
     </form>
