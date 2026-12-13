@@ -30,7 +30,7 @@ export function LifeLine({ r, size = "sm" }: { r: CheckResult; size?: "sm" | "lg
   const b = reg ? yearOf(reg) : null;
   // No end date and no "till date": the bar fades after a year (or at the birth date) instead of running to today.
   const open = !r.extracted.end && !r.extracted.current;
-  const e = open ? Math.max(s + 1, (b ?? s) + 0.25) : Math.max(yearOf(endIso), s + 0.25);
+  const e = open ? s + 1 : Math.max(yearOf(endIso), s + 0.25);
   let lo = Math.min(s, b ?? s) - 0.6;
   const clipped = b != null && s - b > MAX_LEAD;
   if (clipped) lo = s - MAX_LEAD;

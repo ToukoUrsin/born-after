@@ -664,5 +664,13 @@
   ],
   "source": "Reliance Fresh is a division of Reliance Retail (Wikipedia: Reliance Retail, major divisions)",
   "url": "https://en.wikipedia.org/wiki/Reliance_Retail"
+ },
+ "SECURITY AND INTELLIGENCE SERVICES INDIA": {
+  "kind": "renamed",
+  "names": [
+   "SIS Limited"
+  ],
+  "source": "SIS Limited was formerly Security and Intelligence Services (India) (Wikipedia: SIS Limited)",
+  "url": "https://en.wikipedia.org/wiki/SIS_Limited"
  }
 }

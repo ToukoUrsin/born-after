@@ -16,7 +16,7 @@ import { splitLetters } from "./shared/split.ts";
 // the first word is swapped for the large company's word with the same skeleton, and the person's words before the name
 // ("Shri Ravi Avaru … Biocon Limited") are dropped when a shorter tail is on the register. Only exact register matches count.
 // Tamil writes t/d, k/g, p/b with one letter each, and Bengali writes v as b, so those pairs share a skeleton letter.
-const skel = (w: string) => w.toUpperCase().replace(/^U(?=[AEIOU])/, "W").replace(/C(?=[EIY])/g, "S").replace(/PH/g, "F").replace(/TH/g, "T").replace(/SH/g, "S").replace(/[CQG]/g, "K").replace(/D/g, "T").replace(/[BV]/g, "P").replace(/Z/g, "S").replace(/(?!^)[AEIOUYWH]/g, "").replace(/^[AEIOU]/, "A").replace(/(.)\1+/g, "$1");
+const skel = (w: string) => w.toUpperCase().replace(/^U(?=[AEIOU])/, "W").replace(/C(?=[EIY])/g, "S").replace(/PH/g, "F").replace(/F/g, "P").replace(/TH/g, "T").replace(/SH/g, "S").replace(/[CQG]/g, "K").replace(/D/g, "T").replace(/[BV]/g, "P").replace(/Z/g, "S").replace(/(?!^)[AEIOUYWH]/g, "").replace(/^[AEIOU]/, "A").replace(/(.)\1+/g, "$1");
 const VOCAB = "MOTOR MOTORS INDIA GLOBAL SERVICES SOLUTIONS TECHNOLOGIES TECHNOLOGY FINANCE FINANCIAL LOGISTICS RETAIL SYSTEMS SOFTWARE INFOTECH CONSULTANCY PHARMA PHARMACEUTICALS HEALTHCARE INDUSTRIES ENTERPRISES TRADERS BANK INSURANCE CAPITAL BUSINESS PROCESS OUTSOURCING COMMUNICATIONS ENGINEERING CONSTRUCTION FOODS ELECTRONICS ELECTRICALS AUTOMOTIVE TEXTILES STEEL POWER ENERGY TELECOM MEDIA DIGITAL LABS INTERNATIONAL NATIONAL CORPORATION COMPANY PRIVATE LIMITED TRANSPORT EXPRESS COURIER HOSPITALS HOTELS MARKETING".split(" ");
 const vocabBySkel = new Map(VOCAB.map((w) => [skel(w), w] as const));
 // Transliterations whose skeleton differs from the English word ("Solyushans": sh for t).
@@ -66,6 +66,14 @@ function byRegister(name: string, start?: string): string {
       if (resolveName(t, start).via !== "exact") continue;
       const s = w === own ? 2 : w === acro ? 1.5 : dice(w, own);
       if (s >= 0.15 && (!best || s > best.s)) best = { t, s };
+    }
+    // "Shri Ramu Infosys Limited": a person's name before a large company's name is not part of the company's name.
+    if (best && ((resolveName(best.t, start).match?.paid ?? 0) < 1e7)) {
+      for (let k2 = k + 1; k2 < words.length - 1; k2++) {
+        const t2 = words.slice(k2).join(" ");
+        const m2 = resolveName(t2, start);
+        if (m2.via === "exact" && (m2.match?.paid ?? 0) >= 1e9) return t2;
+      }
     }
     if (best) return best.t;
     if (initials) return [acro, ...tail.slice(1)].join(" ");
@@ -299,9 +307,10 @@ async function viaAlias(id: string, ex: Extracted, res: CheckResult): Promise<Ch
 }
 
 /** Text with no year, no date and no employment word ("hello world lorem ipsum") is not a letter: it is not checked or counted. */
+// A year or date alone ("Pune was hot in May 2019") is not enough: some employment or company word must be there too.
 const looksLikeLetter = (t: string) =>
-  /[\u0900-\u0DFF]/.test(t) || /\b(1[89]|20)\d{2}\b/.test(t) || /\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/.test(t) ||
-  /\b(work|worked|working|employ|employed|employment|experience|certif|join|joined|relie|resign|appoint|designation|salary|company|limited|ltd|pvt|llp|private|services|technologies|industries|enterprises|cin|gstin|hr)\w*/i.test(t);
+  /[\u0900-\u0DFF]/.test(t) ||
+  /\b(work|worked|working|employ|employed|employment|experience|certif|join|joined|relie|resign|appoint|designation|salary|company|limited|ltd|pvt|llp|private|services|technologies|industries|enterprises|cin|gstin|hr|kaam|naukri)\w*/i.test(t);
 
 export async function api(req: Request, url: URL): Promise<Response> {
   if (url.pathname === "/api/check" && req.method === "POST") {

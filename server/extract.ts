@@ -361,6 +361,14 @@ export function extract(text: string): Extracted {
 
   // Employer
   const chosen = pickEmployer(employerCandidates(text).filter((c) => !/^(our|us|we|my|the|this|its|their|your|his|her)$/i.test(c.name.trim())));
+  // "Company: Paytm. Employee worked from 2005 …": a labelled employer in a note, with no letterhead.
+  if (!chosen.length) {
+    const lab = /\b(?:Company|Employer|Organi[sz]ation)(?:\s+name)?\s*[:\-–]\s*([A-Z][^\n.;,]{1,80})/.exec(text);
+    if (lab) {
+      const s = lab.index + lab[0].length - lab[1]!.length;
+      chosen.push({ name: lab[1]!.trim(), start: s, end: s + lab[1]!.trim().length, weight: 2 } as (typeof chosen)[number]);
+    }
+  }
   if (chosen.length) {
     const best = chosen.reduce((a, b) => (hasSuffix(b.name) && !hasSuffix(a.name) ? b : a));
     ex.employer = best.name;

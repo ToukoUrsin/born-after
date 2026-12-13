@@ -80,6 +80,14 @@ test("hand-checked brands beat tiny namesakes; markup in a name; an LLP fuzzy ma
   expect((await run("Grofers\nGurgaon\n\nThis is to certify that Mr. A worked with us from 1 June 2016 to 31 May 2017.")).flags.some((f) => f.code === "just_born")).toBe(false);
 });
 
+test("a person's name before a big company in Telugu; Tamil Infosys; a labelled company in a note; not a letter", async () => {
+  expect((await run("శ్రీ రాము ఇన్ఫోసిస్ లిమిటెడ్ లో 1 జూన్ 2015 నుండి 31 మే 2018 వరకు పనిచేశారు.")).match?.name).toBe("INFOSYS LIMITED");
+  expect((await run("இன்போசிஸ் லிமிடெட்\nசென்னை\n\nதிரு ராமு 1 ஜூன் 2015 முதல் 31 மே 2018 வரை எங்கள் நிறுவனத்தில் பணியாற்றினார்.")).match?.name).toBe("INFOSYS LIMITED");
+  expect((await run("Experience letter. Company: Paytm. Employee worked from 2005 to 2009 as sales.")).match?.name).toBe("ONE 97 COMMUNICATIONS LIMITED");
+  const res = await api(new Request("http://x/api/check", { method: "POST", body: JSON.stringify({ letters: [{ id: "w", text: "It was very hot in Pune in May 2019 and the monsoon came late." }] }) }), new URL("http://x/api/check"));
+  expect(res.status).toBe(400);
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");
