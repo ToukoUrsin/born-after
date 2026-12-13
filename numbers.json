@@ -1201,5 +1201,24 @@
     }
   },
   "baseline_model": "gpt-6-luna",
-  "note": "Labels come from police, court and news reports (fakes) and public bios (genuine), not from the register. 'Founders' are bios that describe starting the company; their pre-incorporation months are flagged by design."
+  "note": "Labels come from police, court and news reports (fakes) and public bios (genuine), not from the register. 'Founders' are bios that describe starting the company; their pre-incorporation months are flagged by design.",
+  "film": {
+    "blind_tests": 4,
+    "fake_employers": 128,
+    "fake_employers_flagged": 63,
+    "fake_employers_flagged_model": 114,
+    "real_careers_at_companies": 239,
+    "real_careers_at_companies_flagged": 48,
+    "real_careers_at_companies_flagged_model": 111,
+    "test4_real_jobs": 64,
+    "test4_real_flagged": 15,
+    "test4_real_flagged_model": 51,
+    "test4_real_sent_to_check_today_as_letters": 15,
+    "register_entities": 3884608,
+    "facts": {
+      "2014": "Bengaluru certificate racket naming Cionix, E-Beam, Tarangi, Times of India 1 Oct 2014",
+      "2015": "Bengaluru racket, Deccan Chronicle 10 Jun 2015",
+      "2026": "CIONIX INNOVATIONS SERVICES LLP (ACX-4170) registered 20 Apr 2026, MCA register"
+    }
+  }
 }
