@@ -113,7 +113,7 @@ function lookalikeOf(employer: string): Hit | null {
 /** An entity on the register that shares the letter's distinctive first word and already existed at the start date. */
 function olderKin(employer: string, start?: string): Hit | null {
   const [first = "", ...rest] = normName(employer).split(" ");
-  if (first.length < 5 || GENERIC.has(first)) return null;
+  if (first.length < 5 || GENERIC.has(first) || NAMEWORDS.has(first)) return null;
   // Only "<brand> Technologies Limited"-style names: any other distinctive word must itself be on the register.
   // A slip in a generic word ("Technologis") still counts as that word.
   const genericish = (t: string) => GENERIC.has(t) || (t.length >= 6 && [...GENERIC].some((g) => g.length >= 6 && oneOff(t, g)));
@@ -131,7 +131,7 @@ function olderKin(employer: string, start?: string): Hit | null {
 
 function familyOf(employer: string): Hit[] {
   const first = normName(employer).split(" ")[0] ?? "";
-  if (first.length < 6) return [];
+  if (first.length < 6 || NAMEWORDS.has(first)) return [];
   const rows = fts([first], 7).filter((r) => r.tokens[0] === first);
   if (rows.length > 6) return [];
   // Only a real group counts: at least two entities with paid-up capital of ₹1 crore or more, in one state.
@@ -160,6 +160,8 @@ function conversionNote(m: Hit, by: CheckResult["matchedBy"], written?: string, 
 const HONORIFIC = new Set(["SRI", "SHRI", "SHREE", "SREE", "SHRE", "SRIMATI", "SMT", "NEW", "THE", "M/S", "MS", "MAA", "OM", "JAI", "JAY"]);
 
 /** Words too common to tie a letter's name to a register name. */
+/** Common personal and family names: a first word like KUMAR or SHARMA says nothing about a group or an old name. */
+const NAMEWORDS = new Set(["KUMAR", "SHARMA", "SINGH", "GUPTA", "AGARWAL", "AGGARWAL", "PATEL", "SHAH", "JAIN", "REDDY", "RAO", "VERMA", "MEHTA", "JOSHI", "IYER", "NAIR", "PILLAI", "KHAN", "BANSAL", "GOYAL", "MISHRA", "PANDEY", "YADAV", "CHOUDHARY", "MALHOTRA", "KAPOOR", "SETHI", "SRI", "SHREE", "SHRI", "SAI", "GANESH", "LAKSHMI", "LAXMI", "KRISHNA", "DURGA", "HANUMAN", "MAHALAXMI", "VINAYAKA", "MURUGAN", "SRINIVASA", "VENKATESWARA", "RAJ", "RAM", "SHIVA", "OM", "JAI", "MAA", "NEW", "ROYAL"]);
 const GENERIC = new Set(["INDIA", "SERVICES", "SERVICE", "SOLUTIONS", "SOLUTION", "TECHNOLOGIES", "TECHNOLOGY", "GLOBAL",
   "INTERNATIONAL", "CONSULTANCY", "CONSULTANTS", "CONSULTING", "ENTERPRISES", "INDUSTRIES", "GROUP", "AND", "OF", "SYSTEMS",
   "INFOTECH", "SOFTWARE", "INFO", "TECH", "PRODUCTS", "TRADING", "VENTURES"]);
@@ -496,7 +498,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   const bigRow = (() => {
     if (!ex.employer || match || !legalForm || look) return null;
     const w = normName(ex.employer).split(" ")[0] ?? "";
-    const id = w.length >= 4 && !GENERIC.has(w) ? bigFirstIds().get(w) : undefined;
+    const id = w.length >= 4 && !GENERIC.has(w) && !NAMEWORDS.has(w) ? bigFirstIds().get(w) : undefined;
     const h = id ? byId(id) : null;
     // Only a distinctive word: SUNSHINE or PRIME open hundreds of unrelated names.
     if (h && ftsBig([w], 0, 60).filter((r) => r.tokens[0] === w).length >= 40) return null;

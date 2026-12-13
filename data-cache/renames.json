@@ -1746,5 +1746,37 @@
   ],
   "source": "Hathway is Hathway Cable & Datacom Ltd (Wikipedia: Hathway)",
   "url": "https://en.wikipedia.org/wiki/Hathway"
+ },
+ "CROMA": {
+  "kind": "brand",
+  "names": [
+   "Infiniti Retail Limited"
+  ],
+  "source": "Infiniti Retail Limited, doing business as Croma (Wikipedia: Croma)",
+  "url": "https://en.wikipedia.org/wiki/Crom%C4%81"
+ },
+ "CROMĀ": {
+  "kind": "brand",
+  "names": [
+   "Infiniti Retail Limited"
+  ],
+  "source": "Infiniti Retail Limited, doing business as Croma (Wikipedia: Croma)",
+  "url": "https://en.wikipedia.org/wiki/Crom%C4%81"
+ },
+ "WESTSIDE": {
+  "kind": "brand",
+  "names": [
+   "Trent Limited"
+  ],
+  "source": "Trent owns and operates Westside, Zudio and other retail formats (Wikipedia: Trent Limited)",
+  "url": "https://en.wikipedia.org/wiki/Trent_Limited"
+ },
+ "ZUDIO": {
+  "kind": "brand",
+  "names": [
+   "Trent Limited"
+  ],
+  "source": "Trent owns and operates Westside, Zudio and other retail formats (Wikipedia: Trent Limited)",
+  "url": "https://en.wikipedia.org/wiki/Trent_Limited"
  }
 }
