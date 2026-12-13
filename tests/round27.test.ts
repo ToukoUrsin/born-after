@@ -110,6 +110,13 @@ test("a brand named beside its own company is not another employer; written mont
   expect((await run("", { employer: "Infosys Limited", start: "June 2012" })).extracted?.start?.iso).toStartWith("2012-06");
 });
 
+test("trade names before a later company are amber; Telugu Genpact; Bengali Wipro; a name and a comma", async () => {
+  expect((await run("Shree Ganesh Logistics\nPune\n\nThis is to certify that Mr. A worked with us from 1 March 2015 to 31 May 2017.")).verdict).toBe("check");
+  expect((await run("శ్రీ సురేష్ గారు జెన్‌ప్యాక్ట్ ఇండియా ప్రైవేట్ లిమిటెడ్ లో 2014 నుండి 2018 వరకు పనిచేశారు.")).match?.name).toBe("GENPACT INDIA PRIVATE LIMITED");
+  expect((await run("শ্রী রমেশ উইপ্রো লিমিটেডে ২০১৫ থেকে ২০১৯ পর্যন্ত কাজ করেছেন।")).match?.name).toBe("WIPRO LIMITED");
+  expect((await run("Cionix, joined 4 June 2012")).verdict).toBe("verify");
+});
+
 test("a malformed CIN is amber; an LLP before 2009 is red", async () => {
   const c = await run("Wipro Limited\nCIN: L123\nBangalore\n\nThis is to certify that Mr. E worked with us from 1 June 2015 to 31 May 2018.");
   expect(codes(c)).toContain("amber:cin_malformed");

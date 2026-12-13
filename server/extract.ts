@@ -364,6 +364,9 @@ export function extract(text: string): Extracted {
   // "Company: Paytm. Employee worked from 2005 …": a labelled employer in a note, with no letterhead.
   if (!chosen.length) {
     const lab = /\b(?:Company|Employer|Organi[sz]ation)(?:\s+name)?\s*[:\-–]\s*([A-Z][^\n.;,]{1,80})/.exec(text);
+    // "Cionix, joined 4 June 2012": a name, a comma and the job.
+    const lead = lab ? null : /^\s*([A-Z][A-Za-z0-9&.'’-]*(?:\s+[A-Z][A-Za-z0-9&.'’()-]*){0,5})\s*,\s*(?:joined|from|since|worked|w\.?e\.?f)/.exec(text);
+    if (lead) chosen.push({ name: lead[1]!.trim(), start: lead.index + lead[0].indexOf(lead[1]!), end: lead.index + lead[0].indexOf(lead[1]!) + lead[1]!.trim().length, weight: 2 } as (typeof chosen)[number]);
     if (lab) {
       const s = lab.index + lab[0].length - lab[1]!.length;
       chosen.push({ name: lab[1]!.trim(), start: s, end: s + lab[1]!.trim().length, weight: 2 } as (typeof chosen)[number]);

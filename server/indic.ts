@@ -60,7 +60,8 @@ const WORDS: Record<string, string> = {
   // Kannada, Telugu, Bengali and Gujarati "worked" (moved to Devanagari first): "ಕೆಲಸ ಮಾಡಿದ್ದಾರೆ", "పనిచేశారు", "কাজ করেছেন", "કામ કર્યું".
   "केलस": "worked", "माडिद्दारे": "", "माडिरुत्तारे": "", "पनिचेशारु": "worked", "पनि": "worked", "चेशारु": "", "काज": "worked", "करेछेन": "", "करेछे": "", "कर्युं": "",
   "नम्म": "our", "नम्मल्लि": "with us", "अंगडियल्लि": "in our shop", "आमादेर": "our", "अमादेर": "our",
-  "मेडिकल": "Medical", "मेडिकल्स": "Medicals", "इलेक्ट्रिकल्स": "Electricals", "एंटरप्राइसेस": "Enterprises", "एंटरप्राइजेस": "Enterprises",
+  "मेडिकल": "Medical", "गारु": "", "गारू": "", "लो": "", "जेन्प्याक्ट": "Genpact", "जेनप्याक्ट": "Genpact", "प्रैवेट": "Private", "प्राइवेट्": "Private",
+  "उइप्रो": "Wipro", "उईप्रो": "Wipro", "लिमिटेडे": "Limited", "लिमिटेडेर": "Limited", "इन्फोसिसे": "Infosys", "मेडिकल्स": "Medicals", "इलेक्ट्रिकल्स": "Electricals", "एंटरप्राइसेस": "Enterprises", "एंटरप्राइजेस": "Enterprises",
   "कार्य": "worked", "काम": "worked", "किया": "", "किया।": ".", "किया,": ",", "हमारे": "with us", "हमारी": "our", "यहाँ": "", "यहां": "", "में": "in", "पद": "as", "पर": "",
 };
 const MONTHS: Record<string, string> = {

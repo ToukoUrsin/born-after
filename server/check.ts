@@ -682,7 +682,7 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
   // "Sai Enterprises" with no legal form, CIN or firm type: several registered entities carry the name, so the register
   // cannot say which one (if any) issued the letter.
   // A plain trade name ("Sharma Enterprises") is shared by many proprietorships, which are not on the register.
-  const tradeName = !!ex.employer && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|& (CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY|SWEETS|BAKERY|BAKERS|RESTAURANT|HOTEL|MOTORS|ELECTRICALS|ELECTRONICS|TEXTILES|JEWELLERS|MEDICALS?|PHARMACY|GARMENTS|FOODS|TRAVELS|TRANSPORT)\s*$/i.test(ex.employer);
+  const tradeName = !!ex.employer && /^\s*[A-Za-z.]+(?:\s+[A-Za-z.]+){0,2}\s+(ENTERPRISES?|TRADERS|LOGISTICS|COURIERS?|CATERERS|SECURITY(\s+SERVICES)?|TRADING(\s+CO(MPANY)?)?|AGENC(Y|IES)|ASSOCIATES|INDUSTRIES|STORES?|& (CO|SONS)\.?|BROTHERS|CONSULTANTS|CONSULTANCY|SWEETS|BAKERY|BAKERS|RESTAURANT|HOTEL|MOTORS|ELECTRICALS|ELECTRONICS|TEXTILES|JEWELLERS|MEDICALS?|PHARMACY|GARMENTS|FOODS|TRAVELS|TRANSPORT)\s*$/i.test(ex.employer);
   // "Wipro": WIPRO LIMITED is live and large; the other WIPRO entity is a dormant shell. One live large entity of the name settles it.
   const liveSame = sameName.filter((h) => h.status === "Active");
   const settled = !!match && liveSame.length === 1 && liveSame[0]!.rid === match.rid && (match.paid ?? 0) >= 1e8 && !tradeName;
@@ -770,7 +770,9 @@ export function checkExtracted(id: string, ex: Extracted): CheckResult {
         } else {
           flags.push({
             // A near-spelling match ("Sunrise Global Solutions" → SUNRISE GLOBAL SOLUTION) may be another firm: amber.
-            level: matchedBy === "fuzzy" ? "amber" : "red",
+            // A trade name with no legal form ("Shree Ganesh Logistics") is usually a proprietorship: a company that took
+            // the words later is likely another business, so amber.
+            level: matchedBy === "fuzzy" || (noForm && tradeName) ? "amber" : "red",
             code: "born_after",
             text: matchedBy === "fuzzy"
               ? `The closest registered name, ${match.name}, was incorporated ${fmtDate(match.reg)}, ${daysBetween(start.latest, match.reg)} days after the letter's start date ${fmtDate(start)}. If it is the employer, the job is impossible; if not, the employer is not on the register under this spelling. Ask for the CIN.`
